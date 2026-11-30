@@ -9,7 +9,7 @@
   <script>try{var t=localStorage.getItem('h26-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <link rel="stylesheet" href="../../../assets/css/main.css?v=44">
 </head>
-<body class="theme-mos" data-updated="2026-09-22">
+<body class="theme-mos" data-updated="2026-11-30">
   <div class="app-shell">
 
     <aside class="sidebar"></aside>
@@ -136,7 +136,21 @@
           </div>
           <p>Fordi de to første radene deler samme kort <em>og</em> samme brikkemodell, kan en gitt HAC-001-enhet ikke klassifiseres ut fra det ytre alene — kun ut fra faktisk Boot ROM-oppførsel eller community-innsamlede serienummerdata.</p>
 
-          <h2>7. Implikasjoner</h2>
+          <h2>7. Ipatches forklart enkelt</h2>
+          <p>Ipatchen er grunnen til at HAC-001-enheter produsert fra midten av 2018 er immune mot Fusée Gelée, selv om de har nøyaktig samme brikke som de sårbare. Mekanismen steg for steg:</p>
+          <ol>
+            <li><strong>BootROM er støpt i stein.</strong> Oppstartskoden er en del av selve kretsmønsteret i silisiumet (<a class="term" href="ordliste.html#b-rom">maske-ROM</a>). Den kan ikke endres etter at brikken er laget.</li>
+            <li><strong>Fuses er engangsbrytere.</strong> Brikken har en rekke bitteså «sikringer» (<a class="term" href="ordliste.html#b-fuses">fuses</a>). Hver starter som 0 og kan brennes til 1 én gang, aldri tilbake. Ipatchene <em>er lagret i</em> fusene: en ipatch er bare et mønster av brente bits.</li>
+            <li><strong>En ipatch er en lapp over én adresse.</strong> Hver ipatch sier «på adresse X i ROM-en, bruk denne verdien i stedet». Ved oppstart leser bootROM-en lappene fra fusene inn i en egen IPATCH-krets. Når <a class="term" href="ordliste.html#b-bpmp">BPMP</a> senere henter fra adresse X, svarer kretsen med den nye verdien. Det er som å lime en lapp over én linje i en trykt bok: boka er uendret, men leseren ser den rettede teksten.</li>
+            <li><strong>Fiksen for CVE-2018-6242 er én instruksjon.</strong> Lappen setter et register til 0 (<code>movs r1, #0</code> på adresse <code>0x0010769A</code>). Dermed nulles de øverste 8 bitene i <code>wLength</code>-feltet, så en USB-forespørsel kan be om høyst 255 byte i stedet for 65 535. Den store kopien som overskriver stacken blir umulig.</li>
+            <li><strong>Plassen er knapp.</strong> Erista har 12 ipatch-oppføringer (0&#8211;11), og alle er i bruk. CVE-fiksen fikk ikke en ledig plass: i andre batch av patchede enheter (<code>FUSE_OPT_FT_REV</code> 7.0) ble en eksisterende USB-patch (nr. 3) <em>byttet ut</em> med fiksen. Switchbrew oppgir ikke plassmangel som grunn, men det er den nærliggende tolkningen. Dukker det opp en ny feil, er det lite rom igjen å rette den med.</li>
+            <li><strong>Den kan ikke sendes ut som oppdatering.</strong> Programvaren på konsollen kan brenne <em>andre</em> fuses &#8212; Nintendo brenner en fuse per større systemoppdatering som <a class="term" href="ordliste.html#b-rollback">vern mot nedgradering</a>. Men fusene for ipatchene låses når produksjonsfusen <code>ODM_PRODUCTION</code> brennes på fabrikken. I tillegg kan brente bits ikke endres tilbake. En solgt, sårbar konsoll forblir derfor sårbar for alltid.</li>
+          </ol>
+          <h3>Hvorfor ny brikke, når ipatchen virket?</h3>
+          <p>Fusée Gelée var allerede stengt for nye enheter før Mariko kom. T210B01 «Mariko» var først og fremst en <em>die shrink</em> fra 20 nm til 16 nm (nm = nanometer, størrelsen på transistorene i produksjonsprosessen). Det ga lavere strømforbruk og mindre varme: HAC-001(-01) fikk ca. 4,5&#8211;9 timer batteritid mot 2,5&#8211;6,5 timer, med samme batteri. Den samme brikken ble brukt i Switch Lite (2019) og OLED-modellen (2021). Når en ny brikke uansett krever ny maske-ROM, er det naturlig å rette feilen direkte i koden i stedet for å bruke en av de få ipatch-plassene. Nintendo og NVIDIA har ikke oppgitt motivasjonen offisielt, så dette er en tolkning.</p>
+          <div class="note"><strong>Kilder:</strong> <a href="https://switchbrew.org/wiki/Fuses" target="_blank" rel="noopener">Switchbrew: Fuses</a> (ipatch-oppføringene og revisjonene), <a href="https://switch.hacks.guide/fusee_gelee" target="_blank" rel="noopener">Temkins Fusée Gelée-rapport</a> («Recommended Mitigations», om <code>ODM_PRODUCTION</code>), <a href="https://www.nintendolife.com/news/2019/07/new_standard_nintendo_switch_revision_offers_significantly_improved_battery_life" target="_blank" rel="noopener">Nintendo Life</a> (batteritid).</div>
+
+          <h2>8. Implikasjoner</h2>
           <ul>
             <li><strong>Root of trust er per design et enkeltpunkt for feil</strong> — enhver senere sikkerhetsmekanisme (signaturverifisering, TrustZone-isolasjon, fuse-hemmeligheter) er irrelevant så snart en angriper kontrollerer kodekjøringen før disse mekanismene i det hele tatt nås.</li>
             <li><strong>Uforanderlighet gjør en ordinær feil permanent</strong> — en vanlig, velkjent feilklasse (CWE-119) blir, plassert i mask-ROM, permanent for hele levetiden til allerede produserte enheter.</li>
