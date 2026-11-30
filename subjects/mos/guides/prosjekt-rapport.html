@@ -136,19 +136,62 @@
           </div>
           <p>Fordi de to første radene deler samme kort <em>og</em> samme brikkemodell, kan en gitt HAC-001-enhet ikke klassifiseres ut fra det ytre alene — kun ut fra faktisk Boot ROM-oppførsel eller community-innsamlede serienummerdata.</p>
 
-          <h2>7. Ipatches forklart enkelt</h2>
-          <p>Ipatchen er grunnen til at HAC-001-enheter produsert fra midten av 2018 er immune mot Fusée Gelée, selv om de har nøyaktig samme brikke som de sårbare. Mekanismen steg for steg:</p>
+          <h2>7. Ipatches og eFuses forklart enkelt</h2>
+          <p>Ipatchen er grunnen til at HAC-001-enheter produsert fra midten av 2018 er immune mot Fusée Gelée, selv om de har nøyaktig samme brikke som de sårbare. For å forstå den må man forstå to ting: hva en fuse er, og hvordan brikken bruker fuses til å rette kode som egentlig ikke kan endres.</p>
+
+          <h3>Fuses: hva «brenne» betyr fysisk</h3>
+          <p>En <a class="term" href="ordliste.html#b-fuses">fuse</a> (eFuse) er en bitteliten ledning inne i brikken, typisk av polysilisium eller metall. Å «brenne» den betyr å sende en kort strømpuls med høyere spenning enn normalt gjennom ledningen. Atomene i ledningen forskyves (elektromigrasjon), og ledningen brytes eller får mye høyere motstand. Det er samme idé som en sikring i sikringsskapet, bare i nanometerskala og uten flamme eller synlig svimerke.</p>
+          <ul>
+            <li><strong>Lesing:</strong> en målekrets sjekker motstanden. Lav motstand leses som 0, høy som 1. Ved oppstart kopieres verdiene inn i vanlige registre (Switchbrew kaller dem en «cache»), og det er dem programvaren leser.</li>
+            <li><strong>Engangs:</strong> en brutt ledning kan ikke gro sammen igjen. NVIDIAs egen dokumentasjon sier at en fuse-bit kan settes fra 0 til 1, men aldri tilbake.</li>
+            <li><strong>Kan skrus av:</strong> fuse-programmering må slås på eksplisitt, og på Tegra X1 kan den også sperres i programvare frem til neste omstart. På eldre Tegra-brikker er det dokumentert at programmering i tillegg krever en egen programmeringsspenning.</li>
+          </ul>
+          <p>Fuses brukes til alt som skal være permanent per brikke: hemmelige nøkler, serienummer, sikkerhetsinnstillinger, tellere mot nedgradering &#8212; og ipatcher. NVIDIA dokumenterer ikke offentlig hvilken fysisk fuse-type Tegra X1 bruker; beskrivelsen over er hvordan eFuses typisk fungerer.</p>
+
+          <h3>Hvordan en ipatch virker</h3>
           <ol>
             <li><strong>BootROM er støpt i stein.</strong> Oppstartskoden er en del av selve kretsmønsteret i silisiumet (<a class="term" href="ordliste.html#b-rom">maske-ROM</a>). Den kan ikke endres etter at brikken er laget.</li>
-            <li><strong>Fuses er engangsbrytere.</strong> Brikken har en rekke bitteså «sikringer» (<a class="term" href="ordliste.html#b-fuses">fuses</a>). Hver starter som 0 og kan brennes til 1 én gang, aldri tilbake. Ipatchene <em>er lagret i</em> fusene: en ipatch er bare et mønster av brente bits.</li>
-            <li><strong>En ipatch er en lapp over én adresse.</strong> Hver ipatch sier «på adresse X i ROM-en, bruk denne verdien i stedet». Ved oppstart leser bootROM-en lappene fra fusene inn i en egen IPATCH-krets. Når <a class="term" href="ordliste.html#b-bpmp">BPMP</a> senere henter fra adresse X, svarer kretsen med den nye verdien. Det er som å lime en lapp over én linje i en trykt bok: boka er uendret, men leseren ser den rettede teksten.</li>
-            <li><strong>Fiksen for CVE-2018-6242 er én instruksjon.</strong> Lappen setter et register til 0 (<code>movs r1, #0</code> på adresse <code>0x0010769A</code>). Dermed nulles de øverste 8 bitene i <code>wLength</code>-feltet, så en USB-forespørsel kan be om høyst 255 byte i stedet for 65 535. Den store kopien som overskriver stacken blir umulig.</li>
-            <li><strong>Plassen er knapp.</strong> Erista har 12 ipatch-oppføringer (0&#8211;11), og alle er i bruk. CVE-fiksen fikk ikke en ledig plass: i andre batch av patchede enheter (<code>FUSE_OPT_FT_REV</code> 7.0) ble en eksisterende USB-patch (nr. 3) <em>byttet ut</em> med fiksen. Switchbrew oppgir ikke plassmangel som grunn, men det er den nærliggende tolkningen. Dukker det opp en ny feil, er det lite rom igjen å rette den med.</li>
-            <li><strong>Den kan ikke sendes ut som oppdatering.</strong> Programvaren på konsollen kan brenne <em>andre</em> fuses &#8212; Nintendo brenner en fuse per større systemoppdatering som <a class="term" href="ordliste.html#b-rollback">vern mot nedgradering</a>. Men fusene for ipatchene låses når produksjonsfusen <code>ODM_PRODUCTION</code> brennes på fabrikken. I tillegg kan brente bits ikke endres tilbake. En solgt, sårbar konsoll forblir derfor sårbar for alltid.</li>
+            <li><strong>Lappene ligger i fuses.</strong> En ipatch er et mønster av brente bits som sier «på adresse X i ROM-en, bruk denne 16-bits verdien i stedet». 16 bit er nøyaktig én Thumb-instruksjon på <a class="term" href="ordliste.html#b-bpmp">BPMP</a>.</li>
+            <li><strong>IPATCH-kretsen legger lappen over.</strong> Helt i starten leser bootROM-en lappene fra fusene inn i en egen IPATCH-krets. Når BPMP senere henter fra adresse X, svarer kretsen med den nye verdien i stedet for innholdet i ROM-en. Det er som å lime en lapp over én linje i en trykt bok: boka er uendret, men leseren ser den rettede teksten.</li>
+            <li><strong>To typer lapper.</strong> Er én instruksjon nok, byttes den direkte (CVE-fiksen er slik). Trengs mer kode, byttes instruksjonen med et <code>svc</code>-kall, et «hopp» til en liten rettelsesrutine som også er lagret i fuses. Slik kan én plass gi en hel funksjon med ny kode.</li>
           </ol>
+
+          <h3>Hele lappesettet på en Switch</h3>
+          <p>Alle Switch-konsoller har ipatcher &#8212; også de sårbare. «iPatch'et enhet» betyr i praksis «enhet med det <em>nye</em> lappesettet som inkluderer CVE-fiksen». Erista har 12 plasser, og alle er i bruk. De åtte første finnes på de fleste Tegra210-enheter; de fire siste er spesifikke for Switch.</p>
+          <div class="dtable-wrap">
+            <table class="dtable">
+              <thead><tr><th>Nr.</th><th>Hva lappen gjør</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>Slår på klokker for ny maskinvare</td></tr>
+                <tr><td>1</td><td>Setter en verdi som koden for vekking fra dvale (LP0) forventer</td></tr>
+                <tr><td>2</td><td>Justerer USB-oppsettet (signalnivåer)</td></tr>
+                <tr><td>3</td><td><strong>Sårbar konsoll:</strong> gjør at venting på et USB-statusflagg aldri feiler. <strong>Patchet konsoll:</strong> CVE-2018-6242-fiksen</td></tr>
+                <tr><td>4</td><td>Tar vare på oppstartsinnstillinger (strapping) ved vekking fra dvale (warmboot)</td></tr>
+                <tr><td>5</td><td>Justerer USB-oppsettet</td></tr>
+                <tr><td>6</td><td>Lar en fuse styre tilgangen til feilsøking (debug)</td></tr>
+                <tr><td>7</td><td>Hindrer overflyt av IRAM når warmboot-koden kopieres fra DRAM</td></tr>
+                <tr><td>8</td><td>Retter adressen som brukes når warmboot-koden RSA-verifiseres, slik at det skjer i IRAM og ikke i DRAM</td></tr>
+                <tr><td>9&#8211;10</td><td>Endrer en 256-bits AES-nøkkel for sikker provisjonering (data, ikke kode)</td></tr>
+                <tr><td>11</td><td>Tvinger en sikkerhetsinnstilling i Security Engine til en fast verdi i stedet for å hente den fra lagret tilstand</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Legg merke til at lapp 7 og 8 også er sikkerhetsrettelser i bootROM-en: en overflyt og en verifisering på feil sted. NVIDIA hadde altså allerede lappet sikkerhetsfeil i denne ROM-en før Fusée Gelée.</p>
+
+          <h3>Plass 3: USB-lappen som måtte vike</h3>
+          <p>Den opprinnelige lappen på plass 3 var <code>movs r0, #0</code> på adresse <code>0x0010FB3C</code>. Den tvinger en ventefunksjon til alltid å melde «suksess» når bootROM-en venter på flagget <code>PRC_PENDING</code> (port reset change) i XUSB-kontrolleren, USB-kontrolleren som også støtter USB 3. Det er en robusthetsrettelse: uten den kan oppstarten over USB trolig gi opp hvis flagget ikke kommer i tide.</p>
+          <p>På patchede konsoller (<code>FUSE_OPT_FT_REV</code> 7.0) står det i stedet <code>movs r1, #0</code> på adresse <code>0x0010769A</code>. Det nuller de øverste 8 bitene i <code>wLength</code>-feltet, så en USB-forespørsel kan be om høyst 255 byte i stedet for 65 535. Den store kopien som overskriver stacken blir umulig.</p>
+          <p><strong>Ble USB dårligere?</strong> Ikke for brukeren. Ipatcher endrer bare bootROM-ens egen kode, og bootROM-en bruker USB bare i <a class="term" href="ordliste.html#b-rcm">RCM</a>. Vanlig USB &#8212; dokking, lading, kontrollere &#8212; håndteres av operativsystemets egne drivere og berøres ikke. I verste fall kan RCM over XUSB ha blitt litt mindre tolerant, og RCM bruker vanlige konsoller aldri. Switchbrew nevner også at sårbare konsoller kjører RCM over den eldre USB 2.0-kontrolleren, mens første batch patchede konsoller ble satt til XUSB. Om andre batch byttet tilbake, og dermed ikke trengte den gamle lappen, er ikke dokumentert. NVIDIA har ikke forklart byttet; at sikkerhetsfiksen ble prioritert over en sjelden brukt robusthetsrettelse, er den nærliggende tolkningen.</p>
+
+          <h3>Hvorfor plassen er knapp</h3>
+          <p>Alle 12 plasser var i bruk, så CVE-fiksen kunne ikke legges til &#8212; den måtte <em>erstatte</em> noe. Dukker det opp en ny feil, er det lite eller ingen plass igjen å rette den med. Plassmangelen ses også på Mariko: den aller første lappen der endrer selve ipatch-innlastingen «slik at flere lapper kan lastes fra fuses».</p>
+
+          <h3>Hvorfor det ikke kan sendes ut som oppdatering</h3>
+          <p>Programvaren på konsollen kan brenne <em>enkelte</em> fuses &#8212; Nintendo brenner en fuse per større systemoppdatering som <a class="term" href="ordliste.html#b-rollback">vern mot nedgradering</a>. Det er noen få fuses som er reservert for produsenten. Ipatch-fusene er derimot sperret: når produksjonsfusen <code>ODM_PRODUCTION</code> brennes på fabrikken, blir de låst. Temkin skriver at tilgangen til ipatch-fusene da er blokkert, «so no bootROM update is possible», og NVIDIAs dokumentasjon for Jetson beskriver også at fuse-skriving blokkeres i produksjonsmodus. Og selv uten låsen kunne gamle lapper ikke skrives om, fordi brente bits ikke kan gå tilbake til 0. En solgt, sårbar konsoll forblir sårbar for alltid.</p>
+
           <h3>Hvorfor ny brikke, når ipatchen virket?</h3>
           <p>Fusée Gelée var allerede stengt for nye enheter før Mariko kom. T210B01 «Mariko» var først og fremst en <em>die shrink</em> fra 20 nm til 16 nm (nm = nanometer, størrelsen på transistorene i produksjonsprosessen). Det ga lavere strømforbruk og mindre varme: HAC-001(-01) fikk ca. 4,5&#8211;9 timer batteritid mot 2,5&#8211;6,5 timer, med samme batteri. Den samme brikken ble brukt i Switch Lite (2019) og OLED-modellen (2021). Når en ny brikke uansett krever ny maske-ROM, er det naturlig å rette feilen direkte i koden i stedet for å bruke en av de få ipatch-plassene. Nintendo og NVIDIA har ikke oppgitt motivasjonen offisielt, så dette er en tolkning.</p>
-          <div class="note"><strong>Kilder:</strong> <a href="https://switchbrew.org/wiki/Fuses" target="_blank" rel="noopener">Switchbrew: Fuses</a> (ipatch-oppføringene og revisjonene), <a href="https://switch.hacks.guide/fusee_gelee" target="_blank" rel="noopener">Temkins Fusée Gelée-rapport</a> («Recommended Mitigations», om <code>ODM_PRODUCTION</code>), <a href="https://www.nintendolife.com/news/2019/07/new_standard_nintendo_switch_revision_offers_significantly_improved_battery_life" target="_blank" rel="noopener">Nintendo Life</a> (batteritid).</div>
+          <div class="note"><strong>Kilder:</strong> <a href="https://switchbrew.org/wiki/Fuses" target="_blank" rel="noopener">Switchbrew: Fuses</a> (lappene, revisjonene og USB-kontrollermodus), <a href="https://switch.hacks.guide/fusee_gelee" target="_blank" rel="noopener">Temkins Fusée Gelée-rapport</a> («Recommended Mitigations»), <a href="https://docs.nvidia.com/jetson/archives/l4t-archived/l4t-281/Tegra%20Linux%20Driver%20Package%20Development%20Guide/l4t_secureboot.html" target="_blank" rel="noopener">NVIDIA L4T Secure Boot</a> (fuses 0&#8594;1, låsing i produksjonsmodus), <a href="https://www.nintendolife.com/news/2019/07/new_standard_nintendo_switch_revision_offers_significantly_improved_battery_life" target="_blank" rel="noopener">Nintendo Life</a> (batteritid). Den fysiske eFuse-beskrivelsen er generell, ikke Tegra-spesifikk.</div>
 
           <h2>8. Implikasjoner</h2>
           <ul>
