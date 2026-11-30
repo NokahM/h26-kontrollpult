@@ -238,6 +238,11 @@ innholdet (skjermbredde minus sidemenyen når den er åpen), og hovedkolonnen
 fyller resten. Hele layouten står i rem og ser derfor lik ut på 16:10 og 16:9 i
 alle størrelser, bare større eller mindre. Lukkes sidemenyen, brukes plassen.
 
+Emner med `mobile: true` i `SUBJECTS` (foreløpig MoS) har også et mobiloppsett
+under 900 px: bare lesekolonnen vises, menyknappen åpner sidemenyen som en skuff
+fra venstre, og knappen øverst til høyre åpner tittelfelt og «På denne siden»
+fra høyre. Bakteppet, Esc eller et klikk på en lenke lukker skuffen.
+
 Oppsettet har tre kolonner: sidemeny med sidene i gjeldende emne, en lesekolonne
 på omtrent 44rem, og en høyrekolonne med tittelfelt og «På denne siden».
 Tittelfeltet (emne, del, omfang, blad, oppdatert) er lånt fra tekniske tegninger.

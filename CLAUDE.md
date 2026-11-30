@@ -39,7 +39,10 @@ tilbakemelding og skal ikke brukes.
   eller filnavn på sider med `track` i `SUBJECTS`. Lagret fremdrift går tapt.
 - **Cache-busting:** etter endringer i CSS/JS, øk `?v=N` på asset-lenkene i
   alle HTML-sidene.
-- **Kun desktop** (16:10). Ingen mobil-layout.
+- **Desktop først** (16:10). Mobil finnes bare for emner med `mobile: true` i
+  `SUBJECTS` (foreløpig MoS): under 900 px vises bare lesekolonnen, og
+  sidemenyen og høyrekolonnen åpnes som skuffer (se «Mobil» i `main.css`).
+  Desktop-oppsettet skal ikke endres av mobilreglene.
 - **Kursmateriell** (`assets/resources/*/*`) er med vilje utenfor git. Unntak:
   TSD3060-kode i `assets/resources/tsd3060/{eksempler,losninger}/` publiseres,
   og det gjør også Fysikk 2-eksamenssettene med løsningsforslag i

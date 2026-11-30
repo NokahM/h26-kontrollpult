@@ -20,6 +20,7 @@
   var SUBJECTS = [
     {
       id: 'mos', code: 'MoS', course: 'VE3270/TSD3050', kind: 'emne', short: 'Maskinvare og sikkerhet',
+      mobile: true,
       name: 'Maskinvare og sikkerhet',
       desc: 'Bootloadere, SWD og UART, Bluetooth Low Energy, MQTT, effektanalyse og spenningsglitching.',
       scope: '6 kapitler med lab',
@@ -204,6 +205,7 @@
       g.items.forEach(function (it) { if (!it.external && isHere(it.href)) page = it; });
     });
     document.body.setAttribute('data-subject', subject.id);
+    if (subject.mobile) root.setAttribute('data-mobile', '');
   }
 
   var gridIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5"/><rect x="9.5" y="1.5" width="5" height="5"/><rect x="1.5" y="9.5" width="5" height="5"/><rect x="9.5" y="9.5" width="5" height="5"/></svg>';
@@ -490,6 +492,44 @@
     bar.appendChild(group);
   }
 
+  /* ---- mobil: skuffer ---------------------------------------------------- */
+
+  // Emner med mobile: true får mobiloppsett under 900 px (se «Mobil» i main.css):
+  // menyknappen åpner sidemenyen som skuff fra venstre, og en egen knapp åpner
+  // høyrekolonnen fra høyre. Lukkes med bakteppet, Esc eller et klikk på en lenke.
+  var MOBILE_MQ = window.matchMedia('(max-width: 900px)');
+  function isMobile() { return root.hasAttribute('data-mobile') && MOBILE_MQ.matches; }
+  function toggleDrawer(which) {
+    if (root.getAttribute('data-drawer') === which) root.removeAttribute('data-drawer');
+    else root.setAttribute('data-drawer', which);
+  }
+  function closeDrawer() { root.removeAttribute('data-drawer'); }
+
+  function buildDrawers() {
+    if (!root.hasAttribute('data-mobile')) return;
+    var backdrop = h('div.drawer-backdrop', { 'aria-hidden': 'true' });
+    backdrop.addEventListener('click', closeDrawer);
+    document.body.appendChild(backdrop);
+
+    var bar = document.querySelector('.topbar');
+    if (bar && document.querySelector('.rail')) {
+      var btn = h('button.rail-toggle', { type: 'button', 'aria-label': 'Om siden og innhold', title: 'Om siden og innhold' });
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">' +
+        '<line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/>' +
+        '<circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>';
+      btn.addEventListener('click', function () { toggleDrawer('rail'); });
+      bar.appendChild(btn);
+    }
+
+    ['.sidebar', '.rail'].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el) el.addEventListener('click', function (e) { if (e.target.closest('a')) closeDrawer(); });
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
+    var onChange = function () { if (!MOBILE_MQ.matches) closeDrawer(); };
+    if (MOBILE_MQ.addEventListener) MOBILE_MQ.addEventListener('change', onChange);
+  }
+
   /* ---- sidepanel skjul/vis ---------------------------------------------- */
 
   function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
@@ -516,6 +556,7 @@
 
     document.querySelectorAll('[data-sidebar-toggle]').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        if (isMobile()) { toggleDrawer('nav'); return; }
         var next = root.getAttribute('data-sidebar') === 'collapsed' ? 'expanded' : 'collapsed';
         root.setAttribute('data-sidebar', next);
         store(next);
@@ -523,6 +564,7 @@
     });
 
     buildThemeSwitch();
+    buildDrawers();
 
     window.H26.ready = true;
     document.dispatchEvent(new CustomEvent('h26:ready'));

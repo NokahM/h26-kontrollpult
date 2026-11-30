@@ -1580,6 +1580,103 @@ mjx-container[display="true"] { margin: .9rem 0 !important; }
 .a4 th, .a4 td { border: 1px solid var(--line-2); padding: .05em .3em; text-align: left; font-weight: 400; }
 .a4 th { color: var(--muted); }
 
+/* ==========================================================================
+   Mobil (emner med mobile: true i SUBJECTS, main.js setter html[data-mobile])
+   Under 900 px vises bare lesekolonnen. Sidemenyen glir inn fra venstre og
+   høyrekolonnen (tittelfelt + «På denne siden») fra høyre, som skuffer over
+   innholdet. Desktop er uendret.
+   ========================================================================== */
+
+.rail-toggle, .drawer-backdrop { display: none; }
+
+@media (max-width: 900px) {
+  html[data-mobile] { font-size: 16px; }
+  html[data-mobile] body { overflow-x: hidden; }
+  html[data-mobile][data-drawer] body { overflow: hidden; }
+
+  html[data-mobile] .app-shell,
+  html[data-mobile][data-sidebar="collapsed"] .app-shell { display: block; }
+
+  /* Skuffene */
+  html[data-mobile] .sidebar,
+  html[data-mobile] .rail {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: 30;
+    width: min(20rem, 86vw);
+    height: auto;
+    max-height: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--side);
+    visibility: hidden;
+    transition: transform 220ms ease, visibility 0s linear 220ms;
+  }
+  html[data-mobile] .sidebar {
+    left: 0;
+    transform: translateX(-100%);
+    box-shadow: 0 0 2rem rgb(0 0 0 / .18);
+  }
+  html[data-mobile] .rail {
+    right: 0;
+    align-self: stretch; /* desktop har start, som ellers krymper skuffen */
+    transform: translateX(100%);
+    padding: 1.25rem 1rem 2rem;
+    border-left: 1px solid var(--line);
+    box-shadow: 0 0 2rem rgb(0 0 0 / .18);
+  }
+  html[data-mobile][data-drawer="nav"] .sidebar,
+  html[data-mobile][data-drawer="rail"] .rail {
+    transform: none;
+    visibility: visible;
+    transition: transform 220ms ease;
+  }
+
+  html[data-mobile] .drawer-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    background: rgb(0 0 0 / .35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms ease;
+  }
+  html[data-mobile][data-drawer] .drawer-backdrop { opacity: 1; pointer-events: auto; }
+
+  /* Toppfeltet: menyknapp til venstre, «På denne siden» til høyre */
+  html[data-mobile] .topbar { padding: 0 .5rem; gap: .5rem; }
+  html[data-mobile] .sidebar__toggle,
+  html[data-mobile] .rail-toggle { width: 2.5rem; height: 2.5rem; flex-shrink: 0; }
+  html[data-mobile] .rail-toggle {
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius);
+    color: var(--muted);
+  }
+  html[data-mobile] .rail-toggle svg { width: 1.2rem; height: 1.2rem; }
+  html[data-mobile] .theme-switch { flex-shrink: 0; }
+
+  /* Lesekolonnen */
+  html[data-mobile] .content,
+  html[data-mobile] .content.has-rail { display: block; padding: 1.5rem 1.1rem 4rem; }
+  html[data-mobile] .page-header { margin-bottom: 1.75rem; }
+  html[data-mobile] .page-header h1 { font-size: 2rem; }
+  html[data-mobile] .sourcebar { margin: -.5rem 0 1.75rem; }
+  html[data-mobile] .prose p,
+  html[data-mobile] .prose ul,
+  html[data-mobile] .prose ol { font-size: 1rem; }
+  html[data-mobile] .codeblock { overflow-x: auto; }
+  html[data-mobile] .terms { grid-template-columns: minmax(0, 1fr); }
+  html[data-mobile] .terms dd { border-top: 0; padding-top: 0; }
+  html[data-mobile] .chapter-nav { grid-template-columns: minmax(0, 1fr); }
+  html[data-mobile] .chapter-nav a[data-dir="next"] { grid-column: 1; }
+  html[data-mobile] .res { grid-template-columns: 2.25rem minmax(0, 1fr); row-gap: .5rem; }
+  html[data-mobile] .res__tags { grid-column: 2; justify-content: flex-start; }
+  html[data-mobile] .status-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; }
+}
+
 @media print {
   @page { size: A4; margin: 7mm; }
   body { background: #fff !important; color: #000 !important; }
