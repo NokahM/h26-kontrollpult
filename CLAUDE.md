@@ -20,6 +20,19 @@ Statisk studieside (HTML/CSS/vanilla JS, ingen byggesteg) for høstsemesteret
 - Toppkommentarene i `assets/js/*.js` — hvert skripts ansvar.
   `SUBJECTS` i `assets/js/main.js` er eneste kilde til emner og sider.
 
+## MoS-presentasjonen (Fusée Gelée)
+
+Lysbildene til miniprosjektet er HTML, ikke PowerPoint (Claude-tillegget i
+PowerPoint er sperret på brukerens USN-konto): `subjects/mos/guides/lysbilder.html`.
+Hvert lysbilde er en `<section>`, talenotatet er `<aside>` sist i den.
+Presentatørvisning: P åpner et eget vindu med notater, neste lysbilde og
+tidtaker, synkronisert med lysbildevinduet. Brukeren presenterer fra én PC
+med HDMI (Win+P → Utvid). Brukerveiledning og hurtigtaster står i seksjonen
+«Vise lysbildene» (`#vise`) i `subjects/mos/guides/presentasjon.html`; bruk den
+når brukeren spør hvordan det virker. Den eldre `BootROM_Fusee_Gelee.pptx` i
+`Documents/ChatGPT/Maskinvare og sikkerhet/` er fra før faglærers
+tilbakemelding og skal ikke brukes.
+
 ## Regler som ikke må brytes
 
 - **Status-nøkler:** ikke endre `id` på eksisterende `<article class="task">`
