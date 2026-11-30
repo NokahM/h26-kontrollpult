@@ -153,6 +153,10 @@
             <dd>Det man må stole på uten å kunne sjekke det, fordi det er der kjeden starter. Typisk boot ROM pluss nøkkelmaterialet i fuses.</dd>
             <dt id="b-kjede">Tillitskjede<small>chain of trust</small></dt>
             <dd>Oppstart der hvert ledd verifiserer signaturen på det neste før det gir fra seg kontrollen, fra boot ROM og opp til applikasjonen. Kjeden er ikke sterkere enn det svakeste leddet. Se <a href="tillitskjede.html">Tillitskjeden og boot ROM</a>.</dd>
+            <dt id="b-fastvare">Fastvare<small>firmware</small></dt>
+            <dd>Programvare som hører til en bestemt maskinvare, ligger lagret i selve enheten (ROM eller flash) og styrer den på lavt nivå: starter brikken, setter opp minne og sikkerhet og laster neste ledd. BootROM, bootloader og Secure Monitor er fastvare. Operativsystemet kjører oppå fastvaren. Nintendo bruker «firmware» om hele systemoppdateringen, også operativsystemet, så ordet brukes ofte løst.</dd>
+            <dt id="b-spray">Spray<small>heap/stack spraying</small></dt>
+            <dd>Å fylle et stort minneområde med samme verdi, for eksempel adressen til angriperens kode, så angrepet treffer selv om man ikke vet nøyaktig hvor målet ligger. I Fusée Gelée sikrer det at returadressen på stacken blir overskrevet med riktig verdi.</dd>
             <dt id="b-bootloader">Bootloader<small>oppstartslaster</small></dt>
             <dd>Et program som gjør maskinvaren klar og laster inn neste program i oppstarten. Ofte delt i trinn: et lite første trinn som setter opp minne og klokker, og et større som kan lese filsystemer, ta imot oppdateringer og starte operativsystemet.</dd>
             <dt id="b-mbr">MBR<small>Master Boot Record (Nordic)</small></dt>
