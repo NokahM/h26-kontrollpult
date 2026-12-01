@@ -42,7 +42,8 @@
           { n: 'L5', title: 'Lab 5: Spenningsglitching', part: 'Lab-oppsummering', track: 'page', href: 'subjects/mos/guides/lab-5.html' }
         ] },
         { label: 'Eksamen', items: [
-          { title: 'Muntlige eksamensspørsmål', part: 'Eksamensøving', meta: '36', tasks: 36, track: 'tasks', href: 'subjects/mos/guides/muntlig-eksamen.html' }
+          { title: 'Muntlige eksamensspørsmål', part: 'Eksamensøving', meta: '36', tasks: 36, track: 'tasks', href: 'subjects/mos/guides/muntlig-eksamen.html' },
+          { title: 'Puggeark', part: 'Eksamensøving', meta: 'mobil', href: 'subjects/mos/guides/puggeark.html' }
         ] },
         { label: 'Om emnet', items: [
           { title: 'Emneplan', part: 'Om emnet', href: 'subjects/mos/guides/emneplan.html' },

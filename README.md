@@ -64,6 +64,8 @@ prosjektroten. Legg nye filer i mappen og en tilhørende rad i
 
 **MoS muntlig øving**: `subjects/mos/guides/muntlig-eksamen.html` samler 36 egenformulerte spørsmål fra forelesning 01–06 og lab 1–5. Hvert spørsmål har oppfølging, skjulte svarmomenter og egen status (`track: 'tasks'`). Kildehenvisninger per tema peker til originalenes sider/slides og kapittelguidene. Spørsmålene er øvingsmateriale, ikke offisielle eksamensoppgaver.
 
+**MoS puggeark**: `subjects/mos/guides/puggeark.html` er generert fra `research/labs-eksamen.md` i det private repoet tegra-x1-exploit med `research/md2page.py` (`python3 research/md2page.py research/labs-eksamen.md <sti>/puggeark.html ÅÅÅÅ-MM-DD`). Rediger Markdown-filen og generer på nytt i stedet for å håndredigere HTML-en. Den inneholder ingen innlogginger; sjekk det før hver publisering.
+
 **Statistikk**: `subjects/statistikk/oppgaver/` inneholder 88 oppgaver fra 13
 tidligere PB2030-eksamenssett (juni 2020 – mai 2026), gruppert etter tema i
 stedet for etter sitting, hver med et løsningsforslag som ligger skjult i et
