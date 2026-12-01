@@ -108,6 +108,8 @@
     .pv-tl td.r, .times-box td.r { width: 1%; padding: 0 4px; }
     .pv-tl button, .times-box td.r button { font: 600 13px 'IBM Plex Sans', Arial, sans-serif; color: #8A93A0; background: none; border: 1px solid transparent; border-radius: 4px; padding: 0 6px; cursor: pointer; }
     .pv-tl button:hover, .times-box td.r button:hover { color: #F5F3EE; border-color: #4A5260; background: #2C333D; }
+    .pv-tl a, .times-box td a { color: inherit; text-decoration: none; }
+    .pv-tl a:hover, .times-box td a:hover { color: #F5F3EE; text-decoration: underline; text-underline-offset: 3px; }
     .pv-tl tfoot td { color: #F5F3EE; font-weight: 700; border-bottom: none; position: sticky; bottom: 0; background: #1B2028; border-top: 1px solid #2C333D; }
     .pv-notes { grid-column: 1 / 3; grid-row: 3; }
     .pv-box .viewport { position: relative; inset: auto; flex: none; width: 100%; aspect-ratio: 16 / 9; display: block; overflow: hidden; }
@@ -794,7 +796,7 @@
         sumUsed += used; sumPlan += p;
         var cls = p && used > p * 1.25 ? 'over' : (p && used && k !== i && used < p * 0.75 ? 'under' : '');
         rows.push('<tr class="' + (k === i ? 'cur' : (used ? 'done' : '')) + '"><td class="n">' + (k + 1) + '</td><td class="t">' +
-          titles[k].replace(/</g, '&lt;') + '</td><td class="n ' + cls + '">' + mmss(used) + '</td><td class="n">' + (p ? mmss(p) : '–') + '</td>' +
+          '<a href="#' + (k + 1) + '" data-goto="' + k + '" title="Gå til lysbilde ' + (k + 1) + '">' + titles[k].replace(/</g, '&lt;') + '</a></td><td class="n ' + cls + '">' + mmss(used) + '</td><td class="n">' + (p ? mmss(p) : '–') + '</td>' +
           '<td class="r">' + (used ? '<button data-reset="' + k + '" title="Nullstill tiden på dette lysbildet">↺</button>' : '') + '</td></tr>');
       });
       body.innerHTML = rows.join('');
@@ -816,7 +818,7 @@
         var used = slideTime(k), p = plan[k] * 60000, diff = used - p;
         sumUsed += used; sumPlan += p;
         var cls = p && diff > p * 0.25 ? 'over' : (p && used && diff < -p * 0.25 ? 'under' : '');
-        rows.push('<tr' + (k === i ? ' class="cur"' : '') + '><td class="n">' + (k + 1) + '</td><td>' + titles[k].replace(/</g, '&lt;') +
+        rows.push('<tr' + (k === i ? ' class="cur"' : '') + '><td class="n">' + (k + 1) + '</td><td><a href="#' + (k + 1) + '" data-goto="' + k + '" title="Gå til lysbilde ' + (k + 1) + '">' + titles[k].replace(/</g, '&lt;') + '</a>' +
           '</td><td class="n">' + mmss(used) + '</td><td class="n">' + (p ? mmss(p) : '–') + '</td><td class="n ' + cls + '">' +
           (p ? (diff >= 0 ? '+' : '−') + mmss(Math.abs(diff)) : '') + '</td><td class="r">' +
           (used ? '<button data-reset="' + k + '" title="Nullstill tiden på dette lysbildet">↺</button>' : '') + '</td></tr>');
@@ -853,9 +855,17 @@
       var text = timesCsv().replace(/;/g, '\t');
       if (navigator.clipboard) navigator.clipboard.writeText(text);
     }
+    // Klikk i tidslistene: ↺ nullstiller et lysbilde, tittelen går til lysbildet.
     function onResetClick(e) {
-      var b = e.target.closest && e.target.closest('button[data-reset]');
-      if (b) { e.stopPropagation(); resetSlide(+b.getAttribute('data-reset')); }
+      if (!e.target.closest) return;
+      var b = e.target.closest('button[data-reset]');
+      if (b) { e.stopPropagation(); resetSlide(+b.getAttribute('data-reset')); return; }
+      var a = e.target.closest('a[data-goto]');
+      if (a) {
+        e.preventDefault(); e.stopPropagation();
+        show(+a.getAttribute('data-goto'), 0);
+        if (a.closest('#times')) toggleTimes();   // lukk oversikten etter hoppet
+      }
     }
     document.getElementById('times-body').addEventListener('click', onResetClick);
     document.getElementById('times-close').onclick = toggleTimes;
