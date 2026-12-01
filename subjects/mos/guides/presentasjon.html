@@ -120,8 +120,66 @@
             <figcaption>Forenklet IRAM-oppsett. Stacken ligger mellom bufferet og payloaden, så en for lang kopi treffer den.</figcaption>
           </figure>
 
+          <figure class="flowfig">
+            <svg viewBox="0 0 770 400" role="img" aria-labelledby="rcm-title rcm-desc">
+              <title id="rcm-title">RCM-angrepet i fire steg</title>
+              <desc id="rcm-desc">Fire paneler med samme IRAM: payload øverst, stack i midten, DMA-buffer nederst. 1: PC-en laster opp angriperens kode med vanlig RCM-opplasting, og den havner i payload-området, men får ikke kjøre ennå. 2: PC-en sender GET_STATUS med stor wLength og ingen kode; svaret skal være 2 byte. 3: BootROM kopierer wLength byte fra DMA-bufferet og videre opp i stacken, og returadressen overskrives med adressen til payloaden. 4: Funksjonen returnerer, prosessoren hopper til payloaden, og angriperens kode kjører på BPMP før noen signatursjekk.</desc>
+              <defs>
+                <marker id="rcm-arrow-attack" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path class="head head--attack" d="M2 1L8 5L2 9"/>
+                </marker>
+              </defs>
+              <!-- Steg 1 -->
+              <rect x="10" y="10" width="175" height="380" rx="8" style="fill:none;stroke:var(--line)"/>
+              <text class="t1" x="97.5" y="36" text-anchor="middle">1 · Opplasting</text>
+              <text class="t2" x="97.5" y="56" text-anchor="middle">PC sender koden med</text>
+              <text class="t2" x="97.5" y="72" text-anchor="middle">vanlig RCM-opplasting</text>
+              <g class="node node--attack"><rect x="32" y="110" width="131" height="54" rx="6"/><text class="t1" x="97.5" y="133" text-anchor="middle">Payload</text><text class="t2" x="97.5" y="151" text-anchor="middle">angriperens kode</text></g>
+              <g class="node"><rect x="32" y="180" width="131" height="54" rx="6"/><text class="t1" x="97.5" y="203" text-anchor="middle">Stack</text><text class="t2" x="97.5" y="221" text-anchor="middle">returadresse</text></g>
+              <g class="node"><rect x="32" y="250" width="131" height="54" rx="6"/><text class="t1" x="97.5" y="273" text-anchor="middle">DMA-buffer</text><text class="t2" x="97.5" y="291" text-anchor="middle">0x40009000</text></g>
+              <path class="edge edge--attack" d="M97.5 80 L 97.5 106" marker-end="url(#rcm-arrow-attack)"/>
+              <text class="lbl" x="97.5" y="336" text-anchor="middle">Koden ligger i IRAM,</text>
+              <text class="lbl" x="97.5" y="354" text-anchor="middle">men får ikke kjøre ennå</text>
+              <!-- Steg 2 -->
+              <rect x="200" y="10" width="175" height="380" rx="8" style="fill:none;stroke:var(--line)"/>
+              <text class="t1" x="287.5" y="36" text-anchor="middle">2 · Forespørsel</text>
+              <text class="t2" x="287.5" y="56" text-anchor="middle">PC sender GET_STATUS,</text>
+              <text class="t2" x="287.5" y="72" text-anchor="middle">stor wLength, ingen kode</text>
+              <g class="node node--attack"><rect x="222" y="110" width="131" height="54" rx="6"/><text class="t1" x="287.5" y="133" text-anchor="middle">Payload</text><text class="t2" x="287.5" y="151" text-anchor="middle">angriperens kode</text></g>
+              <g class="node"><rect x="222" y="180" width="131" height="54" rx="6"/><text class="t1" x="287.5" y="203" text-anchor="middle">Stack</text><text class="t2" x="287.5" y="221" text-anchor="middle">returadresse</text></g>
+              <g class="node node--attack"><rect x="222" y="250" width="131" height="54" rx="6"/><text class="t1" x="287.5" y="273" text-anchor="middle">DMA-buffer</text><text class="t2" x="287.5" y="291" text-anchor="middle">0x40009000</text></g>
+              <path class="edge edge--attack" d="M211 80 L 211 277 L 219 277" marker-end="url(#rcm-arrow-attack)"/>
+              <text class="lbl" x="287.5" y="336" text-anchor="middle">Svaret skal være 2 byte,</text>
+              <text class="lbl" x="287.5" y="354" text-anchor="middle">men wLength brukes direkte</text>
+              <!-- Steg 3 -->
+              <rect x="390" y="10" width="175" height="380" rx="8" style="fill:none;stroke:var(--line)"/>
+              <text class="t1" x="477.5" y="36" text-anchor="middle">3 · Overflyt</text>
+              <text class="t2" x="477.5" y="56" text-anchor="middle">BootROM kopierer</text>
+              <text class="t2" x="477.5" y="72" text-anchor="middle">wLength byte</text>
+              <g class="node node--attack"><rect x="412" y="110" width="131" height="54" rx="6"/><text class="t1" x="477.5" y="133" text-anchor="middle">Payload</text><text class="t2" x="477.5" y="151" text-anchor="middle">angriperens kode</text></g>
+              <g class="node node--attack"><rect x="412" y="180" width="131" height="54" rx="6"/><text class="t1" x="477.5" y="203" text-anchor="middle">Stack</text><text class="t2" x="477.5" y="221" text-anchor="middle">returadr. → payload</text></g>
+              <g class="node"><rect x="412" y="250" width="131" height="54" rx="6"/><text class="t1" x="477.5" y="273" text-anchor="middle">DMA-buffer</text><text class="t2" x="477.5" y="291" text-anchor="middle">0x40009000</text></g>
+              <path class="edge edge--attack" d="M543 277 C 562 277, 562 207, 547 207" marker-end="url(#rcm-arrow-attack)"/>
+              <text class="lbl" x="477.5" y="336" text-anchor="middle">Kopien går forbi bufferet</text>
+              <text class="lbl" x="477.5" y="354" text-anchor="middle">og overskriver returadressen</text>
+              <!-- Steg 4 -->
+              <rect x="580" y="10" width="175" height="380" rx="8" style="fill:none;stroke:var(--line)"/>
+              <text class="t1" x="667.5" y="36" text-anchor="middle">4 · Retur</text>
+              <text class="t2" x="667.5" y="56" text-anchor="middle">Funksjonen returnerer</text>
+              <text class="t2" x="667.5" y="72" text-anchor="middle">til returadressen</text>
+              <g class="node node--attack"><rect x="602" y="110" width="131" height="54" rx="6"/><text class="t1" x="667.5" y="133" text-anchor="middle">Payload</text><text class="t2" x="667.5" y="151" text-anchor="middle">kjører på BPMP</text></g>
+              <g class="node node--attack"><rect x="602" y="180" width="131" height="54" rx="6"/><text class="t1" x="667.5" y="203" text-anchor="middle">Stack</text><text class="t2" x="667.5" y="221" text-anchor="middle">returadr. → payload</text></g>
+              <g class="node"><rect x="602" y="250" width="131" height="54" rx="6"/><text class="t1" x="667.5" y="273" text-anchor="middle">DMA-buffer</text><text class="t2" x="667.5" y="291" text-anchor="middle">0x40009000</text></g>
+              <path class="edge edge--attack" d="M602 207 C 586 207, 586 137, 598 137" marker-end="url(#rcm-arrow-attack)"/>
+              <text class="lbl" x="667.5" y="336" text-anchor="middle">Angriperens kode kjører,</text>
+              <text class="lbl" x="667.5" y="354" text-anchor="middle">før noen signatursjekk</text>
+            </svg>
+            <figcaption>To separate USB-steg: koden kommer inn med opplastingen (1), mens wLength (2) bare er et tall. Det som skrives inn i stacken (3), er adressen til koden, ikke koden selv. Høyere adresser øverst.</figcaption>
+          </figure>
+
           <details class="sol"><summary>Hvis eksaminator spør</summary><div class="sol__body">
             <p><strong>«Hvorfor er det en programvarefeil og ikke feilinjeksjon?»</strong> Ingenting elektrisk manipuleres. Det er en digital logikkfeil i en protokollhåndterer, og den virker likt hver gang (deterministisk). Glitching i kapittel 6 er sannsynlighetsbasert og snur typisk én sjekk.</p>
+            <p><strong>«Hvordan kommer koden inn, og hva havner på stacken?»</strong> Det er to separate USB-steg (se figuren over). Først laster angriperen opp koden med den vanlige opplastingen i RCM, og den havner i IRAM uten å få kjøre. Så sender hen en <code>GET_STATUS</code> med stor <code>wLength</code>. Den forespørselen inneholder ingen kode, bare lengden. Uten grensesjekk kopierer BootROM for mye, forbi DMA-bufferet og inn i stacken, og returadressen blir overskrevet med adressen til den opplastede koden. Når funksjonen returnerer, hopper prosessoren dit, og koden kjører før noen signatur er sjekket. Det er altså ikke koden som legges på stacken, men en peker til den.</p>
             <p><strong>«Hvordan vet angriperen hvor returadressen ligger?»</strong> To grunner. Den første er viktigst.</p>
             <ol>
               <li><strong>Alt er likt fra gang til gang.</strong> BootROM er <a class="term" href="ordliste.html#b-rom">maske-ROM</a>: nøyaktig samme kode er etset inn i hver T210-brikke. Samme kode gir samme minneoppsett ved hver oppstart. Bufferet, stacken og returadressen havner på de samme adressene hver gang, og BootROM har ingen tilfeldige adresser (ASLR) eller andre vern som flytter på dem. Angriperen trenger derfor bare å analysere BootROM én gang for å vite hvor alt ligger, på alle enheter med samme brikke. Det gjelder ikke bare Switch 1, men også for eksempel Shield TV og Jetson TX1.</li>
