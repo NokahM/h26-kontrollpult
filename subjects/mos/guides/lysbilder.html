@@ -109,8 +109,6 @@
     .pv-notes { grid-column: 1 / 3; grid-row: 3; }
     .pv-box .viewport { position: relative; inset: auto; flex: none; width: 100%; aspect-ratio: 16 / 9; display: block; overflow: hidden; }
     .pv-cur .viewport { max-height: calc(100vh - 330px); }
-    .pv-slidetime { font: 600 20px 'JetBrains Mono', 'Courier New', monospace; color: #F5F3EE; font-variant-numeric: tabular-nums; }
-    .pv-slidetime.over { color: #F2944F; }
 
     /* Tid per lysbilde («Tider») */
     .times { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: rgba(11, 14, 19, .72); }
@@ -763,10 +761,6 @@
         el.classList.toggle('paused', !timer.running);
         var d = new Date();
         document.getElementById('pv-clock').textContent = 'klokka ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
-        var st = document.getElementById('pv-slidetime'), used = slideTime(i), p = plan[i] * 60000;
-        st.textContent = mmss(used);
-        st.classList.toggle('over', p > 0 && used > p);
-        document.getElementById('pv-slideplan').textContent = p ? 'plan ' + mmss(p) : 'ingen plan';
       }
       if (PRESENTER) renderTimeList();
       if (!document.getElementById('times').hidden) renderTimes();
@@ -852,7 +846,6 @@
         '<div class="pv-head">' +
           '<span class="pv-timer paused" id="pv-timer" title="Klikk eller T: start/pause">00:00</span>' +
           '<span class="pv-meta">av ca. 10:00 · <span id="pv-clock"></span></span>' +
-          '<span class="pv-meta">dette lysbildet <span class="pv-slidetime" id="pv-slidetime">0:00</span> <span id="pv-slideplan"></span></span>' +
           '<button id="pv-reset" title="Nullstill tidtakeren og tidene per lysbilde (R)">Nullstill</button>' +
           '<button id="pv-times" title="Tid brukt per lysbilde (Z)">Tider</button>' +
           '<span class="spacer"></span>' +
