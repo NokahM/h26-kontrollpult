@@ -300,8 +300,8 @@ HOME som BootROM leser, er ikke knappen på Joy-Con-en, men en ledning til brikk
 <h2 style="font-size:72px;font-weight:600;line-height:1.1">Lengden sjekkes aldri</h2>
 </div>
 <div style="display:flex;flex-direction:column;gap:12px;background:#161B22;padding:48px 56px;border-radius:16px">
-<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:40px;color:#F5F3EE">memcpy(dma_buffer, data, <span style="color:#F2944F">wLength</span>);</p>
-
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:40px;color:#F5F3EE">memcpy(dma_buffer, data, <span style="color:#F2944F">wLength</span>);  <span style="color:#8B93A1">// BootROM</span></p>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:40px;color:#F5F3EE">memcpy(dma_buffer, data, <span style="color:#7FA7E0">min(wLength, 2)</span>);  <span style="color:#8B93A1">// riktig</span></p>
 </div>
 <div style="display:flex;gap:32px">
 <div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#FBFAF7;padding:40px;border:1px solid #CFCAC0;border-radius:16px">
@@ -318,9 +318,10 @@ HOME som BootROM leser, er ikke knappen på Joy-Con-en, men en ledning til brikk
 • Riktig svar er 2 byte
 • BootROM sjekker ikke tallet
 • Angriperen kan be om opptil 65 535 byte
+• Nederste linje: riktig kode, lengden kappes til 2
 
 MER HVIS DU TRENGER
-Feltet heter wLength. Riktig kode ville vært min(wLength, 2). Feiltypen kalles CWE-119, manglende grensesjekk. I RCM svarer BootROM på vanlige USB-kontrollforespørsler, for eksempel GET_STATUS. Forespørselen har et felt, wLength, der verten oppgir hvor mange byte den vil ha tilbake. Riktig svar på GET_STATUS er 2 byte. BootROM bruker likevel wLength direkte som lengde i en kopi til et DMA-buffer, uten å begrense den til 2. Angriperen kan be om opptil 65 535 byte. Feilen er en manglende grensesjekk, CWE-119. Det er en vanlig programvarefeil, ikke feilinjeksjon: ingenting elektrisk manipuleres, og den virker likt hver gang.</aside>
+Retningen: GET_STATUS er et svar fra Switchen til PC-en. Før svaret sendes, kopierer BootROM det med memcpy fra der statusverdien ligger (data) til DMA-bufferet, som USB-kontrolleren sender fra. Selve kopien skjer inne i Switchen, og det er den som gjør skaden. Med stor lengde leser kopien langt forbi de 2 bytene, gjennom data angriperen har lastet opp, og skriver langt forbi bufferet, inn i stacken. Feltet heter wLength. Riktig kode ville vært min(wLength, 2). Feiltypen kalles CWE-119, manglende grensesjekk. I RCM svarer BootROM på vanlige USB-kontrollforespørsler, for eksempel GET_STATUS. Forespørselen har et felt, wLength, der verten oppgir hvor mange byte den vil ha tilbake. Riktig svar på GET_STATUS er 2 byte. BootROM bruker likevel wLength direkte som lengde i en kopi til et DMA-buffer, uten å begrense den til 2. Angriperen kan be om opptil 65 535 byte. Feilen er en manglende grensesjekk, CWE-119. Det er en vanlig programvarefeil, ikke feilinjeksjon: ingenting elektrisk manipuleres, og den virker likt hver gang.</aside>
 </section>
 <section id="memory" data-tid="1.25" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
 <div style="display:flex;flex-direction:column;gap:16px">
