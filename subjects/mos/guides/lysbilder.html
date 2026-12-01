@@ -93,7 +93,19 @@
     .pv-box { position: relative; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
     .pv-box > strong { color: #F2944F; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
     .pv-cur { grid-column: 1; grid-row: 2; }
-    .pv-next { grid-column: 2; grid-row: 2; align-self: start; }
+    .pv-next { grid-column: 2; grid-row: 2; }
+    .pv-next .pv-sub { margin-top: 6px; }
+    .pv-sub { color: #F2944F; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    /* contain: size gjør at listen ikke bestemmer radhøyden; den fyller plassen og ruller. */
+    .pv-tl { flex: 1; min-height: 0; contain: size; overflow: auto; border: 1px solid #2C333D; border-radius: 8px; background: #161B22; }
+    .pv-tl table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+    .pv-tl td { padding: 3px 8px; border-bottom: 1px solid #1F2630; color: #B8C0CC; white-space: nowrap; }
+    .pv-tl td.t { max-width: 0; width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .pv-tl td.n { text-align: right; font-family: 'JetBrains Mono', 'Courier New', monospace; }
+    .pv-tl tr.cur td { background: #24303D; color: #F5F3EE; font-weight: 600; }
+    .pv-tl tr.done td { color: #D5DAE1; }
+    .pv-tl .over { color: #F2944F; } .pv-tl .under { color: #8DB4EE; }
+    .pv-tl tfoot td { color: #F5F3EE; font-weight: 700; border-bottom: none; position: sticky; bottom: 0; background: #1B2028; border-top: 1px solid #2C333D; }
     .pv-notes { grid-column: 1 / 3; grid-row: 3; }
     .pv-box .viewport { position: relative; inset: auto; flex: none; width: 100%; aspect-ratio: 16 / 9; display: block; overflow: hidden; }
     .pv-cur .viewport { max-height: calc(100vh - 330px); }
@@ -756,7 +768,30 @@
         st.classList.toggle('over', p > 0 && used > p);
         document.getElementById('pv-slideplan').textContent = p ? 'plan ' + mmss(p) : 'ingen plan';
       }
+      if (PRESENTER) renderTimeList();
       if (!document.getElementById('times').hidden) renderTimes();
+    }
+
+    // Kompakt liste under neste lysbilde i presentatørvisningen: brukt / plan per lysbilde.
+    var tlScrolledTo = -1;
+    function renderTimeList() {
+      var body = document.getElementById('pv-tl-body');
+      if (!body) return;
+      var rows = [], sumUsed = 0, sumPlan = 0;
+      slides.forEach(function (s, k) {
+        var used = slideTime(k), p = plan[k] * 60000;
+        sumUsed += used; sumPlan += p;
+        var cls = p && used > p * 1.25 ? 'over' : (p && used && k !== i && used < p * 0.75 ? 'under' : '');
+        rows.push('<tr class="' + (k === i ? 'cur' : (used ? 'done' : '')) + '"><td class="n">' + (k + 1) + '</td><td class="t">' +
+          titles[k].replace(/</g, '&lt;') + '</td><td class="n ' + cls + '">' + mmss(used) + '</td><td class="n">' + (p ? mmss(p) : '–') + '</td></tr>');
+      });
+      body.innerHTML = rows.join('');
+      document.getElementById('pv-tl-foot').innerHTML = '<tr><td></td><td>Totalt</td><td class="n">' + mmss(sumUsed) + '</td><td class="n">' + mmss(sumPlan) + '</td></tr>';
+      if (tlScrolledTo !== i) {   // hold lysbildet vi står på synlig i listen
+        tlScrolledTo = i;
+        var row = body.children[i], box = document.getElementById('pv-tl');
+        if (row) box.scrollTop = Math.max(0, row.offsetTop - box.clientHeight / 2);
+      }
     }
 
     function renderTimes() {
@@ -826,7 +861,8 @@
           '<button id="pv-next" title="Neste (høyre pil eller mellomrom)">Neste ›</button>' +
         '</div>' +
         '<div class="pv-box pv-cur"><strong>Nå</strong></div>' +
-        '<div class="pv-box pv-next"><strong>Neste</strong><div class="viewport"><div class="pv-end" id="pv-end" hidden>Slutt på presentasjonen</div></div></div>' +
+        '<div class="pv-box pv-next"><strong>Neste</strong><div class="viewport"><div class="pv-end" id="pv-end" hidden>Slutt på presentasjonen</div></div>' +
+          '<span class="pv-sub">Tid per lysbilde</span><div class="pv-tl" id="pv-tl"><table><tbody id="pv-tl-body"></tbody><tfoot id="pv-tl-foot"></tfoot></table></div></div>' +
         '<div class="pv-box pv-notes"><strong>Talenotater</strong><div class="pv-notes-text" id="pv-notes-text"></div></div>';
       document.body.appendChild(pv);
 
