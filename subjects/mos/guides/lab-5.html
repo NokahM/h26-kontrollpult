@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 5: Spenningsglitching — MoS · H26</title>
+  <meta name="description" content="Oppsummering av lab 5: Få en brikke til å hoppe over en passordsjekk ved å kortslutte strømforsyningen i noen nanosekunder på riktig tidspunkt.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var t=localStorage.getItem('h26-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=45">
+</head>
+<body class="theme-mos" data-updated="2026-12-01">
+  <div class="app-shell">
+
+    <aside class="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="sidebar__toggle" data-sidebar-toggle aria-label="Vis/skjul sidepanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+        </button>
+        <a class="topbar__back" href="../index.html">MoS</a>
+        <div class="topbar__crumb">Lab 5</div>
+      </header>
+
+      <main class="content">
+        <header class="page-header">
+          <div class="page-header__eyebrow">MoS · lab-oppsummering</div>
+          <h1>Lab 5: Spenningsglitching</h1>
+          <p class="page-header__desc">Få en brikke til å hoppe over en passordsjekk ved å kortslutte strømforsyningen i noen nanosekunder på riktig tidspunkt.</p>
+          <span class="page-header__status" data-status="active"><i></i>eksamen: siste 10 min</span>
+        </header>
+
+        <div class="sourcebar">
+          <a class="tag" href="06-glitching.html">teori og fremgangsmåte · kapittel 06</a>
+          <a class="tag" href="../../../assets/resources/mos/Lab%2305%20-%20Voltage%20glitching.pdf" target="_blank" rel="noopener">kilde · lab 5-hefte (lokalt)</a>
+        </div>
+
+        <p class="callout"><strong>Kort fortalt:</strong> Vi kortsluttet strømforsyningen til målbrikken i noen nanosekunder mens den sjekket et passord. Med riktig tidspunkt og lengde feiler én instruksjon, og brikken svarer <b>«riktig passord»</b> på et feil passord. Poenget: også feilfri kode kan angripes når angriperen har maskinvaren.</p>
+
+        <article class="prose">
+          <h2>Hva vi gjorde</h2>
+          <div class="steps"><div class="step"><h4>Maskinvare</h4><p>ChipWhisperer Nano med en ekstra motstand loddet på, så glitchen blir kontrollerbar.</p></div><div class="step"><h4>Oppsett</h4><p>Labpakken med Jupyter, startet med de medfølgende skriptene.</p></div><div class="step"><h4>Glitche en løkke</h4><p>Prøvde mange kombinasjoner av tidspunkt og lengde mot en løkke som teller til 2500. Feil telling betyr at glitchen virket.</p></div><div class="step"><h4>Les plottet</h4><p>Grønne punkter: vellykket glitch. Røde: brikken startet på nytt. Det nyttige området ligger imellom.</p></div><div class="step"><h4>Glitche passordsjekken</h4><p>Sendte et feil passord og glitchet rundt sjekken til brikken svarte 1.</p></div><div class="step"><h4>Les kildekoden</h4><p>Gikk gjennom <code>simpleserial-glitch.c</code> og forklarte hver funksjon.</p></div></div>
+
+          <h2>Hva labben viser om sikkerhet</h2>
+          <p>Labben er laget for å lære, ikke for å være sikker. Det er nettopp det som er poenget å kunne forklare:</p>
+          <div class="dtable-wrap"><table class="dtable"><thead><tr><th>Slik var det i labben</th><th>Slik bør det være i et produkt</th></tr></thead><tbody><tr><td>Ett enkelt hopp avgjør</td><td>Sjekk to ganger, gjerne på forskjellige måter</td></tr><tr><td>«OK» er 1 og «feil» er 0</td><td>Bruk verdier som er vanskelige å treffe ved et uhell, som 0x5A og 0xA5</td></tr><tr><td>Fast tid fra trigger til sjekk</td><td>Tilfeldig forsinkelse gjør tidspunktet vanskelig å treffe</td></tr><tr><td>Ingen sjekk av spenningen</td><td>Brown-out-detektor som stopper brikken ved spenningsfall</td></tr></tbody></table></div>
+
+          <h2>Begreper du bør kunne</h2>
+          <div class="dtable-wrap"><table class="dtable"><thead><tr><th>Begrep</th><th>Forklaring</th></tr></thead><tbody><tr><td>Feilinjeksjon (glitching)</td><td>Å forstyrre brikken med vilje så den gjør feil: spenning, klokke eller elektromagnetisk puls.</td></tr><tr><td>Setup-tid</td><td>Et signal må være stabilt litt før klokka slår. Lavere spenning gjør transistorene tregere, så kravet brytes og én instruksjon gir feil.</td></tr><tr><td>Tidspunkt (ext_offset)</td><td>Når glitchen kommer etter triggeren. Bestemmer <i>hvilken</i> instruksjon som rammes.</td></tr><tr><td>Lengde (repeat)</td><td>Hvor lenge forsyningen kortsluttes. For kort: ingenting skjer. For lang: brikken starter på nytt.</td></tr><tr><td>Crowbar</td><td>En transistor som kortslutter forsyningen mot jord i et kort øyeblikk.</td></tr><tr><td>volatile</td><td>Hindrer kompilatoren i å fjerne eller forenkle løkken, så den faktisk kjøres.</td></tr></tbody></table></div>
+
+          <h2>Spørsmål du kan få</h2>
+          <p>Prøv å svare selv før du åpner svaret.</p>
+          <details class="sol"><summary>Hvorfor virker glitching?</summary><div class="sol__body"><p>Lavere spenning gjør transistorene tregere. Da rekker ikke signalet å bli stabilt før klokka slår (setup-tid), og én instruksjon gir feil resultat. Tidspunktet bestemmer hvilken instruksjon, lengden bestemmer hvor kraftig.</p></div></details><details class="sol"><summary>Forklar plottet fra glitch-løkken.</summary><div class="sol__body"><p>X-aksen er tidspunktet, y-aksen er lengden. Grønne punkter er vellykkede glitcher (feil telling), røde er omstart. For korte glitcher gjør ingenting, for lange gir omstart, og det nyttige båndet ligger imellom.</p></div></details><details class="sol"><summary>Hva gjør <code>password()</code> i <code>simpleserial-glitch.c</code>, og hvordan omgås den?</summary><div class="sol__body"><p>Den sammenligner fem tegn med «touch» og sjekker alle tegn uten å stoppe tidlig, så den er trygg mot SPA fra lab 4. Med glitching hopper vi over lagringen av «feil» eller selve sammenligningen, så den svarer 1 på et feil passord.</p></div></details><details class="sol"><summary>Hvorfor er variablene <code>volatile</code>?</summary><div class="sol__body"><p>Ellers kunne kompilatoren regne ut svaret på forhånd og fjerne løkken. Da ville det ikke vært noe å glitche.</p></div></details><details class="sol"><summary>Nevn mottiltak mot glitching.</summary><div class="sol__body"><p>Doble sjekker, verdier som er vanskelige å treffe ved uhell (0x5A/0xA5 i stedet for 1/0), tilfeldig timing, brown-out-detektor og sjekk av at koden gikk riktig vei.</p></div></details>
+
+          <h2>Koblingen til prosjektet</h2>
+          <div class="note">Etter at Fusée Gelée ble rettet i Mariko, er det nettopp glitching som brukes: modchips som Picofly glitcher signatursjekken i den feilfrie BootROM-en. Det viser hvorfor faglærer vil ha skillet mellom programvare og maskinvare.</div>
+        </article>
+
+        <nav class="chapter-nav">
+          <a data-dir="prev" href="lab-4.html"><small>forrige</small>Lab 4: Effektanalyse (SPA)</a>
+          <span></span>
+        </nav>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../../assets/js/main.js?v=48"></script>
+  <script src="../../../assets/js/status.js?v=35"></script>
+  <script src="../../../assets/js/begrep.js?v=2"></script>
+</body>
+</html>

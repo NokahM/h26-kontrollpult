@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 3: MicroPython og MQTT — MoS · H26</title>
+  <meta name="description" content="Oppsummering av lab 3: Kjøre MicroPython på et ESP8266-kort, koble det til wifi og styre en LED med MQTT-meldinger gjennom en felles broker.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var t=localStorage.getItem('h26-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=45">
+</head>
+<body class="theme-mos" data-updated="2026-12-01">
+  <div class="app-shell">
+
+    <aside class="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="sidebar__toggle" data-sidebar-toggle aria-label="Vis/skjul sidepanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+        </button>
+        <a class="topbar__back" href="../index.html">MoS</a>
+        <div class="topbar__crumb">Lab 3</div>
+      </header>
+
+      <main class="content">
+        <header class="page-header">
+          <div class="page-header__eyebrow">MoS · lab-oppsummering</div>
+          <h1>Lab 3: MicroPython og MQTT</h1>
+          <p class="page-header__desc">Kjøre MicroPython på et ESP8266-kort, koble det til wifi og styre en LED med MQTT-meldinger gjennom en felles broker.</p>
+          <span class="page-header__status" data-status="active"><i></i>eksamen: siste 10 min</span>
+        </header>
+
+        <div class="sourcebar">
+          <a class="tag" href="04-micropython-mqtt.html">teori og fremgangsmåte · kapittel 04</a>
+          <a class="tag" href="../../../assets/resources/mos/Lab%2303_HWS_IOT_MQTT.pdf" target="_blank" rel="noopener">kilde · lab 3-hefte (lokalt)</a>
+        </div>
+
+        <p class="callout"><strong>Kort fortalt:</strong> Vi la MicroPython på et billig wifi-kort (ESP8266) og koblet det til en MQTT-broker. En melding <code>ON</code> fra nettleseren slo på en LED på kortet. Poenget: MQTT når enheter bak brannmur, men <b>brokeren blir inngangsdøra</b>, og uten tilgangsregler kan alle styre alt.</p>
+
+        <article class="prose">
+          <h2>Hva vi gjorde</h2>
+          <div class="steps"><div class="step"><h4>Finn kortet</h4><p>Fant seriellporten og leste størrelsen på flashen med esptool.</p></div><div class="step"><h4>MicroPython</h4><p>Flashet MicroPython fra Thonny og lastet opp skriptene til kortet.</p></div><div class="step"><h4>Wifi</h4><p>Koblet kortet til lab-wifiet og sjekket med ping.</p></div><div class="step"><h4>Web-klient</h4><p>Koblet til brokeren fra nettleseren, sendte og tok imot på et eget topic.</p></div><div class="step"><h4>Fra kortet</h4><p>Kortet abonnerte på det samme topicet og fikk meldingene.</p></div><div class="step"><h4>LED</h4><p>Meldingen ON slår på LED-en, alt annet slår den av. LED-en lyser når pinnen er lav.</p></div></div>
+
+          <h2>Hva labben viser om sikkerhet</h2>
+          <p>Labben er laget for å lære, ikke for å være sikker. Det er nettopp det som er poenget å kunne forklare:</p>
+          <div class="dtable-wrap"><table class="dtable"><thead><tr><th>Slik var det i labben</th><th>Slik bør det være i et produkt</th></tr></thead><tbody><tr><td>Alle bruker samme innlogging</td><td>Egen identitet per enhet, helst sertifikat (mTLS)</td></tr><tr><td>Ingen tilgangsregler på topics</td><td>Hver enhet får bare lese og skrive sine egne topics</td></tr><tr><td>Unikt topic-navn er eneste «vern»</td><td>Uklarhet er ikke sikkerhet: <code>#</code> viser alt</td></tr><tr><td>Passord i labhefte og kode</td><td>Hemmeligheter i sikker lagring</td></tr><tr><td>Serversertifikatet sjekkes ikke</td><td>TLS med sjekk av sertifikat, ellers er mellommann mulig</td></tr><tr><td>Kommandoen «ON» er ikke signert</td><td>Signerte kommandoer med engangsverdi</td></tr></tbody></table></div>
+
+          <h2>Begreper du bør kunne</h2>
+          <div class="dtable-wrap"><table class="dtable"><thead><tr><th>Begrep</th><th>Forklaring</th></tr></thead><tbody><tr><td>SoC</td><td>Hele datamaskinen på én brikke: prosessor, minne, radio. ESP8266 har wifi for noen kroner.</td></tr><tr><td>Broker</td><td>Sentral server alle kobler til. Den sender meldinger videre fra den som publiserer til de som abonnerer.</td></tr><tr><td>Topic og wildcards</td><td><code>+</code> er nøyaktig ett nivå, <code>#</code> er alle nivåer under. Bare ved abonnement.</td></tr><tr><td>QoS 0, 1, 2</td><td>0: høyst én gang. 1: minst én gang, duplikater mulig. 2: nøyaktig én gang, dyrest.</td></tr><tr><td>Porter</td><td>1883 uten kryptering, 8883 med TLS. Labben brukte TLS over websocket.</td></tr><tr><td>ESP8266 mangler</td><td>Sikker oppstart, kryptert flash og maskinvare for kryptografi. ESP32-C3 har det til samme pris.</td></tr></tbody></table></div>
+
+          <h2>Spørsmål du kan få</h2>
+          <p>Prøv å svare selv før du åpner svaret.</p>
+          <details class="sol"><summary>Hvorfor kan en MQTT-enhet bak NAT ta imot meldinger, når en HTTP-server ikke kan?</summary><div class="sol__body"><p>Enheten kobler selv <i>ut</i> til brokeren og holder forbindelsen åpen. Meldinger kommer tilbake gjennom den. En HTTP-server må ta imot forbindelser <i>inn</i>, og NAT og brannmur slipper dem ikke gjennom.</p></div></details><details class="sol"><summary>Hvilke topics får du med <code>sensor/+/temperatur</code>?</summary><div class="sol__body"><p>Bare de med nøyaktig ett nivå i midten, for eksempel <code>sensor/stue/temperatur</code>. Ikke <code>sensor/stue/gulv/temperatur</code> (to nivåer) og ikke <code>sensor/temperatur</code> (null nivåer).</p></div></details><details class="sol"><summary>Hvorfor velger man ofte QoS 1 og ikke QoS 2?</summary><div class="sol__body"><p>QoS 1 er billigere. Duplikater er ufarlige hvis kommandoen gir samme resultat to ganger, som «slå på». Det gjelder ikke «øk med 1».</p></div></details><details class="sol"><summary>TLS på port 8883 uten å sjekke sertifikatet. Hva er du sårbar for?</summary><div class="sol__body"><p>Mellommann. Hvem som helst kan vise fram et eget sertifikat, lese og endre trafikken og sende den videre. Det er kryptert, men du vet ikke hvem du snakker med.</p></div></details><details class="sol"><summary>Nevn to tiltak mot at en medstudent slår på LED-en din.</summary><div class="sol__body"><p>Egen innlogging per enhet med tilgangsregler, så bare du kan publisere til ditt topic. Og signerte kommandoer med engangsverdi i stedet for bare «ON».</p></div></details>
+
+          <h2>Koblingen til prosjektet</h2>
+          <div class="note">ESP8266 er et eksempel på det motsatte av Switch: den har ingen sikker oppstart i det hele tatt, så alle med USB kan legge inn ny firmware. Tegra X1 hadde sikker oppstart, men en feil i første ledd.</div>
+        </article>
+
+        <nav class="chapter-nav">
+          <a data-dir="prev" href="lab-2.html"><small>forrige</small>Lab 2: Bluetooth Low Energy</a>
+          <a data-dir="next" href="lab-4.html"><small>neste</small>Lab 4: Effektanalyse (SPA)</a>
+        </nav>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../../assets/js/main.js?v=48"></script>
+  <script src="../../../assets/js/status.js?v=35"></script>
+  <script src="../../../assets/js/begrep.js?v=2"></script>
+</body>
+</html>

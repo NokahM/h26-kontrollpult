@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 1: SWD, bootloader og seriellport — MoS · H26</title>
+  <meta name="description" content="Oppsummering av lab 1: Bygge en debugger av en Raspberry Pi Pico, omgå lesebeskyttelsen på en nRF52840-dongle og legge inn ny firmware.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var t=localStorage.getItem('h26-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=45">
+</head>
+<body class="theme-mos" data-updated="2026-12-01">
+  <div class="app-shell">
+
+    <aside class="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="sidebar__toggle" data-sidebar-toggle aria-label="Vis/skjul sidepanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+        </button>
+        <a class="topbar__back" href="../index.html">MoS</a>
+        <div class="topbar__crumb">Lab 1</div>
+      </header>
+
+      <main class="content">
+        <header class="page-header">
+          <div class="page-header__eyebrow">MoS · lab-oppsummering</div>
+          <h1>Lab 1: SWD, bootloader og seriellport</h1>
+          <p class="page-header__desc">Bygge en debugger av en Raspberry Pi Pico, omgå lesebeskyttelsen på en nRF52840-dongle og legge inn ny firmware.</p>
+          <span class="page-header__status" data-status="active"><i></i>eksamen: siste 10 min</span>
+        </header>
+
+        <div class="sourcebar">
+          <a class="tag" href="02-bootloader-swd-uart.html">teori og fremgangsmåte · kapittel 02</a>
+          <a class="tag" href="../../../assets/resources/mos/Lab%2301_HWS_SWD_RS232_BOOTLOADER_FLASH.pdf" target="_blank" rel="noopener">kilde · lab 1-hefte (lokalt)</a>
+        </div>
+
+        <p class="callout"><strong>Kort fortalt:</strong> Vi gjorde en Raspberry Pi Pico om til en debugger og koblet den til en nRF52840-dongle som var <b>lesebeskyttet</b>. Beskyttelsen stoppet oss fra å lese koden, men vi kunne fortsatt <b>slette hele brikken</b> og legge inn vår egen firmware. Poenget: fysisk tilgang til debugporten gir kontroll over brikken, men ikke hemmelighetene som lå der.</p>
+
+        <article class="prose">
+          <h2>Hva vi gjorde</h2>
+          <div class="steps"><div class="step"><h4>Pico blir debugger</h4><p>Hold BOOTSEL og koble til USB, kopier debugprobe-fila (.uf2). Picoen blir en USB-til-SWD- og USB-til-UART-adapter.</p></div><div class="step"><h4>Koble opp</h4><p>SWCLK, SWDIO, strøm og jord fra Picoen til donglen. TX og RX krysses mellom Picoen og Raspberry Pi-en.</p></div><div class="step"><h4>Prøv å koble til</h4><p>OpenOCD svarer <code>Could not find MEM-AP</code>: brikken er beskyttet (APPROTECT), vi kommer ikke til kjernen og minnet.</p></div><div class="step"><h4>Bruk CTRL-AP</h4><p>Nordics egen tilgangsport svarer likevel. Den viser at brikken er beskyttet, og kan slette alt med ERASEALL.</p></div><div class="step"><h4>Slett og programmer</h4><p>Etter sletting er beskyttelsen av. Vi la inn en blinketest, så UF2-bootloaderen og til slutt CircuitPython.</p></div><div class="step"><h4>Seriellport</h4><p>Logget inn på Raspberry Pi-en over seriellport (115200 baud) uten nettverk.</p></div></div>
+
+          <h2>Hva labben viser om sikkerhet</h2>
+          <p>Labben er laget for å lære, ikke for å være sikker. Det er nettopp det som er poenget å kunne forklare:</p>
+          <div class="dtable-wrap"><table class="dtable"><thead><tr><th>Slik var det i labben</th><th>Slik bør det være i et produkt</th></tr></thead><tbody><tr><td>Debugporten er tilgjengelig på kortet</td><td>Debugporten fjernes eller låses permanent i produksjon</td></tr><tr><td>APPROTECT kan slettes bort med ERASEALL</td><td>Det er riktig design: du får brikken tilbake, men aldri koden eller nøklene</td></tr><tr><td>Seriellkonsoll gir innlogging</td><td>Ingen åpen konsoll i produkt, eller sterk innlogging</td></tr><tr><td>Fysisk tilgang er nok</td><td>Anta at angriperen har enheten i hånda, og beskytt hemmelighetene deretter</td></tr></tbody></table></div>
+
+          <h2>Begreper du bør kunne</h2>
+          <div class="dtable-wrap"><table class="dtable"><thead><tr><th>Begrep</th><th>Forklaring</th></tr></thead><tbody><tr><td>SWD</td><td>Serial Wire Debug: to ledninger (klokke og data) for å feilsøke og programmere ARM-brikker.</td></tr><tr><td>DAP, DP og AP</td><td>Debugdelen i ARM-brikker. Debug Port er den fysiske porten. Access Ports gir tilgang til deler av brikken, for eksempel kjerne og minne (MEM-AP).</td></tr><tr><td>APPROTECT</td><td>Nordics lesebeskyttelse. Når den er på, svarer ikke MEM-AP.</td></tr><tr><td>CTRL-AP og ERASEALL</td><td>Nordics egen tilgangsport som alltid svarer. ERASEALL sletter alt og slår av beskyttelsen.</td></tr><tr><td>OpenOCD</td><td>Program som snakker med debuggeren. Styres med kommandoer, også over telnet på port 4444.</td></tr><tr><td>UF2-bootloader</td><td>Lar deg programmere ved å kopiere en fil til en «USB-disk», uten debugger.</td></tr><tr><td>UART / RS-232</td><td>Seriell kommunikasjon. TX til RX og RX til TX, felles jord.</td></tr></tbody></table></div>
+
+          <h2>Spørsmål du kan få</h2>
+          <p>Prøv å svare selv før du åpner svaret.</p>
+          <details class="sol"><summary>Hvorfor feiler OpenOCD med «Could not find MEM-AP»?</summary><div class="sol__body"><p>Fordi APPROTECT er på. Da stenger brikken tilgangen til kjernen og minnet gjennom debugporten. Feilmeldingen betyr altså at beskyttelsen virker.</p></div></details><details class="sol"><summary>Hvordan kom vi forbi beskyttelsen, og hva kostet det?</summary><div class="sol__body"><p>Gjennom CTRL-AP, som alltid svarer. ERASEALL sletter hele brikken og slår samtidig av beskyttelsen. Vi fikk brikken tilbake og kunne programmere den, men koden og eventuelle nøkler som lå der, ble slettet. Beskyttelsen gjør jobben sin: den verner innholdet, ikke selve brikken.</p></div></details><details class="sol"><summary>Hva er UF2-bootloaderen godt for?</summary><div class="sol__body"><p>Den gjør at brikken kan programmeres ved å kopiere en fil til en stasjon som dukker opp over USB. Etterpå trengs ikke debuggeren. Vi brukte den til å legge inn CircuitPython til lab 2.</p></div></details><details class="sol"><summary>Hvorfor er en åpen seriellkonsoll en sikkerhetsrisiko?</summary><div class="sol__body"><p>Den gir tilgang til systemet for alle som kan koble til to ledninger. Fysisk tilgang blir da det samme som innlogging.</p></div></details><details class="sol"><summary>Kan APPROTECT omgås uten å slette?</summary><div class="sol__body"><p>Det er vist med spenningsglitching mot nRF52 (LimitedResults, 2020): en glitch under oppstart kan få brikken til å tro at beskyttelsen er av. Samme type angrep som i lab 5.</p></div></details>
+
+          <h2>Koblingen til prosjektet</h2>
+          <div class="note">RCM i Switch og CTRL-AP her er samme idé: en lovlig vei inn for fabrikk og reparasjon. Forskjellen er at CTRL-AP sletter alt før du slipper inn, mens RCM hadde en feil som slapp angriperen inn med hemmelighetene intakte.</div>
+        </article>
+
+        <nav class="chapter-nav">
+          <span></span>
+          <a data-dir="next" href="lab-2.html"><small>neste</small>Lab 2: Bluetooth Low Energy</a>
+        </nav>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../../assets/js/main.js?v=48"></script>
+  <script src="../../../assets/js/status.js?v=35"></script>
+  <script src="../../../assets/js/begrep.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 4: Effektanalyse (SPA) — MoS · H26</title>
+  <meta name="description" content="Oppsummering av lab 4: Finne et ukjent passord bare ved å måle strømforbruket mens brikken sjekker det, med ChipWhisperer Nano.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var t=localStorage.getItem('h26-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=45">
+</head>
+<body class="theme-mos" data-updated="2026-12-01">
+  <div class="app-shell">
+
+    <aside class="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="sidebar__toggle" data-sidebar-toggle aria-label="Vis/skjul sidepanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+        </button>
+        <a class="topbar__back" href="../index.html">MoS</a>
+        <div class="topbar__crumb">Lab 4</div>
+      </header>
+
+      <main class="content">
+        <header class="page-header">
+          <div class="page-header__eyebrow">MoS · lab-oppsummering</div>
+          <h1>Lab 4: Effektanalyse (SPA)</h1>
+          <p class="page-header__desc">Finne et ukjent passord bare ved å måle strømforbruket mens brikken sjekker det, med ChipWhisperer Nano.</p>
+          <span class="page-header__status" data-status="active"><i></i>eksamen: siste 10 min</span>
+        </header>
+
+        <div class="sourcebar">
+          <a class="tag" href="05-effektanalyse.html">teori og fremgangsmåte · kapittel 05</a>
+          <a class="tag" href="../../../assets/resources/mos/Lab%2304%20-%20Effektanalyse.pdf" target="_blank" rel="noopener">kilde · lab 4-hefte (lokalt)</a>
+        </div>
+
+        <p class="callout"><strong>Kort fortalt:</strong> Vi fant et passord uten å se koden, bare ved å <b>måle strømmen</b> mens brikken sjekket gjetningene våre. Programmet stopper ved første feil tegn, og det synes i strømkurven. Da kan passordet gjettes ett tegn om gangen: rundt 5 × 38 forsøk i stedet for 38<sup>5</sup>.</p>
+
+        <article class="prose">
+          <h2>Hva vi gjorde</h2>
+          <div class="steps"><div class="step"><h4>Oppsett</h4><p>Virtuell maskin fra hardwarehacking.io med Jupyter, ChipWhisperer Nano på USB.</p></div><div class="step"><h4>Ta opp et spor</h4><p>For hver gjetning: nullstill brikken, start måling, send gjetningen, hent 3000 målepunkter.</p></div><div class="step"><h4>Første tegn</h4><p>Plott sporene for alle tegn. Ett spor skiller seg ut: det riktige tegnet tar en annen vei i koden.</p></div><div class="step"><h4>Automatisk</h4><p>Sammenlign hvert spor med et referansespor. Stor forskjell betyr riktig tegn.</p></div><div class="step"><h4>Resten</h4><p>Gjenta for hver posisjon til hele passordet er funnet (h0px3).</p></div><div class="step"><h4>Bytt passord</h4><p>Endre passordet i kildekoden, kompiler og vis at angrepet fortsatt virker.</p></div></div>
+
+          <h2>Hva labben viser om sikkerhet</h2>
+          <p>Labben er laget for å lære, ikke for å være sikker. Det er nettopp det som er poenget å kunne forklare:</p>
+          <div class="dtable-wrap"><table class="dtable"><thead><tr><th>Slik var det i labben</th><th>Slik bør det være i et produkt</th></tr></thead><tbody><tr><td>Koden stopper ved første feil tegn</td><td>Sjekk alle tegn uansett (konstant tid)</td></tr><tr><td>Ubegrenset antall forsøk</td><td>Sperre eller forsinkelse etter mange feil</td></tr><tr><td>Strømforbruket kan måles direkte</td><td>Filtrering og støy gjør målingen vanskeligere</td></tr><tr><td>Samme tid hver gang</td><td>Tilfeldige forsinkelser gjør sporene vanskeligere å sammenligne</td></tr></tbody></table></div>
+
+          <h2>Begreper du bør kunne</h2>
+          <div class="dtable-wrap"><table class="dtable"><thead><tr><th>Begrep</th><th>Forklaring</th></tr></thead><tbody><tr><td>Sidekanal</td><td>Informasjon som lekker utenom det programmet viser: tid, strøm, stråling.</td></tr><tr><td>SPA</td><td>Simple Power Analysis: lese programflyten rett fra ett eller noen få spor.</td></tr><tr><td>DPA / CPA</td><td>Statistikk over mange spor for å finne <i>data</i>, for eksempel en AES-nøkkel. Kocher mfl. 1999.</td></tr><tr><td>Shuntmotstand</td><td>Liten motstand i strømbanen. Spenningen over den er proporsjonal med strømmen (V = I × R).</td></tr><tr><td>ChipWhisperer Nano</td><td>Målbrikke, programmerer, oscilloskop og seriellport i én pakke.</td></tr></tbody></table></div>
+
+          <h2>Spørsmål du kan få</h2>
+          <p>Prøv å svare selv før du åpner svaret.</p>
+          <details class="sol"><summary>Forklar plottene.</summary><div class="sol__body"><p>Sporene er like fram til sammenligningen. Er tegnet feil, avslutter koden tidlig. Er det riktig, går den videre, så kurven endrer form på et bestemt sted. For hvert riktig tegn flytter avviket seg lenger ut. I differanseplottet er alt flatt unntatt én topp for det riktige tegnet.</p></div></details><details class="sol"><summary>Hvorfor er dette så mye raskere enn å prøve alle passord?</summary><div class="sol__body"><p>Fordi hvert tegn kan finnes for seg. Med 38 mulige tegn og 5 posisjoner trengs rundt 5 × 38 = 190 forsøk, i stedet for 38<sup>5</sup>, som er nesten 80 millioner.</p></div></details><details class="sol"><summary>Hvordan måler man strømmen?</summary><div class="sol__body"><p>Med en shuntmotstand i strømbanen (R12, 20 Ω på ChipWhisperer Nano). Spenningen over motstanden følger strømmen, og den måles med oscilloskopet.</p></div></details><details class="sol"><summary>Hva er forskjellen på SPA og DPA?</summary><div class="sol__body"><p>SPA tolker formen på ett eller få spor og finner programflyt. DPA bruker statistikk over mange spor og finner data, også når koden alltid tar samme vei.</p></div></details><details class="sol"><summary>Hvordan beskytter man seg?</summary><div class="sol__body"><p>Sammenlign alle tegn uansett, uten å stoppe tidlig, så tiden og kurven blir lik. I tillegg tilfeldige forsinkelser, sperre etter mange forsøk og støy. Funksjonen <code>password()</code> i lab 5 er skrevet slik.</p></div></details>
+
+          <h2>Koblingen til prosjektet</h2>
+          <div class="note">Lab 4 og 5 viser to forskjellige angrep mot samme passordsjekk. Kode som er trygg mot det ene (konstant tid mot SPA), kan være sårbar for det andre (glitching).</div>
+        </article>
+
+        <nav class="chapter-nav">
+          <a data-dir="prev" href="lab-3.html"><small>forrige</small>Lab 3: MicroPython og MQTT</a>
+          <a data-dir="next" href="lab-5.html"><small>neste</small>Lab 5: Spenningsglitching</a>
+        </nav>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../../assets/js/main.js?v=48"></script>
+  <script src="../../../assets/js/status.js?v=35"></script>
+  <script src="../../../assets/js/begrep.js?v=2"></script>
+</body>
+</html>

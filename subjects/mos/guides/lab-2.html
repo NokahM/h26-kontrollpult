@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 2: Bluetooth Low Energy — MoS · H26</title>
+  <meta name="description" content="Oppsummering av lab 2: Lage en egen BLE-tjeneste på nRF52840-donglen og lese og skrive til den fra mobil og Raspberry Pi, uten noen form for sikkerhet.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var t=localStorage.getItem('h26-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=45">
+</head>
+<body class="theme-mos" data-updated="2026-12-01">
+  <div class="app-shell">
+
+    <aside class="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="sidebar__toggle" data-sidebar-toggle aria-label="Vis/skjul sidepanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+        </button>
+        <a class="topbar__back" href="../index.html">MoS</a>
+        <div class="topbar__crumb">Lab 2</div>
+      </header>
+
+      <main class="content">
+        <header class="page-header">
+          <div class="page-header__eyebrow">MoS · lab-oppsummering</div>
+          <h1>Lab 2: Bluetooth Low Energy</h1>
+          <p class="page-header__desc">Lage en egen BLE-tjeneste på nRF52840-donglen og lese og skrive til den fra mobil og Raspberry Pi, uten noen form for sikkerhet.</p>
+          <span class="page-header__status" data-status="active"><i></i>eksamen: siste 10 min</span>
+        </header>
+
+        <div class="sourcebar">
+          <a class="tag" href="03-ble.html">teori og fremgangsmåte · kapittel 03</a>
+          <a class="tag" href="../../../assets/resources/mos/Lab%2302_HWS_BLE.pdf" target="_blank" rel="noopener">kilde · lab 2-hefte (lokalt)</a>
+        </div>
+
+        <p class="callout"><strong>Kort fortalt:</strong> Vi lagde en egen BLE-tjeneste på donglen med CircuitPython og snakket med den fra mobil og fra en Raspberry Pi. Alt gikk <b>uten paring og uten kryptering</b>: hvem som helst i nærheten kunne lese og skrive. Poenget: BLE kan sikres, men bare hvis man faktisk slår det på.</p>
+
+        <article class="prose">
+          <h2>Hva vi gjorde</h2>
+          <div class="steps"><div class="step"><h4>CircuitPython</h4><p>Donglen fra lab 1 dukker opp som stasjonen CIRCUITPY. Testet pinner og knapp fra Thonny.</p></div><div class="step"><h4>Annonsering</h4><p>Satte et eget navn og startet annonsering (advertising), så enheten synes for andre.</p></div><div class="step"><h4>Lese fra mobil</h4><p>Koblet til med nRF Connect og leste navnet i den standard tjenesten Generic Access (0x1800).</p></div><div class="step"><h4>Egen tjeneste</h4><p>Lagde tjeneste 0xA000 med to verdier: 0xA002 kan skrives, 0xA001 kan leses. Skriver du 1, leser du 0x11.</p></div><div class="step"><h4>Fra Raspberry Pi</h4><p>Fant donglen med et skann, koblet til med adresse og med navn, og skrev og leste fra Python.</p></div></div>
+
+          <h2>Hva labben viser om sikkerhet</h2>
+          <p>Labben er laget for å lære, ikke for å være sikker. Det er nettopp det som er poenget å kunne forklare:</p>
+          <div class="dtable-wrap"><table class="dtable"><thead><tr><th>Slik var det i labben</th><th>Slik bør det være i et produkt</th></tr></thead><tbody><tr><td>Navnet sendes i klartekst</td><td>Ingen identitet i annonseringen</td></tr><tr><td>Ingen paring, alle kan koble til</td><td>Krev paring med LE Secure Connections før tilgang</td></tr><tr><td>0xA002 kan skrives av alle</td><td>Krev kryptert og autentisert tilkobling per verdi</td></tr><tr><td>Fast adresse, lett å spore</td><td>Adresse som bytter seg (RPA)</td></tr><tr><td>Ingen vern mot gjentakelse</td><td>Teller eller engangsverdi, og sjekk av lengde og verdier</td></tr></tbody></table></div>
+
+          <h2>Begreper du bør kunne</h2>
+          <div class="dtable-wrap"><table class="dtable"><thead><tr><th>Begrep</th><th>Forklaring</th></tr></thead><tbody><tr><td>GAP</td><td>Hvordan enheter finner og kobler seg til hverandre: annonsering, roller (sentral og periferi).</td></tr><tr><td>GATT</td><td>Hvordan data er organisert: tjenester (service) med verdier (characteristic), hver med en UUID.</td></tr><tr><td>UUID</td><td>16-bit for standardiserte tjenester (0x180F = batteri). Egne tjenester bør bruke tilfeldige 128-bit UUID-er.</td></tr><tr><td>Read, Write, Notify, Indicate</td><td>Notify sendes uten kvittering, Indicate med kvittering. Klienten slår dem på via CCCD (0x2902).</td></tr><tr><td>Paring og bonding</td><td>Paring lager nøkler, bonding lagrer dem til neste gang.</td></tr><tr><td>Just Works</td><td>Paring uten bekreftelse. Ingen vern mot mellommann. Brukes på enheter uten skjerm og tastatur.</td></tr><tr><td>LE Secure Connections</td><td>Paring med ECDH. Avlytting gir ikke nøkkelen.</td></tr></tbody></table></div>
+
+          <h2>Spørsmål du kan få</h2>
+          <p>Prøv å svare selv før du åpner svaret.</p>
+          <details class="sol"><summary>Notify eller Indicate, hva er forskjellen, og hvem bestemmer?</summary><div class="sol__body"><p>Notify sendes uten kvittering og er raskt. Indicate kvitteres av klienten og er tregere, men sikrere. Serveren sier hva verdien støtter. Klienten slår det på ved å skrive til CCCD (0x2902).</p></div></details><details class="sol"><summary>Hvorfor viser nRF Connect «Unknown Service» for 0xA000, men «Battery Service» for 0x180F?</summary><div class="sol__body"><p>Appen slår opp i listen over tildelte nummer fra Bluetooth SIG. 0x180F er tildelt batteritjenesten. 0xA000 er bare et nummer vi lånte.</p></div></details><details class="sol"><summary>Enheten bytter adresse (RPA), men heter «Rune-sensor». Kan den spores?</summary><div class="sol__body"><p>Ja. Navnet sendes i klartekst og er like fast som en adresse. Adressen som bytter seg, hjelper ikke når navnet er det samme.</p></div></details><details class="sol"><summary>Du har avlyttet kryptert BLE-trafikk. Hva må du ha fått med deg for å lese den?</summary><div class="sol__body"><p>Selve paringen. Med gammel paring og Just Works kan nøkkelen regnes ut fra den (verktøyet crackle). Med LE Secure Connections holder ikke avlytting. Da må du ha nøkkelen fra en av enhetene.</p></div></details><details class="sol"><summary>Nevn to tiltak mot at fremmede skriver til 0xA002.</summary><div class="sol__body"><p>Krev kryptert og autentisert tilkobling (bonding med LE Secure Connections) for verdien. Og legg på autentisering i selve meldingen, for eksempel med en engangsverdi, og sjekk innholdet.</p></div></details>
+
+          <h2>Koblingen til prosjektet</h2>
+          <div class="note">Samme mønster som i Fusée Gelée: en funksjon som er laget for å være åpen (her BLE uten paring, der RCM), blir et angrepspunkt når den mangler sjekker.</div>
+        </article>
+
+        <nav class="chapter-nav">
+          <a data-dir="prev" href="lab-1.html"><small>forrige</small>Lab 1: SWD, bootloader og seriellport</a>
+          <a data-dir="next" href="lab-3.html"><small>neste</small>Lab 3: MicroPython og MQTT</a>
+        </nav>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../../assets/js/main.js?v=48"></script>
+  <script src="../../../assets/js/status.js?v=35"></script>
+  <script src="../../../assets/js/begrep.js?v=2"></script>
+</body>
+</html>

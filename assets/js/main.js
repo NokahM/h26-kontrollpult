@@ -34,6 +34,13 @@
           { n: '5', title: 'Effektanalyse', part: 'Kapittel 5', track: 'page', meta: 'lab 4', href: 'subjects/mos/guides/05-effektanalyse.html' },
           { n: '6', title: 'Glitching', part: 'Kapittel 6', track: 'page', meta: 'lab 5', href: 'subjects/mos/guides/06-glitching.html' }
         ] },
+        { label: 'Labene', items: [
+          { n: 'L1', title: 'Lab 1: SWD og bootloader', part: 'Lab-oppsummering', track: 'page', href: 'subjects/mos/guides/lab-1.html' },
+          { n: 'L2', title: 'Lab 2: Bluetooth LE', part: 'Lab-oppsummering', track: 'page', href: 'subjects/mos/guides/lab-2.html' },
+          { n: 'L3', title: 'Lab 3: MicroPython og MQTT', part: 'Lab-oppsummering', track: 'page', href: 'subjects/mos/guides/lab-3.html' },
+          { n: 'L4', title: 'Lab 4: Effektanalyse', part: 'Lab-oppsummering', track: 'page', href: 'subjects/mos/guides/lab-4.html' },
+          { n: 'L5', title: 'Lab 5: Spenningsglitching', part: 'Lab-oppsummering', track: 'page', href: 'subjects/mos/guides/lab-5.html' }
+        ] },
         { label: 'Eksamen', items: [
           { title: 'Muntlige eksamensspørsmål', part: 'Eksamensøving', meta: '36', tasks: 36, track: 'tasks', href: 'subjects/mos/guides/muntlig-eksamen.html' }
         ] },
@@ -46,7 +53,7 @@
           { title: 'Fusée Gelée og pensum', part: 'Miniprosjekt', href: 'subjects/mos/guides/prosjekt.html' },
           { title: 'Rapportsammendrag', part: 'Miniprosjekt', href: 'subjects/mos/guides/prosjekt-rapport.html' },
           { title: 'Presentasjon', part: 'Miniprosjekt', meta: '10 min', href: 'subjects/mos/guides/presentasjon.html' },
-          { title: 'Lysbilder', part: 'Miniprosjekt', meta: '11', href: 'subjects/mos/guides/lysbilder.html' }
+          { title: 'Lysbilder', part: 'Miniprosjekt', meta: '19', href: 'subjects/mos/guides/lysbilder.html' }
         ] }
       ]
     },
