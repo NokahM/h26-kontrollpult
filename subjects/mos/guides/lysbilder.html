@@ -105,6 +105,9 @@
     .pv-tl tr.cur td { background: #24303D; color: #F5F3EE; font-weight: 600; }
     .pv-tl tr.done td { color: #D5DAE1; }
     .pv-tl .over { color: #F2944F; } .pv-tl .under { color: #8DB4EE; }
+    .pv-tl td.r, .times-box td.r { width: 1%; padding: 0 4px; }
+    .pv-tl button, .times-box td.r button { font: 600 13px 'IBM Plex Sans', Arial, sans-serif; color: #8A93A0; background: none; border: 1px solid transparent; border-radius: 4px; padding: 0 6px; cursor: pointer; }
+    .pv-tl button:hover, .times-box td.r button:hover { color: #F5F3EE; border-color: #4A5260; background: #2C333D; }
     .pv-tl tfoot td { color: #F5F3EE; font-weight: 700; border-bottom: none; position: sticky; bottom: 0; background: #1B2028; border-top: 1px solid #2C333D; }
     .pv-notes { grid-column: 1 / 3; grid-row: 3; }
     .pv-box .viewport { position: relative; inset: auto; flex: none; width: 100%; aspect-ratio: 16 / 9; display: block; overflow: hidden; }
@@ -216,7 +219,7 @@
 </div>
 <div style="display:flex;flex-direction:column;gap:8px">
 <h3 style="font-size:36px;font-weight:600">Hvordan på Switch</h3>
-<p style="font-size:30px;line-height:1.4;color:#4A5260">VOL+ og HOME ved oppstart. HOME lages ved å kortslutte pin 10 på høyre Joy-Con-skinne mot jord.</p>
+<p style="font-size:30px;line-height:1.4;color:#4A5260">VOL+ og HOME ved oppstart. HOME lages ved å kortslutte pin 10 i høyre skinne, der høyre Joy-Con sitter, mot jord.</p>
 </div>
 </div>
 <div style="flex:2;display:flex;flex-direction:column;justify-content:center;gap:24px;background:#161B22;padding:56px;border-radius:16px">
@@ -224,13 +227,13 @@
 <p style="font-size:40px;line-height:1.3;font-weight:600;color:#F5F3EE">Koden som tar imot USB-forespørslene, kjører før noen signatur er sjekket.</p>
 </div>
 </div>
-<aside>RCM, USB Recovery Mode, er en nødmodus som ligger i selve BootROM-en. I RCM laster ikke brikken bootloaderen fra lagringen, men venter på et lite program over USB. NVIDIA laget den for fabrikkflashing og for å redde enheter der lagringen er ødelagt. På Switch starter man RCM med VOL+ og HOME ved oppstart. HOME-signalet går gjennom høyre Joy-Con-skinne og kan lages ved å kortslutte pin 10 mot jord med en enkel RCM-jig. RCM i seg selv er ikke en feil, akkurat som CTRL-AP i kapittel 2. Poenget er at koden som tar imot USB-forespørslene, kjører før signatursjekken. Det er angrepsflaten. Angrepet krever fysisk tilgang, derfor CVSS 6,8. (ca. 1,5 min)</aside>
+<aside>RCM, USB Recovery Mode, er en nødmodus som ligger i selve BootROM-en. I RCM laster ikke brikken bootloaderen fra lagringen, men venter på et lite program over USB. NVIDIA laget den for fabrikkflashing og for å redde enheter der lagringen er ødelagt. På Switch starter man RCM med VOL+ og HOME ved oppstart. HOME-signalet går gjennom høyre skinne, der høyre Joy-Con sitter, og kan lages ved å kortslutte pin 10 mot jord med en enkel RCM-jig. RCM i seg selv er ikke en feil, akkurat som CTRL-AP i kapittel 2. Poenget er at koden som tar imot USB-forespørslene, kjører før signatursjekken. Det er angrepsflaten. Angrepet krever fysisk tilgang, derfor CVSS 6,8. (ca. 1,5 min)</aside>
 </section>
 <section id="rcm-praksis" data-tid="0.5" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px"><div style="display:flex;flex-direction:column;gap:16px"><p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#2F5FA8">2 · RCM</p><h2 style="font-size:72px;font-weight:600;line-height:1.1">Inn i RCM på en Switch</h2></div>
 <div style="display:flex;gap:56px;flex:1;min-height:0">
 <figure class="photo" style="flex:1.05;margin:0">
-<img src="../../../assets/img/mos/joycon-skinne.jpg" alt="En blå Joy-Con sett fra siden, med skinna som festes i konsollen.">
-<figcaption><b>Joy-Con-skinna.</b> Den glir inn i en skinne på siden av konsollen. Gjennom høyre skinne går blant annet HOME-signalet, på pin 10.</figcaption>
+<img src="../../../assets/img/mos/switch-skinne.jpg" alt="Nintendo Switch-konsollen uten Joy-Con, sett fra siden, med skinna der en Joy-Con skyves inn." style="object-fit:contain;background:#FFFFFF">
+<figcaption><b>Skinna på siden av konsollen</b>, med Joy-Con tatt av. Skinnene på begge sider ser like ut. RCM-jiggen skyves inn i den høyre, der HOME-signalet går på pin 10.</figcaption>
 <p class="credit">Foto: Evan-Amos, Wikimedia Commons, offentlig eiendom</p>
 </figure>
 <div style="flex:1;display:flex;flex-direction:column;gap:28px;min-height:0">
@@ -252,7 +255,7 @@
 </ol>
 </div>
 </div>
-<aside>Slik ser RCM ut i praksis. Bildet viser skinna på en Joy-Con. Konsollen har en tilsvarende skinne på hver side, og gjennom høyre skinne går HOME-signalet på pin 10. En RCM-jig er bare en liten plastbit med en ledning som kobler pin 10 til jord når den skyves inn i skinna. Da tror BootROM at HOME holdes inne. Med VOL+ og POWER starter konsollen i RCM. Skjermen er svart, og BootROM venter på et program over USB. Skissen av jiggen er tegnet av oss, den viser prinsippet og ikke nøyaktig hvor jordpinnen sitter. (ca. 0,5 min)</aside>
+<aside>Slik ser RCM ut i praksis. Bildet viser skinna på siden av konsollen, der en Joy-Con skyves inn. Konsollen har en slik skinne på hver side, og gjennom den høyre går HOME-signalet på pin 10. En RCM-jig er bare en liten plastbit med en ledning som kobler pin 10 til jord når den skyves inn i skinna. Da tror BootROM at HOME holdes inne. Med VOL+ og POWER starter konsollen i RCM. Skjermen er svart, og BootROM venter på et program over USB. Skissen av jiggen er tegnet av oss, den viser prinsippet og ikke nøyaktig hvor jordpinnen sitter. (ca. 0,5 min)</aside>
 </section>
 <section id="vuln" data-tid="1.25" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:space-between">
 <div style="display:flex;flex-direction:column;gap:16px">
@@ -542,7 +545,7 @@
 </div>
 <aside>Kildelisten fra prosjektbeskrivelsen. Vis den bare hvis eksaminator spør, eller la den stå mens dere tar spørsmål.</aside>
 </section>
-<section id="image-credits" data-tid="0" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px"><h2 style="font-size:72px;font-weight:600;line-height:1.1">Bildekilder</h2><div style="display:flex;flex-direction:column;gap:22px;font-size:24px;line-height:1.45;color:#4A5260"><p>Alle bilder fra Wikimedia Commons (commons.wikimedia.org), nedskalert. Figurene og jig-skissen er laget av oss.</p><p>Joy-Con-skinne og Switch 2017: Evan-Amos, «Nintendo-Switch-JoyCon-Rail.jpg» og «Nintendo-Switch-Console-Docked-wJoyConRB.jpg», offentlig eiendom.</p><p>Switch Lite: DYVER, «Nintendo Switch Lite Grey - 01.jpg», CC BY-SA 4.0.</p><p>Switch OLED: PantheraLeo1359531, «Nintendo Switch – OLED-Modell-Konsole 20230506 HOF01643 RAW-Export.png», CC BY 4.0.</p><p>Innsiden av en Switch: PantheraLeo1359531, «Innenleben der Nintendo Switch 20230405 HOF09139 RAW-Export.png», CC BY 4.0.</p><p>Tegra X1: Fritzchens Fritz, «NVIDIA@20nm@TegraX1@Erista@Shield TV … DSC00808», CC0.</p></div><aside>Kreditering for bildene. Trenger ikke vises, men skal være med.</aside></section>
+<section id="image-credits" data-tid="0" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px"><h2 style="font-size:72px;font-weight:600;line-height:1.1">Bildekilder</h2><div style="display:flex;flex-direction:column;gap:22px;font-size:24px;line-height:1.45;color:#4A5260"><p>Alle bilder fra Wikimedia Commons (commons.wikimedia.org), nedskalert. Figurene og jig-skissen er laget av oss.</p><p>Skinna på konsollen og Switch 2017: Evan-Amos, «Nintendo-Switch-Console-Flat-Side.jpg» (beskåret) og «Nintendo-Switch-Console-Docked-wJoyConRB.jpg», offentlig eiendom.</p><p>Switch Lite: DYVER, «Nintendo Switch Lite Grey - 01.jpg», CC BY-SA 4.0.</p><p>Switch OLED: PantheraLeo1359531, «Nintendo Switch – OLED-Modell-Konsole 20230506 HOF01643 RAW-Export.png», CC BY 4.0.</p><p>Innsiden av en Switch: PantheraLeo1359531, «Innenleben der Nintendo Switch 20230405 HOF09139 RAW-Export.png», CC BY 4.0.</p><p>Tegra X1: Fritzchens Fritz, «NVIDIA@20nm@TegraX1@Erista@Shield TV … DSC00808», CC0.</p></div><aside>Kreditering for bildene. Trenger ikke vises, men skal være med.</aside></section>
   </div></div>
 
   <section class="notes" id="notes" hidden aria-live="polite"><strong>Talenotater</strong><p id="notes-text"></p></section>
@@ -564,7 +567,7 @@
       <h2 id="times-title">Tid per lysbilde</h2>
       <p><span id="times-state"></span> Avvik over 25 % av planen er oransje, under er blå. Målingen tåler at siden lastes på nytt.</p>
       <table>
-        <thead><tr><th>Nr</th><th>Lysbilde</th><th>Brukt</th><th>Plan</th><th>Avvik</th></tr></thead>
+        <thead><tr><th>Nr</th><th>Lysbilde</th><th>Brukt</th><th>Plan</th><th>Avvik</th><th></th></tr></thead>
         <tbody id="times-body"></tbody>
         <tfoot id="times-foot"></tfoot>
       </table>
@@ -606,6 +609,7 @@
       if (msg.type === 'goto') show(msg.i, msg.step || 0, true);
       else if (msg.type === 'timer') {
         if (msg.reset) resetTimer(true);
+        else if (typeof msg.resetSlide === 'number') resetSlide(msg.resetSlide, true);
         else setRunning(!!msg.running, true);
       }
       else if (msg.type === 'hello' && !PRESENTER) send({ type: 'goto', i: i, step: step });
@@ -751,6 +755,18 @@
       if (!silent) send({ type: 'timer', reset: true });
     }
 
+    // Nullstill tiden på ett lysbilde. Totaltiden trekkes ned like mye, så den er summen av lysbildene.
+    function resetSlide(k, silent) {
+      bank();
+      var used = timer.slideMs[k];
+      timer.slideMs[k] = 0;
+      timer.acc -= used;
+      tlScrolledTo = -1;
+      document.getElementById('times').dataset.fresh = '1';
+      saveTimes(); tick(); renderTimes();
+      if (!silent) send({ type: 'timer', resetSlide: k });
+    }
+
     function pad(n) { return (n < 10 ? '0' : '') + n; }
     function mmss(ms) { var t = Math.round(ms / 1000); return Math.floor(t / 60) + ':' + pad(t % 60); }
     function tick() {
@@ -771,16 +787,18 @@
     function renderTimeList() {
       var body = document.getElementById('pv-tl-body');
       if (!body) return;
+      if (document.getElementById('pv-tl').matches(':hover') && tlScrolledTo === i) return;   // ikke tegn om under et klikk
       var rows = [], sumUsed = 0, sumPlan = 0;
       slides.forEach(function (s, k) {
         var used = slideTime(k), p = plan[k] * 60000;
         sumUsed += used; sumPlan += p;
         var cls = p && used > p * 1.25 ? 'over' : (p && used && k !== i && used < p * 0.75 ? 'under' : '');
         rows.push('<tr class="' + (k === i ? 'cur' : (used ? 'done' : '')) + '"><td class="n">' + (k + 1) + '</td><td class="t">' +
-          titles[k].replace(/</g, '&lt;') + '</td><td class="n ' + cls + '">' + mmss(used) + '</td><td class="n">' + (p ? mmss(p) : '–') + '</td></tr>');
+          titles[k].replace(/</g, '&lt;') + '</td><td class="n ' + cls + '">' + mmss(used) + '</td><td class="n">' + (p ? mmss(p) : '–') + '</td>' +
+          '<td class="r">' + (used ? '<button data-reset="' + k + '" title="Nullstill tiden på dette lysbildet">↺</button>' : '') + '</td></tr>');
       });
       body.innerHTML = rows.join('');
-      document.getElementById('pv-tl-foot').innerHTML = '<tr><td></td><td>Totalt</td><td class="n">' + mmss(sumUsed) + '</td><td class="n">' + mmss(sumPlan) + '</td></tr>';
+      document.getElementById('pv-tl-foot').innerHTML = '<tr><td></td><td>Totalt</td><td class="n">' + mmss(sumUsed) + '</td><td class="n">' + mmss(sumPlan) + '</td><td></td></tr>';
       if (tlScrolledTo !== i) {   // hold lysbildet vi står på synlig i listen
         tlScrolledTo = i;
         var row = body.children[i], box = document.getElementById('pv-tl');
@@ -791,6 +809,8 @@
     function renderTimes() {
       var box = document.getElementById('times');
       if (box.hidden) return;
+      if (document.getElementById('times-body').matches(':hover') && !box.dataset.fresh) return;
+      delete box.dataset.fresh;
       var rows = [], sumUsed = 0, sumPlan = 0;
       slides.forEach(function (s, k) {
         var used = slideTime(k), p = plan[k] * 60000, diff = used - p;
@@ -798,17 +818,19 @@
         var cls = p && diff > p * 0.25 ? 'over' : (p && used && diff < -p * 0.25 ? 'under' : '');
         rows.push('<tr' + (k === i ? ' class="cur"' : '') + '><td class="n">' + (k + 1) + '</td><td>' + titles[k].replace(/</g, '&lt;') +
           '</td><td class="n">' + mmss(used) + '</td><td class="n">' + (p ? mmss(p) : '–') + '</td><td class="n ' + cls + '">' +
-          (p ? (diff >= 0 ? '+' : '−') + mmss(Math.abs(diff)) : '') + '</td></tr>');
+          (p ? (diff >= 0 ? '+' : '−') + mmss(Math.abs(diff)) : '') + '</td><td class="r">' +
+          (used ? '<button data-reset="' + k + '" title="Nullstill tiden på dette lysbildet">↺</button>' : '') + '</td></tr>');
       });
       document.getElementById('times-body').innerHTML = rows.join('');
       var d = sumUsed - sumPlan;
       document.getElementById('times-foot').innerHTML = '<tr><td></td><td>Totalt</td><td class="n">' + mmss(sumUsed) + '</td><td class="n">' +
-        mmss(sumPlan) + '</td><td class="n">' + (d >= 0 ? '+' : '−') + mmss(Math.abs(d)) + '</td></tr>';
+        mmss(sumPlan) + '</td><td class="n">' + (d >= 0 ? '+' : '−') + mmss(Math.abs(d)) + '</td><td></td></tr>';
       document.getElementById('times-state').textContent = timer.running ? 'Tidtakeren går.' : 'Tidtakeren står på pause.';
     }
     function toggleTimes() {
       var box = document.getElementById('times');
       box.hidden = !box.hidden;
+      box.dataset.fresh = '1';
       renderTimes();
     }
     function timesCsv() {
@@ -831,6 +853,11 @@
       var text = timesCsv().replace(/;/g, '\t');
       if (navigator.clipboard) navigator.clipboard.writeText(text);
     }
+    function onResetClick(e) {
+      var b = e.target.closest && e.target.closest('button[data-reset]');
+      if (b) { e.stopPropagation(); resetSlide(+b.getAttribute('data-reset')); }
+    }
+    document.getElementById('times-body').addEventListener('click', onResetClick);
     document.getElementById('times-close').onclick = toggleTimes;
     document.getElementById('times-csv').onclick = downloadCsv;
     document.getElementById('times-copy').onclick = copyTimes;
@@ -873,6 +900,7 @@
       document.getElementById('pv-timer').onclick = toggleTimer;
       document.getElementById('pv-reset').onclick = function () { resetTimer(); };
       document.getElementById('pv-times').onclick = toggleTimes;
+      document.getElementById('pv-tl-body').addEventListener('click', onResetClick);
     }
 
     /* ---- Oppsett ---- */
@@ -897,7 +925,8 @@
       else if (k === 'End') show(slides.length - 1, maxSteps[slides.length - 1]);
       else if (k === 'f' || k === 'F') fullscreen();
       else if (PRESENTER && (k === 't' || k === 'T')) toggleTimer();
-      else if (PRESENTER && (k === 'r' || k === 'R')) resetTimer();
+      else if (k === 'R' && e.shiftKey) resetSlide(i);
+      else if (PRESENTER && k === 'r') resetTimer();
       else if (!PRESENTER && (k === 'n' || k === 'N')) toggleNotes();
       else if (!PRESENTER && (k === 'p' || k === 'P')) openPresenter();
       else if (k === 'z' || k === 'Z') toggleTimes();
