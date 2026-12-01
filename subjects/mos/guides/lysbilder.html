@@ -43,6 +43,33 @@
     .notes[hidden] { display: none; }
     .notes strong { color: #F2944F; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: 4px; }
 
+    /* Trinnvis visning: data-step="k" vises fra trinn k (→ viser neste trinn før neste lysbilde). */
+    .slide [data-step] { transition: opacity .35s ease; }
+    .slide .is-hidden { opacity: 0; }
+
+    /* Figurer på lysbildene (samme oppbygning som figurene på studiesida, i lysbildefargene). */
+    .sfig { width: 100%; height: auto; display: block; }
+    .sfig .node rect { fill: #FBFAF7; stroke: #CFCAC0; stroke-width: 1.5; }
+    .sfig .node--good rect { fill: #DCE6F5; stroke: #2F5FA8; stroke-width: 2; }
+    .sfig .node--good .t1 { fill: #1F4580; }
+    .sfig .node--attack rect { fill: #F7E6DA; stroke: #B8501A; stroke-width: 2; }
+    .sfig .node--attack .t1 { fill: #B8501A; }
+    .sfig .t1 { font: 600 16px 'IBM Plex Sans', Arial, sans-serif; fill: #1B2028; }
+    .sfig .t2 { font: 13.5px 'IBM Plex Sans', Arial, sans-serif; fill: #4A5260; }
+    .sfig .lbl { font: 13.5px 'IBM Plex Sans', Arial, sans-serif; fill: #4A5260; }
+    .sfig .mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+    .sfig .edge { fill: none; stroke: #8A93A0; stroke-width: 1.75; }
+    .sfig .edge--attack { stroke: #B8501A; stroke-width: 2.25; }
+    .sfig .edge--good { stroke: #2F5FA8; stroke-width: 2.25; }
+    .sfig .panel { fill: none; stroke: #CFCAC0; stroke-width: 1.25; }
+
+    /* Bilder på lysbildene */
+    .slide figure.photo { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+    .slide figure.photo img { width: 100%; flex: 1; min-height: 0; object-fit: cover; border-radius: 12px; border: 1px solid #CFCAC0; background: #E9E5DC; }
+    .slide figure.photo figcaption { font-size: 22px; line-height: 1.35; color: #4A5260; }
+    .slide figure.photo figcaption b { color: #1B2028; }
+    .slide .credit { font-size: 15px; color: #8A93A0; }
+
     /* I fullskjerm (på projektoren) skjules knapperaden til musa er over den. */
     html:fullscreen .bar { opacity: 0; }
     html:fullscreen .bar:hover { opacity: 1; }
@@ -72,6 +99,14 @@
   </style>
 </head>
 <body>
+  <!-- Pilspisser som figurene deler. Ligger utenfor lysbildene så de også virker i forhåndsvisningen. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="sa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#8A93A0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+      <marker id="sa-attack" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#B8501A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+      <marker id="sa-good" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#2F5FA8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    </defs>
+  </svg>
   <div class="viewport"><div class="stage" id="stage">
 <section id="cover" class="slide" data-transition="fade" style="background:#161B22;color:#F5F3EE;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:space-between">
 <p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F2944F">Maskinvare og sikkerhet · USN · miniprosjekt</p>
@@ -155,6 +190,34 @@
 </div>
 <aside>RCM, USB Recovery Mode, er en nødmodus som ligger i selve BootROM-en. I RCM laster ikke brikken bootloaderen fra lagringen, men venter på et lite program over USB. NVIDIA laget den for fabrikkflashing og for å redde enheter der lagringen er ødelagt. På Switch starter man RCM med VOL+ og HOME ved oppstart. HOME-signalet går gjennom høyre Joy-Con-skinne og kan lages ved å kortslutte pin 10 mot jord med en enkel RCM-jig. RCM i seg selv er ikke en feil, akkurat som CTRL-AP i kapittel 2. Poenget er at koden som tar imot USB-forespørslene, kjører før signatursjekken. Det er angrepsflaten. Angrepet krever fysisk tilgang, derfor CVSS 6,8. (ca. 1,5 min)</aside>
 </section>
+<section id="rcm-praksis" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px"><div style="display:flex;flex-direction:column;gap:16px"><p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#2F5FA8">2 · RCM</p><h2 style="font-size:72px;font-weight:600;line-height:1.1">Inn i RCM på en Switch</h2></div>
+<div style="display:flex;gap:56px;flex:1;min-height:0">
+<figure class="photo" style="flex:1.05;margin:0">
+<img src="../../../assets/img/mos/joycon-skinne.jpg" alt="En blå Joy-Con sett fra siden, med skinna som festes i konsollen.">
+<figcaption><b>Joy-Con-skinna.</b> Den glir inn i en skinne på siden av konsollen. Gjennom høyre skinne går blant annet HOME-signalet, på pin 10.</figcaption>
+<p class="credit">Foto: Evan-Amos, Wikimedia Commons, offentlig eiendom</p>
+</figure>
+<div style="flex:1;display:flex;flex-direction:column;gap:28px;min-height:0">
+<svg class="sfig" viewBox="0 0 560 180" role="img" aria-label="Skisse av en RCM-jig i høyre skinne: en ledning kobler pin 10 til jord.">
+<text class="lbl" x="20" y="60">høyre skinne på konsollen (skisse)</text>
+<rect x="20" y="70" width="520" height="56" rx="10" style="fill:#E9E5DC;stroke:#A9A396;stroke-width:1.5"/>
+<rect x="40" y="88" width="16" height="20" rx="2" style="fill:#A9A396"/><rect x="80" y="88" width="16" height="20" rx="2" style="fill:#A9A396"/><rect x="120" y="88" width="16" height="20" rx="2" style="fill:#A9A396"/><rect x="160" y="88" width="16" height="20" rx="2" style="fill:#A9A396"/><rect x="200" y="88" width="16" height="20" rx="2" style="fill:#A9A396"/><rect x="240" y="88" width="16" height="20" rx="2" style="fill:#A9A396"/><rect x="280" y="88" width="16" height="20" rx="2" style="fill:#A9A396"/><rect x="320" y="88" width="16" height="20" rx="2" style="fill:#A9A396"/><rect x="360" y="88" width="16" height="20" rx="2" style="fill:#A9A396"/><rect x="400" y="88" width="16" height="20" rx="2" style="fill:#B8501A"/>
+<rect x="478" y="84" width="44" height="28" rx="4" style="fill:#2F5FA8"/>
+<path d="M408 88 C 408 34, 500 34, 500 82" style="fill:none;stroke:#2F5FA8;stroke-width:4;stroke-linecap:round"/>
+<text class="t1" x="408" y="150" text-anchor="middle" style="fill:#B8501A">pin 10</text>
+<text class="t1" x="500" y="150" text-anchor="middle" style="fill:#2F5FA8">jord</text>
+<text class="lbl" x="300" y="24" text-anchor="middle" style="fill:#2F5FA8;font-weight:600">jiggen = en ledning mellom pin 10 og jord</text>
+</svg>
+<ol style="font-size:30px;line-height:1.4;display:flex;flex-direction:column;gap:14px">
+<li>Slå av konsollen.</li>
+<li>Skyv jiggen inn i høyre skinne. Den kobler pin 10 til jord, som om HOME holdes inne.</li>
+<li>Hold VOL+ og trykk POWER.</li>
+<li>Skjermen forblir svart: BootROM venter på USB.</li>
+</ol>
+</div>
+</div>
+<aside>Slik ser RCM ut i praksis. Bildet viser skinna på en Joy-Con. Konsollen har en tilsvarende skinne på hver side, og gjennom høyre skinne går HOME-signalet på pin 10. En RCM-jig er bare en liten plastbit med en ledning som kobler pin 10 til jord når den skyves inn i skinna. Da tror BootROM at HOME holdes inne. Med VOL+ og POWER starter konsollen i RCM. Skjermen er svart, og BootROM venter på et program over USB. Skissen av jiggen er tegnet av oss, den viser prinsippet og ikke nøyaktig hvor jordpinnen sitter. (ca. 0,5 min)</aside>
+</section>
 <section id="vuln" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:space-between">
 <div style="display:flex;flex-direction:column;gap:16px">
 <p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#B8501A">3 · Sårbarheten</p>
@@ -220,6 +283,13 @@
 </div>
 <aside>DMA-bufferet ligger rett under stacken til BootROM i minnet. Med en stor nok lengde fortsetter kopien forbi bufferet og overskriver stacken, med data angriperen har lastet opp på forhånd gjennom den vanlige opplastingen i RCM. På stacken ligger returadressen. Når funksjonen returnerer, hopper prosessoren dit angriperen har bestemt. Oppsettet i minnet er likt på alle enheter med samme BootROM, og angriperen fyller området med samme adresse mange ganger, så det treffer hver gang. (Steg 3 totalt ca. 2,5 min)</aside>
 </section>
+<section id="steps4" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px"><div style="display:flex;flex-direction:column;gap:16px"><p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#B8501A">3 · Sårbarheten</p><h2 style="font-size:72px;font-weight:600;line-height:1.1">Angrepet i fire steg</h2></div>
+<svg class="sfig" viewBox="0 0 770 400" style="flex:1;min-height:0;height:100%" role="img" aria-label="RCM-angrepet i fire steg: opplasting, forespørsel med stor wLength, overflyt inn i stacken, retur til angriperens kode."><g><rect class="panel" x="10" y="10" width="175" height="380" rx="8"/><text class="t1" x="97.5" y="36" text-anchor="middle">1 · Opplasting</text><text class="t2" x="97.5" y="56" text-anchor="middle">PC sender koden med</text><text class="t2" x="97.5" y="72" text-anchor="middle">vanlig RCM-opplasting</text><g class="node node--attack"><rect x="32" y="110" width="131" height="54" rx="6"/><text class="t1" x="97.5" y="133" text-anchor="middle">Payload</text><text class="t2" x="97.5" y="151" text-anchor="middle">angriperens kode</text></g><g class="node"><rect x="32" y="180" width="131" height="54" rx="6"/><text class="t1" x="97.5" y="203" text-anchor="middle">Stack</text><text class="t2" x="97.5" y="221" text-anchor="middle">returadresse</text></g><g class="node"><rect x="32" y="250" width="131" height="54" rx="6"/><text class="t1" x="97.5" y="273" text-anchor="middle">DMA-buffer</text><text class="t2" x="97.5" y="291" text-anchor="middle">0x40009000</text></g><path class="edge edge--attack" d="M97.5 80 L 97.5 106" marker-end="url(#sa-attack)"/><text class="lbl" x="97.5" y="336" text-anchor="middle">Koden ligger i IRAM,</text><text class="lbl" x="97.5" y="354" text-anchor="middle">men får ikke kjøre ennå</text></g>
+<g data-step="1"><rect class="panel" x="200" y="10" width="175" height="380" rx="8"/><text class="t1" x="287.5" y="36" text-anchor="middle">2 · Forespørsel</text><text class="t2" x="287.5" y="56" text-anchor="middle">PC sender GET_STATUS,</text><text class="t2" x="287.5" y="72" text-anchor="middle">stor wLength, ingen kode</text><g class="node node--attack"><rect x="222" y="110" width="131" height="54" rx="6"/><text class="t1" x="287.5" y="133" text-anchor="middle">Payload</text><text class="t2" x="287.5" y="151" text-anchor="middle">angriperens kode</text></g><g class="node"><rect x="222" y="180" width="131" height="54" rx="6"/><text class="t1" x="287.5" y="203" text-anchor="middle">Stack</text><text class="t2" x="287.5" y="221" text-anchor="middle">returadresse</text></g><g class="node node--attack"><rect x="222" y="250" width="131" height="54" rx="6"/><text class="t1" x="287.5" y="273" text-anchor="middle">DMA-buffer</text><text class="t2" x="287.5" y="291" text-anchor="middle">0x40009000</text></g><path class="edge edge--attack" d="M211 80 L 211 277 L 219 277" marker-end="url(#sa-attack)"/><text class="lbl" x="287.5" y="336" text-anchor="middle">Svaret skal være 2 byte,</text><text class="lbl" x="287.5" y="354" text-anchor="middle">men wLength brukes direkte</text></g>
+<g data-step="2"><rect class="panel" x="390" y="10" width="175" height="380" rx="8"/><text class="t1" x="477.5" y="36" text-anchor="middle">3 · Overflyt</text><text class="t2" x="477.5" y="56" text-anchor="middle">BootROM kopierer</text><text class="t2" x="477.5" y="72" text-anchor="middle">wLength byte</text><g class="node node--attack"><rect x="412" y="110" width="131" height="54" rx="6"/><text class="t1" x="477.5" y="133" text-anchor="middle">Payload</text><text class="t2" x="477.5" y="151" text-anchor="middle">angriperens kode</text></g><g class="node node--attack"><rect x="412" y="180" width="131" height="54" rx="6"/><text class="t1" x="477.5" y="203" text-anchor="middle">Stack</text><text class="t2" x="477.5" y="221" text-anchor="middle">returadr. → payload</text></g><g class="node"><rect x="412" y="250" width="131" height="54" rx="6"/><text class="t1" x="477.5" y="273" text-anchor="middle">DMA-buffer</text><text class="t2" x="477.5" y="291" text-anchor="middle">0x40009000</text></g><path class="edge edge--attack" d="M543 277 C 562 277, 562 207, 547 207" marker-end="url(#sa-attack)"/><text class="lbl" x="477.5" y="336" text-anchor="middle">Kopien går forbi bufferet</text><text class="lbl" x="477.5" y="354" text-anchor="middle">og overskriver returadressen</text></g>
+<g data-step="3"><rect class="panel" x="580" y="10" width="175" height="380" rx="8"/><text class="t1" x="667.5" y="36" text-anchor="middle">4 · Retur</text><text class="t2" x="667.5" y="56" text-anchor="middle">Funksjonen returnerer</text><text class="t2" x="667.5" y="72" text-anchor="middle">til returadressen</text><g class="node node--attack"><rect x="602" y="110" width="131" height="54" rx="6"/><text class="t1" x="667.5" y="133" text-anchor="middle">Payload</text><text class="t2" x="667.5" y="151" text-anchor="middle">kjører på BPMP</text></g><g class="node node--attack"><rect x="602" y="180" width="131" height="54" rx="6"/><text class="t1" x="667.5" y="203" text-anchor="middle">Stack</text><text class="t2" x="667.5" y="221" text-anchor="middle">returadr. → payload</text></g><g class="node"><rect x="602" y="250" width="131" height="54" rx="6"/><text class="t1" x="667.5" y="273" text-anchor="middle">DMA-buffer</text><text class="t2" x="667.5" y="291" text-anchor="middle">0x40009000</text></g><path class="edge edge--attack" d="M602 207 C 586 207, 586 137, 598 137" marker-end="url(#sa-attack)"/><text class="lbl" x="667.5" y="336" text-anchor="middle">Angriperens kode kjører,</text><text class="lbl" x="667.5" y="354" text-anchor="middle">før noen signatursjekk</text></g></svg>
+<aside>Trykk → for hvert steg. Steg 1: angriperen laster opp koden med den vanlige opplastingen i RCM. Den havner i IRAM, men får ikke kjøre, fordi signaturen ikke er sjekket. Steg 2: så sendes en GET_STATUS med stor wLength. Den inneholder ingen kode, bare et tall. Svaret skal være 2 byte. Steg 3: BootROM bruker wLength direkte, og kopien går forbi DMA-bufferet og opp i stacken. Returadressen blir overskrevet med adressen til den opplastede koden. Steg 4: når funksjonen returnerer, hopper prosessoren dit, og angriperens kode kjører på BPMP, før noen signatursjekk. Poenget: det er ikke koden som havner på stacken, men en peker til den. (ca. 1 min)</aside>
+</section>
 <section id="chain" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:space-between">
 <div style="display:flex;flex-direction:column;gap:16px">
 <p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#B8501A">4 · Konsekvensen</p>
@@ -271,6 +341,44 @@
 <p style="font-size:30px;line-height:1.4;color:#4A5260">De to første radene er samme konsoll med samme brikkemodell. Forskjellen synes bare på hvordan BootROM oppfører seg, eller i serienummerlister fra brukermiljøet.</p>
 <aside>Det er ikke «Switch» som er sårbar, men brikken: Tegra X1, T210, uten iPatch-rettelsen. Alle enheter med en slik brikke har samme BootROM og samme feil, også enheter som ikke er laget av Nintendo, for eksempel Shield TV og Jetson TX1. Konsoller laget fra midten av 2018 har iPatch og er ikke sårbare, og fra 2019 kom den nye brikken Mariko i den reviderte Switch, Lite og OLED. Merk: sjekk listen over andre T210-enheter mot NVIDIAs sikkerhetsvarsel før eksamen. (ca. 1,5 min)</aside>
 </section>
+<section id="devices-photos" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px"><div style="display:flex;flex-direction:column;gap:16px"><p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#2F5FA8">5 · Berørte enheter</p><h2 style="font-size:72px;font-weight:600;line-height:1.1">Utenpå likner de, inni er brikken forskjellig</h2></div>
+<div style="display:flex;gap:40px;flex:1;min-height:0">
+<figure class="photo" style="flex:1;margin:0">
+<img src="../../../assets/img/mos/switch-2017.jpg" alt="Den første Nintendo Switch i dokken, med Joy-Con i grepet." style="object-fit:contain;background:#FBFAF7">
+<figcaption><b>Switch, 2017</b><br>T210 «Erista»</figcaption>
+<p style="font-size:24px;font-weight:600;padding:8px 18px;border-radius:999px;align-self:flex-start;background:#F7E6DA;color:#B8501A">Sårbar hvis laget før midten av 2018</p>
+<p class="credit">Foto: Evan-Amos, Wikimedia Commons, offentlig eiendom</p>
+</figure>
+<figure class="photo" style="flex:1;margin:0">
+<img src="../../../assets/img/mos/switch-lite.jpg" alt="En grå Nintendo Switch Lite." style="object-fit:contain;background:#FBFAF7">
+<figcaption><b>Switch Lite, 2019</b><br>T210B01 «Mariko»</figcaption>
+<p style="font-size:24px;font-weight:600;padding:8px 18px;border-radius:999px;align-self:flex-start;background:#DCE6F5;color:#2F5FA8">Ikke sårbar</p>
+<p class="credit">Foto: DYVER, Wikimedia Commons, CC BY-SA 4.0</p>
+</figure>
+<figure class="photo" style="flex:1;margin:0">
+<img src="../../../assets/img/mos/switch-oled.jpg" alt="Nintendo Switch OLED-modellen med Joy-Con festet." style="object-fit:contain;background:#FBFAF7">
+<figcaption><b>Switch OLED, 2021</b><br>T210B01 «Mariko»</figcaption>
+<p style="font-size:24px;font-weight:600;padding:8px 18px;border-radius:999px;align-self:flex-start;background:#DCE6F5;color:#2F5FA8">Ikke sårbar</p>
+<p class="credit">Foto: PantheraLeo1359531, Wikimedia Commons, CC BY 4.0</p>
+</figure>
+</div>
+<aside>Tre modeller. Den første Switch fra 2017 har T210, Erista, og er sårbar hvis den er laget før midten av 2018. Etter det fikk nye T210-brikker iPatch-rettelsen. Switch Lite og OLED har den nye brikken T210B01, Mariko, og er ikke sårbare. Merk: den reviderte Switch fra 2019 ser ut som den fra 2017, men har Mariko. Man kan altså ikke se på utsiden om en konsoll er sårbar. (ca. 0,5 min)</aside>
+</section>
+<section id="chip" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px"><div style="display:flex;flex-direction:column;gap:16px"><p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#2F5FA8">5 · Berørte enheter</p><h2 style="font-size:72px;font-weight:600;line-height:1.1">Tegra X1: brikken det handler om</h2></div>
+<div style="display:flex;gap:48px;flex:1;min-height:0">
+<figure class="photo" style="flex:0.8;margin:0">
+<img src="../../../assets/img/mos/tegra-x1-erista.jpg" alt="Tegra X1-brikken sett ovenfra med varmespredeplaten fjernet, så selve silisiumbrikken synes." style="background:#000">
+<figcaption><b>Tegra X1, T210 «Erista»</b>, 20 nm. Denne er fra en Shield TV, med samme BootROM og samme feil.</figcaption>
+<p class="credit">Foto: Fritzchens Fritz, Wikimedia Commons, CC0</p>
+</figure>
+<figure class="photo" style="flex:1.2;margin:0">
+<img src="../../../assets/img/mos/switch-innsiden.jpg" alt="Innsiden av en Nintendo Switch: hovedkort, batteri og vifte med kjølerør over Tegra-brikken.">
+<figcaption><b>Innsiden av en Switch.</b> Tegra-brikken sitter under kjøleren midt på hovedkortet. BootROM ligger inne i den.</figcaption>
+<p class="credit">Foto: PantheraLeo1359531, Wikimedia Commons, CC BY 4.0</p>
+</figure>
+</div>
+<aside>Til venstre selve Tegra X1-brikken, T210. Bildet er fra en Shield TV, ikke en Switch, men det er den samme brikken med den samme BootROM-en. Derfor er Shield TV og Jetson TX1 også sårbare. Til høyre innsiden av en Switch: brikken sitter under kjøleren midt på hovedkortet. BootROM er en del av brikken, den er ikke en egen komponent man kan bytte. Mariko, T210B01, er laget på 16 nm med nye masker og ny BootROM. Vi fant ikke noe fritt lisensiert bilde av den. (ca. 0,5 min)</aside>
+</section>
 <section id="fixes" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
 <div style="display:flex;flex-direction:column;gap:16px">
 <p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#2F5FA8">6 · Fiksen</p>
@@ -304,6 +412,67 @@
 </div>
 <aside>Faglærer ba oss skille mellom programvareoppdateringer og endret silisium. Det finnes et tredje nivå mellom dem. Nivå 1: systemoppdateringer endrer bare senere ledd i kjeden. De kan gjøre angrepet mindre nyttig: Nintendo brenner en fuse per større oppdatering, så eldre fastvare ikke kan legges inn igjen, og stenger konsoller med endret fastvare ute fra nett. Men BootROM kjører før all oppdatert kode, så selve feilen rettes ikke. Nivå 2: iPatch. Samme silisium og samme maske-ROM, men en liten rettelse brennes i fuses på fabrikken, og maskinvaren legger den over ROM-koden ved oppstart. Rettelsen er kode, men den lagres fysisk og kan bare legges inn før brikken forlater fabrikken. Solgte enheter får den aldri. Nivå 3: nytt silisium. T210B01, Mariko, har nye masker og ny BootROM uten feilen. (ca. 1,5 min)</aside>
 </section>
+<section id="fuse" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px"><div style="display:flex;flex-direction:column;gap:16px"><p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#2F5FA8">6 · Fiksen</p><h2 style="font-size:72px;font-weight:600;line-height:1.1">Én fuse er én bit</h2></div>
+<svg class="sfig" viewBox="0 0 760 310" style="flex:1;min-height:0;height:100%" role="img" aria-label="En ubrent fuse leses som 0. Etter en strømpuls er ledningen brutt, og den leses som 1. CVE-lappen movs r1, #0 er 0x2100, der bare to fuses er brent.">
+<g>
+<text class="t1" x="170" y="30" text-anchor="middle">Ubrent fuse</text>
+<rect x="70" y="62" width="22" height="44" rx="3" style="fill:#A9A396"/><rect x="248" y="62" width="22" height="44" rx="3" style="fill:#A9A396"/>
+<line x1="92" y1="84" x2="248" y2="84" style="stroke:#1B2028;stroke-width:5"/>
+<text class="t2" x="170" y="136" text-anchor="middle">hel ledning · lav motstand</text>
+<text class="t1" x="170" y="166" text-anchor="middle">leses som 0</text>
+</g>
+<g data-step="1">
+<path class="edge" d="M310 84 L 406 84" marker-end="url(#sa)"/>
+<text class="lbl" x="358" y="72" text-anchor="middle">strømpuls</text>
+<text class="lbl" x="358" y="104" text-anchor="middle">bare én gang</text>
+<text class="t1" x="550" y="30" text-anchor="middle" style="fill:#2F5FA8">Brent fuse</text>
+<rect x="450" y="62" width="22" height="44" rx="3" style="fill:#A9A396"/><rect x="628" y="62" width="22" height="44" rx="3" style="fill:#A9A396"/>
+<line x1="472" y1="84" x2="538" y2="84" style="stroke:#1B2028;stroke-width:5"/><line x1="562" y1="84" x2="628" y2="84" style="stroke:#1B2028;stroke-width:5"/>
+<path d="M538 76 L 546 92 M 554 76 L 562 92" style="stroke:#2F5FA8;stroke-width:2.5;fill:none"/>
+<text class="t2" x="550" y="136" text-anchor="middle">brutt ledning · høy motstand</text>
+<text class="t1" x="550" y="166" text-anchor="middle" style="fill:#2F5FA8">leses som 1, for alltid</text>
+</g>
+<g data-step="2">
+<text class="lbl" x="380" y="222" text-anchor="middle">CVE-lappen: movs r1, #0 = 0x2100. Bare fusene som skal være 1, brennes.</text>
+<rect x="156" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="168" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="184" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="196" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="212" y="236" width="24" height="28" rx="3" style="fill:#2F5FA8"/><text class="mono" x="224" y="255" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#FFFFFF">1</text><rect x="240" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="252" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="272" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="284" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="300" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="312" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="328" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="340" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="356" y="236" width="24" height="28" rx="3" style="fill:#2F5FA8"/><text class="mono" x="368" y="255" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#FFFFFF">1</text><rect x="388" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="400" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="416" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="428" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="444" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="456" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="472" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="484" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="504" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="516" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="532" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="544" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="560" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="572" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="588" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="600" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text>
+<text class="lbl" x="380" y="292" text-anchor="middle">grå = ubrent (0) · blå = brent (1) · forenklet: verdien lagres sammen med adressen</text>
+</g>
+</svg>
+<aside>Trykk → for hvert trinn. En fuse er en bitteliten ledning i brikken. Hel ledning har lav motstand og leses som 0. En kort strømpuls bryter den, og da leses den som 1. Det kan bare skje én gang: 0 kan bli 1, men aldri tilbake. Siste trinn: en ipatch er et mønster av slike bits. CVE-lappen er instruksjonen movs r1, #0, som er 0x2100. Bare de to fusene som skal være 1, brennes. (ca. 0,5 min)</aside>
+</section>
+<section id="ipatch" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px"><div style="display:flex;flex-direction:column;gap:16px"><p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#2F5FA8">6 · Fiksen</p><h2 style="font-size:72px;font-weight:600;line-height:1.1">IPATCH-kretsen svarer i stedet for ROM-en</h2></div>
+<svg class="sfig" viewBox="0 0 760 400" style="flex:1;min-height:0;height:100%" role="img" aria-label="Fuses på plass 3 leses ved oppstart inn i fuse-cachen, og bootROM kopierer lappen til IPATCH-kretsen. Før: ROM-en svarer med den opprinnelige instruksjonen, og wLength kan være opptil 65 535. Etter: IPATCH-kretsen svarer med movs r1, #0, og wLength blir høyst 255.">
+<g>
+<g class="node"><rect x="10" y="16" width="200" height="72" rx="6"/><text class="t1" x="110.0" y="39" text-anchor="middle">Fuses, plass 3</text><text class="t2" x="110.0" y="57" text-anchor="middle">adresse + ny 16-bit verdi</text><text class="t2" x="110.0" y="73" text-anchor="middle">brent på fabrikken</text></g>
+<path class="edge" d="M212 52 L 278 52" marker-end="url(#sa)"/>
+<text class="lbl" x="245" y="74" text-anchor="middle">strøm på</text>
+<g class="node"><rect x="280" y="16" width="200" height="72" rx="6"/><text class="t1" x="380.0" y="39" text-anchor="middle">Fuse-cache</text><text class="t2" x="380.0" y="57" text-anchor="middle">vanlige registre,</text><text class="t2" x="380.0" y="73" text-anchor="middle">fylt ved hver oppstart</text></g>
+<path class="edge" d="M482 52 L 548 52" marker-end="url(#sa)"/>
+<text class="lbl" x="515" y="74" text-anchor="middle">bootROM</text>
+<text class="lbl" x="515" y="90" text-anchor="middle">kopierer</text>
+<g class="node node--good"><rect x="550" y="16" width="200" height="72" rx="6"/><text class="t1" x="650.0" y="39" text-anchor="middle">IPATCH-krets</text><text class="t2" x="650.0" y="57" text-anchor="middle">husker adresse og</text><text class="t2" x="650.0" y="73" text-anchor="middle">ny verdi</text></g>
+</g>
+<g data-step="1">
+<rect class="panel" x="10" y="116" width="360" height="274" rx="8"/>
+<text class="t1" x="190" y="142" text-anchor="middle">Før: sårbar T210 (2017–2018)</text>
+<g class="node"><rect x="30" y="158" width="320" height="52" rx="6"/><text class="t1" x="190.0" y="181" text-anchor="middle">BPMP henter instruksjon</text><text class="t2" x="190.0" y="199" text-anchor="middle">fra adresse 0x0010769A i bootROM</text></g>
+<path class="edge" d="M190 212 L 190 232" marker-end="url(#sa)"/>
+<g class="node"><rect x="30" y="234" width="320" height="52" rx="6"/><text class="t1" x="190.0" y="257" text-anchor="middle">ROM-en svarer</text><text class="t2" x="190.0" y="275" text-anchor="middle">den opprinnelige instruksjonen</text></g>
+<path class="edge edge--attack" d="M190 288 L 190 308" marker-end="url(#sa-attack)"/>
+<g class="node node--attack"><rect x="30" y="310" width="320" height="52" rx="6"/><text class="t1" x="190.0" y="333" text-anchor="middle">wLength opptil 65 535 byte</text><text class="t2" x="190.0" y="351" text-anchor="middle">kopien overskriver stacken</text></g>
+</g>
+<g data-step="2">
+<rect class="panel" x="390" y="116" width="360" height="274" rx="8"/>
+<text class="t1" x="570" y="142" text-anchor="middle">Etter: patchet T210 (fra midten av 2018)</text>
+<g class="node"><rect x="410" y="158" width="320" height="52" rx="6"/><text class="t1" x="570.0" y="181" text-anchor="middle">BPMP henter instruksjon</text><text class="t2" x="570.0" y="199" text-anchor="middle">fra adresse 0x0010769A i bootROM</text></g>
+<path class="edge" d="M570 212 L 570 232" marker-end="url(#sa)"/>
+<g class="node node--good"><rect x="410" y="234" width="320" height="52" rx="6"/><text class="t1" x="570.0" y="257" text-anchor="middle">IPATCH-kretsen svarer i stedet</text><text class="t2" x="570.0" y="275" text-anchor="middle">movs r1, #0 (ROM-en er uendret)</text></g>
+<path class="edge edge--good" d="M570 288 L 570 308" marker-end="url(#sa-good)"/>
+<g class="node node--good"><rect x="410" y="310" width="320" height="52" rx="6"/><text class="t1" x="570.0" y="333" text-anchor="middle">wLength høyst 255 byte</text><text class="t2" x="570.0" y="351" text-anchor="middle">kopien får plass, ingen overflyt</text></g>
+</g>
+</svg>
+<aside>Trykk → for hvert trinn. Øverst veien lappen går: fusene på plass 3 leses inn i fuse-cachen ved oppstart, og bootROM kopierer lappen til IPATCH-kretsen, som husker adressen og den nye verdien. Før: på en sårbar konsoll henter BPMP den opprinnelige instruksjonen, og wLength kan være opptil 65 535. Etter: på en patchet konsoll svarer IPATCH-kretsen i stedet for ROM-en med movs r1, #0. Det nuller de øverste 8 bitene av wLength, så den blir høyst 255, og kopien når ikke stacken. ROM-en er uendret. Før og etter er to produksjonsrunder, ikke samme konsoll brent på nytt. (ca. 1 min)</aside>
+</section>
 <section id="conclusion" class="slide" hidden data-transition="fade" style="background:#161B22;color:#F5F3EE;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:space-between">
 <div style="display:flex;flex-direction:column;gap:16px">
 <p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F2944F">7 · Konklusjon</p>
@@ -333,9 +502,11 @@
 <p style="font-size:26px">[2] K. Temkin, «Vulnerability Disclosure: Fusée Gelée», ReSwitched, 2018. switch.hacks.guide/files/extras/fusee_gelee_nvidia.pdf</p>
 <p style="font-size:26px">[3] NVIDIA, «Security Notice: NVIDIA Tegra RCM Vulnerability», 24. april 2018. nvidia.custhelp.com/app/answers/detail/a_id/4660</p>
 <p style="font-size:26px">[4] Nintendo Homebrew, «Entering RCM», NH Switch Guide. switch.hacks.guide/user_guide/rcm/entering_rcm</p>
+<p style="font-size:26px">[5] Switchbrew, «Fuses» (ipatch-oppføringene og revisjonene). switchbrew.org/wiki/Fuses</p>
 </div>
 <aside>Kildelisten fra prosjektbeskrivelsen. Vis den bare hvis eksaminator spør, eller la den stå mens dere tar spørsmål.</aside>
 </section>
+<section id="image-credits" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px"><h2 style="font-size:72px;font-weight:600;line-height:1.1">Bildekilder</h2><div style="display:flex;flex-direction:column;gap:22px;font-size:24px;line-height:1.45;color:#4A5260"><p>Alle bilder fra Wikimedia Commons (commons.wikimedia.org), nedskalert. Figurene og jig-skissen er laget av oss.</p><p>Joy-Con-skinne og Switch 2017: Evan-Amos, «Nintendo-Switch-JoyCon-Rail.jpg» og «Nintendo-Switch-Console-Docked-wJoyConRB.jpg», offentlig eiendom.</p><p>Switch Lite: DYVER, «Nintendo Switch Lite Grey - 01.jpg», CC BY-SA 4.0.</p><p>Switch OLED: PantheraLeo1359531, «Nintendo Switch – OLED-Modell-Konsole 20230506 HOF01643 RAW-Export.png», CC BY 4.0.</p><p>Innsiden av en Switch: PantheraLeo1359531, «Innenleben der Nintendo Switch 20230405 HOF09139 RAW-Export.png», CC BY 4.0.</p><p>Tegra X1: Fritzchens Fritz, «NVIDIA@20nm@TegraX1@Erista@Shield TV … DSC00808», CC0.</p></div><aside>Kreditering for bildene. Trenger ikke vises, men skal være med.</aside></section>
   </div></div>
 
   <section class="notes" id="notes" hidden aria-live="polite"><strong>Talenotater</strong><p id="notes-text"></p></section>
@@ -376,8 +547,8 @@
     }
     function receive(msg) {
       if (!msg || !msg.h26lysbilder) return;
-      if (msg.type === 'goto') show(msg.i, true);
-      else if (msg.type === 'hello' && !PRESENTER) send({ type: 'goto', i: i });
+      if (msg.type === 'goto') show(msg.i, msg.step || 0, true);
+      else if (msg.type === 'hello' && !PRESENTER) send({ type: 'goto', i: i, step: step });
     }
     if (channel) channel.onmessage = function (e) { receive(e.data); };
     window.addEventListener('message', function (e) { receive(e.data); });
@@ -398,25 +569,53 @@
     }
 
     /* ---- Navigasjon ---- */
-    function show(n, silent) {
+    // Trinn: elementer med data-step="k" vises når lysbildet er på trinn k eller høyere.
+    var step = 0;
+    var maxSteps = slides.map(function (s) {
+      var m = 0;
+      Array.prototype.forEach.call(s.querySelectorAll('[data-step]'), function (el) { m = Math.max(m, +el.getAttribute('data-step')); });
+      return m;
+    });
+    function applySteps(slideEl, st) {
+      Array.prototype.forEach.call(slideEl.querySelectorAll('[data-step]'), function (el) {
+        el.classList.toggle('is-hidden', +el.getAttribute('data-step') > st);
+      });
+    }
+    function nextState() {
+      if (step < maxSteps[i]) return { i: i, step: step + 1 };
+      if (i + 1 < slides.length) return { i: i + 1, step: 0 };
+      return null;
+    }
+    function next() { var s = nextState(); if (s) show(s.i, s.step); }
+    function prev() {
+      if (step > 0) show(i, step - 1);
+      else if (i > 0) show(i - 1, maxSteps[i - 1]);
+    }
+
+    function show(n, st, silent) {
       n = Math.max(0, Math.min(slides.length - 1, n));
-      var changed = n !== i;
-      i = n;
+      st = Math.max(0, Math.min(maxSteps[n], st || 0));
+      var changed = n !== i || st !== step;
+      i = n; step = st;
       slides.forEach(function (s, k) { s.hidden = k !== i; });
+      applySteps(slides[i], step);
       var aside = slides[i].querySelector('aside');
       var text = aside ? aside.textContent : '';
       var label = (i + 1) + ' / ' + slides.length;
       if (PRESENTER) {
-        document.getElementById('pv-count').textContent = label;
+        var stepLabel = maxSteps[i] ? ' · trinn ' + (step + 1) + ' av ' + (maxSteps[i] + 1) : '';
+        document.getElementById('pv-count').textContent = label + stepLabel;
         document.getElementById('pv-notes-text').textContent = text;
-        nextSlides.forEach(function (s, k) { s.hidden = k !== i + 1; });
-        document.getElementById('pv-end').hidden = i + 1 < slides.length;
+        var ns = nextState();
+        nextSlides.forEach(function (s, k) { s.hidden = !ns || k !== ns.i; });
+        if (ns) applySteps(nextSlides[ns.i], ns.step);
+        document.getElementById('pv-end').hidden = !!ns;
       } else {
         document.getElementById('count').textContent = label;
         document.getElementById('notes-text').textContent = text;
       }
-      history.replaceState(null, '', location.search + '#' + (i + 1));
-      if (!silent && changed) send({ type: 'goto', i: i });
+      history.replaceState(null, '', location.search + '#' + (i + 1) + (step ? '.' + step : ''));
+      if (!silent && changed) send({ type: 'goto', i: i, step: step });
     }
 
     function toggleNotes() {
@@ -482,8 +681,8 @@
       nextSlides = Array.prototype.slice.call(nextStage.querySelectorAll('.slide'));
       views.push([nextBox, nextStage]);
 
-      document.getElementById('pv-prev').onclick = function () { show(i - 1); };
-      document.getElementById('pv-next').onclick = function () { show(i + 1); };
+      document.getElementById('pv-prev').onclick = prev;
+      document.getElementById('pv-next').onclick = next;
       document.getElementById('pv-timer').onclick = toggleTimer;
       document.getElementById('pv-reset').onclick = resetTimer;
       toggleTimer();   // tidtakeren starter når presentatørvinduet åpnes
@@ -493,22 +692,22 @@
     /* ---- Oppsett ---- */
     if (PRESENTER) buildPresenter();
     else {
-      document.getElementById('prev').onclick = function () { show(i - 1); };
-      document.getElementById('next').onclick = function () { show(i + 1); };
+      document.getElementById('prev').onclick = prev;
+      document.getElementById('next').onclick = next;
       document.getElementById('toggle-notes').onclick = toggleNotes;
       document.getElementById('presenter').onclick = openPresenter;
       document.getElementById('fs').onclick = fullscreen;
       try { if (localStorage.getItem('h26-lysbilder-notes') === '1') notes.hidden = false; } catch (e) {}
     }
-    stage.addEventListener('click', function () { show(i + 1); });
+    stage.addEventListener('click', next);
 
     document.addEventListener('keydown', function (e) {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       var k = e.key;
-      if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { show(i + 1); e.preventDefault(); }
-      else if (k === 'ArrowLeft' || k === 'PageUp') { show(i - 1); e.preventDefault(); }
-      else if (k === 'Home') show(0);
-      else if (k === 'End') show(slides.length - 1);
+      if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { next(); e.preventDefault(); }
+      else if (k === 'ArrowLeft' || k === 'PageUp') { prev(); e.preventDefault(); }
+      else if (k === 'Home') show(0, 0);
+      else if (k === 'End') show(slides.length - 1, maxSteps[slides.length - 1]);
       else if (k === 'f' || k === 'F') fullscreen();
       else if (PRESENTER && (k === 't' || k === 'T')) toggleTimer();
       else if (PRESENTER && (k === 'r' || k === 'R')) resetTimer();
@@ -518,7 +717,8 @@
 
     window.addEventListener('resize', fit);
     fit();
-    show((parseInt(location.hash.slice(1), 10) || 1) - 1, true);
+    var h = location.hash.slice(1).split('.');
+    show((parseInt(h[0], 10) || 1) - 1, parseInt(h[1], 10) || 0, true);
     if (PRESENTER) send({ type: 'hello' });
   })();
   </script>

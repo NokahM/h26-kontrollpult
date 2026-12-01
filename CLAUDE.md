@@ -26,7 +26,10 @@ Lysbildene til miniprosjektet er HTML, ikke PowerPoint (Claude-tillegget i
 PowerPoint er sperret på brukerens USN-konto): `subjects/mos/guides/lysbilder.html`.
 Hvert lysbilde er en `<section>`, talenotatet er `<aside>` sist i den.
 Presentatørvisning: P åpner et eget vindu med notater, neste lysbilde og
-tidtaker, synkronisert med lysbildevinduet. Brukeren presenterer fra én PC
+tidtaker, synkronisert med lysbildevinduet. Elementer med `data-step="k"` vises
+trinnvis (→ viser neste trinn før neste lysbilde). Bilder ligger i
+`assets/img/mos/` og er publisert: bare fritt lisensierte bilder (Wikimedia
+Commons), kreditert på lysbildet og på lysbildet «Bildekilder». Brukeren presenterer fra én PC
 med HDMI (Win+P → Utvid). Brukerveiledning og hurtigtaster står i seksjonen
 «Vise lysbildene» (`#vise`) i `subjects/mos/guides/presentasjon.html`; bruk den
 når brukeren spør hvordan det virker. Den eldre `BootROM_Fusee_Gelee.pptx` i
