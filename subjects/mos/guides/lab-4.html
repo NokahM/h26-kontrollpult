@@ -33,6 +33,7 @@
 
         <div class="sourcebar">
           <a class="tag" href="05-effektanalyse.html">teori og fremgangsmåte · kapittel 05</a>
+          <a class="tag" href="../../../assets/resources/mos/%2305_Effektanalyse.pptx" target="_blank" rel="noopener">kilde · forelesning #05 (lokalt)</a>
           <a class="tag" href="../../../assets/resources/mos/Lab%2304%20-%20Effektanalyse.pdf" target="_blank" rel="noopener">kilde · lab 4-hefte (lokalt)</a>
         </div>
 
@@ -41,6 +42,10 @@
         <article class="prose">
           <h2>Hva vi gjorde</h2>
           <div class="steps"><div class="step"><h4>Oppsett</h4><p>Virtuell maskin fra hardwarehacking.io med Jupyter, ChipWhisperer Nano på USB.</p></div><div class="step"><h4>Ta opp et spor</h4><p>For hver gjetning: nullstill brikken, start måling, send gjetningen, hent 3000 målepunkter.</p></div><div class="step"><h4>Første tegn</h4><p>Plott sporene for alle tegn. Ett spor skiller seg ut: det riktige tegnet tar en annen vei i koden.</p></div><div class="step"><h4>Automatisk</h4><p>Sammenlign hvert spor med et referansespor. Stor forskjell betyr riktig tegn.</p></div><div class="step"><h4>Resten</h4><p>Gjenta for hver posisjon til hele passordet er funnet (h0px3).</p></div><div class="step"><h4>Bytt passord</h4><p>Endre passordet i kildekoden, kompiler og vis at angrepet fortsatt virker.</p></div></div>
+
+          <h2>Fra forelesningen</h2>
+          <p>Teorien bak labben, fra lysbildene i forelesning #05.</p>
+          <h3>Angrep med fysisk tilgang</h3><div class="dtable-wrap"><table class="dtable"><thead><tr><th>Angrep</th><th>The Hardware Hacking Handbook</th></tr></thead><tbody><tr><td>Finne dokumentasjon, for eksempel datablad for STM32F030</td><td>kap. 3</td></tr><tr><td>Klokke- og spenningsglitching</td><td>kap. 4–6</td></tr><tr><td>Elektromagnetisk feilinjeksjon</td><td>kap. 7</td></tr><tr><td>Effektanalyse av programflyt (SPA)</td><td>kap. 8–9</td></tr><tr><td>Finne hvilke data som behandles (DPA)</td><td>kap. 10</td></tr></tbody></table></div><h3>Hvorfor strømmen lekker</h3><p>C blir til maskinkode, og hver instruksjon har sitt eget strømforbruk. Bruker passordprogrammet ulik strøm for riktig og feil tegn, kan programflyten leses av.</p><h3>Pipeline og CPI</h3><p>En ARM-prosessor med pipeline og «hazard unit» bruker ulikt antall sykluser per instruksjon. Eksempelet fra forelesningen (SPECINT2000):</p><div class="dtable-wrap"><table class="dtable"><thead><tr><th>Instruksjon</th><th>Andel</th><th>CPI</th></tr></thead><tbody><tr><td>Load</td><td>25 %</td><td>1,4 (40 % brukes av neste instruksjon og må vente)</td></tr><tr><td>Store</td><td>10 %</td><td>1</td></tr><tr><td>Branch</td><td>13 %</td><td>2 (50 % feilpredikert, koster 3)</td></tr><tr><td>R-type</td><td>52 %</td><td>1</td></tr></tbody></table></div><p>Gjennomsnitt: 0,25 · 1,4 + 0,1 · 1 + 0,13 · 2 + 0,52 · 1 = <b>1,23</b>. Et hopp som avhenger av en hemmelighet, endrer altså både tid og strøm. Moderne prosessorer (dyp pipeline, forgreningsprediksjon, superskalar, utføring i annen rekkefølge, SIMD, flere tråder og kjerner) gjør sporene mer støyete.</p><h3>Måleoppsettet</h3><p>ChipWhisperer Nano er målbrikke, programmerer, oscilloskop og seriellport i én pakke. Strømmen måles med en <b>shuntmotstand</b> i strømbanen: Ohms lov V = I × R gir en spenning over motstanden som følger strømmen. På ChipWhisperer Nano er det <b>R12</b> (se skjemaet).</p><h3>Referanse</h3><p>Kocher, Jaffe og Jun (1999): <i>Differential Power Analysis</i>, CRYPTO '99, Lecture Notes in Computer Science, s. 388–397.</p>
 
           <h2>Hva labben viser om sikkerhet</h2>
           <p>Labben er laget for å lære, ikke for å være sikker. Det er nettopp det som er poenget å kunne forklare:</p>
