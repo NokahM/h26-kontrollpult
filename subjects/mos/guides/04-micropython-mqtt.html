@@ -117,7 +117,7 @@
               <h4>Koble til wifi</h4>
               <p>Skann etter tilgjengelige nettverk og sett SSID og passord for lab-wifiet i tilkoblingsskriptet, og verifiser med et ping-skript at kortet faktisk har internettilgang.</p>
               <pre class="codeblock">ssid:     elab-open
-passord:  student2022</pre>
+passord:  (se labheftet)</pre>
             </div>
             <div class="step">
               <h4>Send og motta med en MQTT-web-klient</h4>
@@ -125,7 +125,7 @@ passord:  student2022</pre>
               <pre class="codeblock">host:      wss://ub.langoy.in
 port:      8811       path: /
 username:  usn
-passord:   student2024
+passord:   (se labheftet)
 SSL/TLS:   true (CA signed server)</pre>
             </div>
             <div class="step">
@@ -133,7 +133,7 @@ SSL/TLS:   true (CA signed server)</pre>
               <p>Sett samme broker-adresse, brukernavn/passord og topic-navn i <code>mqtt_subscribe.py</code> på ESP8266-kortet (biblioteket <code>umqtt.simple</code> er en del av standard MicroPython-distribusjonen), og bekreft at meldinger sendt fra web-klienten mottas av kortet.</p>
               <pre class="codeblock">mqtt_broker   = 'ub.langoy.in'
 mqtt_user     = 'usn'
-mqtt_password = 'student2024'
+mqtt_password = '...'        # se labheftet
 mqtt_topic    = b'mitt/eget/topic'   # må matche på begge sider</pre>
             </div>
             <div class="step">
