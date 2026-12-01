@@ -232,6 +232,7 @@
           <p>Det programvareoppdateringer <em>kan</em> gjøre, er å gjøre angrepet mindre nyttig: Nintendo brenner en fuse per større systemoppdatering som <a class="term" href="ordliste.html#b-rollback">vern mot nedgradering</a>, og stenger konsoller med endret fastvare ute fra nettjenestene. Ingen av delene stopper selve kodekjøringen i BootROM.</p>
           <details class="sol"><summary>Hvis eksaminator spør</summary><div class="sol__body">
             <p><strong>«Er iPatch en fysisk fiks eller en programvarefiks?»</strong> Begge deler. Rettelsen er kode (noen få instruksjoner), men den lagres fysisk i fuses som bare kan skrives én gang, og maskinvaren i brikken legger den over ROM-adressene ved oppstart. Den kan ikke sendes ut som en oppdatering, fordi patch-området i fuses er låst når brikken har forlatt fabrikken.</p>
+            <p><strong>«Hva gjør iPatchen konkret?»</strong> (lysbilde 15) wLength er 16 bit. På adresse <code>0x0010769A</code> i BootROM svarer IPATCH-kretsen med <code>movs r1, #0</code> (<code>0x2100</code>) i stedet for den opprinnelige instruksjonen. Det nuller de øverste 8 bitene, så 0xFFFF (65 535) blir høyst 0x00FF (255), og kopien når ikke stacken. Kilde: switchbrew, «Fuses».</p>
             <p><strong>«Hvorfor brenner ikke Nintendo bare iPatch med en oppdatering, når de kan brenne fuses for anti-nedgradering?»</strong> Det er forskjellige fuses. Teller-fusene for nedgradering er ment å kunne brennes etter salg. Patch-området låses på fabrikken.</p>
           </div></details>
 
