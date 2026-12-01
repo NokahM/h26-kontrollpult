@@ -146,6 +146,39 @@
             <li><strong>Engangs:</strong> en brutt ledning kan ikke gro sammen igjen. NVIDIAs egen dokumentasjon sier at en fuse-bit kan settes fra 0 til 1, men aldri tilbake.</li>
             <li><strong>Kan skrus av:</strong> fuse-programmering må slås på eksplisitt, og på Tegra X1 kan den også sperres i programvare frem til neste omstart. På eldre Tegra-brikker er det dokumentert at programmering i tillegg krever en egen programmeringsspenning.</li>
           </ul>
+          <figure class="flowfig">
+            <svg viewBox="0 0 720 190" role="img" aria-labelledby="fuse-title fuse-desc">
+              <title id="fuse-title">Én fuse før og etter brenning</title>
+              <desc id="fuse-desc">Til venstre en ubrent fuse: ledningen er hel, motstanden lav, og den leses som 0. En strømpuls, som bare kan gis én gang, brenner den. Til høyre en brent fuse: ledningen er brutt, motstanden høy, og den leses som 1.</desc>
+              <defs>
+                <marker id="fuse-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path class="head" d="M2 1L8 5L2 9"/>
+                </marker>
+              </defs>
+
+              <text class="t1" x="170" y="28" text-anchor="middle">Ubrent fuse</text>
+              <rect x="70" y="62" width="22" height="44" rx="3" style="fill:var(--line-2)"/>
+              <rect x="248" y="62" width="22" height="44" rx="3" style="fill:var(--line-2)"/>
+              <line x1="92" y1="84" x2="248" y2="84" style="stroke:var(--ink);stroke-width:5"/>
+              <text class="t2" x="170" y="138" text-anchor="middle">hel ledning · lav motstand</text>
+              <text class="t1" x="170" y="168" text-anchor="middle">leses som 0</text>
+
+              <path class="edge" d="M310 84 L 406 84" marker-end="url(#fuse-arrow)"/>
+              <text class="lbl" x="358" y="72" text-anchor="middle">strømpuls</text>
+              <text class="lbl" x="358" y="104" text-anchor="middle">bare én gang</text>
+
+              <text class="t1" x="550" y="28" text-anchor="middle" style="fill:var(--accent)">Brent fuse</text>
+              <rect x="450" y="62" width="22" height="44" rx="3" style="fill:var(--line-2)"/>
+              <rect x="628" y="62" width="22" height="44" rx="3" style="fill:var(--line-2)"/>
+              <line x1="472" y1="84" x2="538" y2="84" style="stroke:var(--ink);stroke-width:5"/>
+              <line x1="562" y1="84" x2="628" y2="84" style="stroke:var(--ink);stroke-width:5"/>
+              <path d="M538 76 L 546 92 M 554 76 L 562 92" style="stroke:var(--accent);stroke-width:2;fill:none"/>
+              <text class="t2" x="550" y="138" text-anchor="middle">brutt ledning · høy motstand</text>
+              <text class="t1" x="550" y="168" text-anchor="middle" style="fill:var(--accent)">leses som 1</text>
+            </svg>
+            <figcaption>Én fuse er én bit. Den kan gå fra 0 til 1, men aldri tilbake.</figcaption>
+          </figure>
+
           <p>Fuses brukes til alt som skal være permanent per brikke: hemmelige nøkler, serienummer, sikkerhetsinnstillinger, tellere mot nedgradering &#8212; og ipatcher. NVIDIA dokumenterer ikke offentlig hvilken fysisk fuse-type Tegra X1 bruker; beskrivelsen over er hvordan eFuses typisk fungerer.</p>
 
           <h3>Hvordan en ipatch virker</h3>
@@ -155,6 +188,114 @@
             <li><strong>IPATCH-kretsen legger lappen over.</strong> Helt i starten leser bootROM-en lappene fra fusene inn i en egen IPATCH-krets. Når BPMP senere henter fra adresse X, svarer kretsen med den nye verdien i stedet for innholdet i ROM-en. Det er som å lime en lapp over én linje i en trykt bok: boka er uendret, men leseren ser den rettede teksten.</li>
             <li><strong>To typer lapper.</strong> Er én instruksjon nok, byttes den direkte (CVE-fiksen er slik). Trengs mer kode, byttes instruksjonen med et <code>svc</code>-kall, et «hopp» til en liten rettelsesrutine som også er lagret i fuses. Slik kan én plass gi en hel funksjon med ny kode.</li>
           </ol>
+
+          <figure class="flowfig">
+            <svg viewBox="0 0 760 480" role="img" aria-labelledby="ip-title ip-desc">
+              <title id="ip-title">Fra brente fuses til rettet instruksjon</title>
+              <desc id="ip-desc">Øverst veien bitene går: fuses på plass 3 leses ved oppstart inn i fuse-cachen, og bootROM-en kopierer lappen til IPATCH-kretsen. I midten de 16 bitene i den nye verdien 0x2100, movs r1, #0, der bare to fuses er brent. Nederst før og etter: uten lappen svarer ROM-en med den opprinnelige instruksjonen, wLength kan være opptil 65 535 og kopien overskriver stacken. Med lappen svarer IPATCH-kretsen med movs r1, #0, wLength blir høyst 255 og kopien får plass.</desc>
+              <defs>
+                <marker id="ip-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path class="head" d="M2 1L8 5L2 9"/>
+                </marker>
+                <marker id="ip-arrow-attack" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path class="head head--attack" d="M2 1L8 5L2 9"/>
+                </marker>
+              </defs>
+
+              <!-- Veien bitene går -->
+              <g class="node">
+                <rect x="10" y="16" width="200" height="72" rx="6"/>
+                <text class="t1" x="110" y="44" text-anchor="middle">Fuses, plass 3</text>
+                <text class="t2" x="110" y="64" text-anchor="middle">adresse + ny 16-bit verdi</text>
+                <text class="t2" x="110" y="80" text-anchor="middle">brent på fabrikken</text>
+              </g>
+              <path class="edge" d="M212 52 L 278 52" marker-end="url(#ip-arrow)"/>
+              <text class="lbl" x="245" y="74" text-anchor="middle">strøm på</text>
+              <g class="node">
+                <rect x="280" y="16" width="200" height="72" rx="6"/>
+                <text class="t1" x="380" y="44" text-anchor="middle">Fuse-cache</text>
+                <text class="t2" x="380" y="64" text-anchor="middle">vanlige registre,</text>
+                <text class="t2" x="380" y="80" text-anchor="middle">fylt ved hver oppstart</text>
+              </g>
+              <path class="edge" d="M482 52 L 548 52" marker-end="url(#ip-arrow)"/>
+              <text class="lbl" x="515" y="74" text-anchor="middle">bootROM</text>
+              <text class="lbl" x="515" y="90" text-anchor="middle">kopierer</text>
+              <g class="node node--root">
+                <rect x="550" y="16" width="200" height="72" rx="6"/>
+                <text class="t1" x="650" y="44" text-anchor="middle">IPATCH-krets</text>
+                <text class="t2" x="650" y="64" text-anchor="middle">husker adresse og</text>
+                <text class="t2" x="650" y="80" text-anchor="middle">ny verdi</text>
+              </g>
+
+              <!-- De 16 bitene i den nye verdien -->
+              <text class="lbl" x="380" y="128" text-anchor="middle">Ny verdi i CVE-lappen: movs r1, #0 = 0x2100. Bare fusene som skal være 1, brennes.</text>
+              <g font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">
+                <rect x="156" y="140" width="24" height="26" rx="3" style="fill:var(--bg);stroke:var(--line-2)"/><text x="168" y="158" style="fill:var(--muted)">0</text>
+                <rect x="184" y="140" width="24" height="26" rx="3" style="fill:var(--bg);stroke:var(--line-2)"/><text x="196" y="158" style="fill:var(--muted)">0</text>
+                <rect x="212" y="140" width="24" height="26" rx="3" style="fill:var(--accent);stroke:var(--accent)"/><text x="224" y="158" style="fill:var(--bg);font-weight:700">1</text>
+                <rect x="240" y="140" width="24" height="26" rx="3" style="fill:var(--bg);stroke:var(--line-2)"/><text x="252" y="158" style="fill:var(--muted)">0</text>
+                <rect x="272" y="140" width="24" height="26" rx="3" style="fill:var(--bg);stroke:var(--line-2)"/><text x="284" y="158" style="fill:var(--muted)">0</text>
+                <rect x="300" y="140" width="24" height="26" rx="3" style="fill:var(--bg);stroke:var(--line-2)"/><text x="312" y="158" style="fill:var(--muted)">0</text>
+                <rect x="328" y="140" width="24" height="26" rx="3" style="fill:var(--bg);stroke:var(--line-2)"/><text x="340" y="158" style="fill:var(--muted)">0</text>
+                <rect x="356" y="140" width="24" height="26" rx="3" style="fill:var(--accent);stroke:var(--accent)"/><text x="368" y="158" style="fill:var(--bg);font-weight:700">1</text>
+                <rect x="388" y="140" width="24" height="26" rx="3" style="fill:var(--bg);stroke:var(--line-2)"/><text x="400" y="158" style="fill:var(--muted)">0</text>
+                <rect x="416" y="140" width="24" height="26" rx="3" style="fill:var(--bg);stroke:var(--line-2)"/><text x="428" y="158" style="fill:var(--muted)">0</text>
+                <rect x="444" y="140" width="24" height="26" rx="3" style="fill:var(--bg);stroke:var(--line-2)"/><text x="456" y="158" style="fill:var(--muted)">0</text>
+                <rect x="472" y="140" width="24" height="26" rx="3" style="fill:var(--bg);stroke:var(--line-2)"/><text x="484" y="158" style="fill:var(--muted)">0</text>
+                <rect x="504" y="140" width="24" height="26" rx="3" style="fill:var(--bg);stroke:var(--line-2)"/><text x="516" y="158" style="fill:var(--muted)">0</text>
+                <rect x="532" y="140" width="24" height="26" rx="3" style="fill:var(--bg);stroke:var(--line-2)"/><text x="544" y="158" style="fill:var(--muted)">0</text>
+                <rect x="560" y="140" width="24" height="26" rx="3" style="fill:var(--bg);stroke:var(--line-2)"/><text x="572" y="158" style="fill:var(--muted)">0</text>
+                <rect x="588" y="140" width="24" height="26" rx="3" style="fill:var(--bg);stroke:var(--line-2)"/><text x="600" y="158" style="fill:var(--muted)">0</text>
+              </g>
+              <text class="lbl" x="380" y="186" text-anchor="middle">grått = ubrent (0) · grønt = brent (1)</text>
+
+              <!-- Før og etter -->
+              <rect x="10" y="206" width="360" height="264" rx="8" style="fill:none;stroke:var(--line)"/>
+              <text class="t1" x="190" y="232" text-anchor="middle">Før: sårbar T210 (2017–2018)</text>
+              <rect x="390" y="206" width="360" height="264" rx="8" style="fill:none;stroke:var(--line)"/>
+              <text class="t1" x="570" y="232" text-anchor="middle">Etter: patchet T210 (fra midten av 2018)</text>
+
+              <g class="node">
+                <rect x="30" y="248" width="320" height="52" rx="6"/>
+                <text class="t1" x="190" y="270" text-anchor="middle">BPMP henter instruksjon</text>
+                <text class="t2" x="190" y="289" text-anchor="middle">fra adresse 0x0010769A i bootROM</text>
+              </g>
+              <g class="node">
+                <rect x="410" y="248" width="320" height="52" rx="6"/>
+                <text class="t1" x="570" y="270" text-anchor="middle">BPMP henter instruksjon</text>
+                <text class="t2" x="570" y="289" text-anchor="middle">fra adresse 0x0010769A i bootROM</text>
+              </g>
+              <path class="edge" d="M190 302 L 190 324" marker-end="url(#ip-arrow)"/>
+              <path class="edge" d="M570 302 L 570 324" marker-end="url(#ip-arrow)"/>
+
+              <g class="node">
+                <rect x="30" y="326" width="320" height="52" rx="6"/>
+                <text class="t1" x="190" y="348" text-anchor="middle">ROM-en svarer</text>
+                <text class="t2" x="190" y="367" text-anchor="middle">den opprinnelige instruksjonen</text>
+              </g>
+              <g class="node node--root">
+                <rect x="410" y="326" width="320" height="52" rx="6"/>
+                <text class="t1" x="570" y="348" text-anchor="middle">IPATCH-kretsen svarer i stedet</text>
+                <text class="t2" x="570" y="367" text-anchor="middle">movs r1, #0 (ROM-en er uendret)</text>
+              </g>
+              <path class="edge edge--attack" d="M190 380 L 190 402" marker-end="url(#ip-arrow-attack)"/>
+              <path class="edge" d="M570 380 L 570 402" marker-end="url(#ip-arrow)"/>
+
+              <g class="node node--attack">
+                <rect x="30" y="404" width="320" height="52" rx="6"/>
+                <text class="t1" x="190" y="426" text-anchor="middle">wLength opptil 65 535 byte</text>
+                <text class="t2" x="190" y="445" text-anchor="middle">kopien overskriver stacken</text>
+              </g>
+              <g class="node node--root">
+                <rect x="410" y="404" width="320" height="52" rx="6"/>
+                <text class="t1" x="570" y="426" text-anchor="middle">wLength høyst 255 byte</text>
+                <text class="t2" x="570" y="445" text-anchor="middle">kopien får plass, ingen overflyt</text>
+              </g>
+            </svg>
+            <figcaption>Samme brikke og samme ROM i begge. Forskjellen er hvilke fuses som ble brent på fabrikken. Bitmønsteret er forenklet: i fusene lagres verdien sammen med adressen.</figcaption>
+          </figure>
+
+          <p><strong>Endrer én bit bootROM-en?</strong> Nei, på to måter. For det første endres ikke ROM-en i det hele tatt: IPATCH-kretsen svarer i stedet for ROM-en når BPMP henter fra akkurat den adressen, og ellers leses ROM-en som før. For det andre er en lapp ikke én bit, men et helt mønster: hvor (adressen) og hva (16 bits ny verdi). «Før» og «etter» er heller ikke samme konsoll som er brent på nytt. Det er to produksjonsrunder der fabrikken brant et annet mønster på plass 3. En solgt konsoll kan ikke få det nye mønsteret, fordi ipatch-fusene låses når ODM_PRODUCTION brennes, og fordi brente bits ikke kan gå tilbake til 0.</p>
 
           <h3>Hele lappesettet på en Switch</h3>
           <p>Alle Switch-konsoller har ipatcher &#8212; også de sårbare. «iPatch'et enhet» betyr i praksis «enhet med det <em>nye</em> lappesettet som inkluderer CVE-fiksen». Erista har 12 plasser, og alle er i bruk. De åtte første finnes på de fleste Tegra210-enheter; de fire siste er spesifikke for Switch.</p>
