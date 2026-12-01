@@ -54,7 +54,8 @@
           { title: 'Fusée Gelée og pensum', part: 'Miniprosjekt', href: 'subjects/mos/guides/prosjekt.html' },
           { title: 'Rapportsammendrag', part: 'Miniprosjekt', href: 'subjects/mos/guides/prosjekt-rapport.html' },
           { title: 'Presentasjon', part: 'Miniprosjekt', meta: '10 min', href: 'subjects/mos/guides/presentasjon.html' },
-          { title: 'Lysbilder', part: 'Miniprosjekt', meta: '19', href: 'subjects/mos/guides/lysbilder.html' }
+          { title: 'Lysbilder', part: 'Miniprosjekt', meta: '19', href: 'subjects/mos/guides/lysbilder.html' },
+          { title: 'Øvingsmanus', part: 'Miniprosjekt', meta: 'øving', href: 'subjects/mos/guides/ovingsmanus.html' }
         ] }
       ]
     },

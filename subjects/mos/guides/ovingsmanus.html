@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Øvingsmanus: BootROM-exploits / Fusée Gelée</title>
+<!-- Generert 2026-12-01 fra site/subjects/mos/guides/lysbilder.html med bygg-ovingsmanus.py -->
+<style>
+:root { --ink:#1B2028; --muted:#4A5260; --line:#CFCAC0; --bg:#F5F3EE; --card:#FBFAF7; --orange:#B8501A; --orange-bg:#F7E6DA; --blue:#2F5FA8; --blue-bg:#DCE6F5; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+main { max-width: 1100px; margin: 0 auto; padding: 48px 32px 96px; }
+h1 { font-size: 34px; line-height: 1.2; margin: 0 0 6px; }
+h2 { font-size: 24px; margin: 48px 0 14px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
+.sub { color: var(--muted); margin: 0 0 28px; }
+blockquote { margin: 0 0 18px; padding: 18px 22px; background: var(--card); border-left: 4px solid var(--blue); border-radius: 6px; font-size: 19px; }
+blockquote footer { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.punkter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.punkt { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font-size: 15px; }
+.punkt b { display: block; color: var(--blue); font-size: 16px; }
+.punkt .ok { display: block; margin-top: 6px; font-size: 13px; font-weight: 600; }
+.punkt .ok.yes { color: var(--blue); } .punkt .ok.no { color: var(--orange); }
+.toolbar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; background: var(--ink); color: #F5F3EE; padding: 12px 18px; border-radius: 8px; margin: 24px 0 16px; }
+.toolbar .total { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.toolbar .total.over { color: #F2944F; }
+.toolbar .spacer { flex: 1; }
+.toolbar button { font: 600 14px inherit; font-family: inherit; background: #2C333D; color: #F5F3EE; border: 1px solid #4A5260; border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+.toolbar button:hover { background: #4A5260; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--card); }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { border-bottom: 2px solid var(--ink); font-size: 14px; }
+td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr.cut td { color: #9AA1AB; text-decoration: line-through; }
+tr.cut td.keep, tr.cut td.merk { text-decoration: none; }
+td.merk { font-size: 14px; color: var(--muted); }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--blue-bg); color: #1F4580; white-space: nowrap; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; margin: 0 0 16px; break-inside: avoid; }
+.card.cut { opacity: .5; }
+.card h3 { margin: 0 0 4px; font-size: 20px; display: flex; gap: 10px; align-items: baseline; }
+.card h3 .nr { color: var(--muted); font-variant-numeric: tabular-nums; }
+.card .meta { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+.card .merknad { background: var(--orange-bg); color: #6E2F0E; border-radius: 6px; padding: 8px 12px; font-size: 15px; margin-bottom: 10px; }
+.card .note { font-size: 18px; line-height: 1.65; margin: 0 0 12px; white-space: pre-wrap; }
+textarea { width: 100%; min-height: 56px; font: 15px/1.5 inherit; font-family: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: #FFF; resize: vertical; }
+label.keepbox { font-size: 14px; display: inline-flex; gap: 6px; align-items: center; cursor: pointer; white-space: nowrap; }
+.log textarea { min-height: 160px; }
+@media print {
+  body { background: #FFF; font-size: 12pt; } main { padding: 0; max-width: none; }
+  .toolbar button { display: none; } .toolbar { position: static; }
+  textarea { border: none; border-bottom: 1px dotted #999; border-radius: 0; min-height: 40px; }
+  .card.cut, tr.cut { display: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<p class="sub"><a href="presentasjon.html">← Presentasjon</a> · <a href="lysbilder.html">Lysbildene</a></p>
+<h1>Øvingsmanus: BootROM-exploits / Fusée Gelée</h1>
+<p class="sub">Talenotatene er de samme som i presentatørvisningen. Avkrysning og notater lagres i denne nettleseren. Bygget 2026-12-01.</p>
+
+<h2>Faglærers tilbakemelding</h2>
+<blockquote>«Godt avgrenset case med tydelig maskinvareforankring og forklaring av hvorfor ROM-feil er vanskelige å rette. Forklar RCM, sårbarheten og hvilke enheter som faktisk er berørt; skill mellom oppdateringer av programvare og endret silisium.»<footer>Faglærer, 30. oktober 2026</footer></blockquote>
+<p>Rosen gjelder <b>hvorfor ROM-feil er vanskelige å rette</b>, så det bør stå sterkt. De fire punktene må være med uansett hva som kuttes:</p>
+<div class="punkter"><div class="punkt"><b>1 · RCM</b>Hva RCM er, hvorfor det finnes og hvordan man kommer inn.<span class="ok yes" id="ok-1"></span></div><div class="punkt"><b>2 · Sårbarheten</b>Den manglende lengdesjekken på wLength og overflyten inn i stacken.<span class="ok yes" id="ok-2"></span></div><div class="punkt"><b>3 · Berørte enheter</b>At det er brikken (T210 uten iPatch) som er sårbar, også i andre enheter enn Switch.<span class="ok yes" id="ok-3"></span></div><div class="punkt"><b>4 · Programvare vs silisium</b>Hvorfor oppdateringer ikke retter BootROM, og forskjellen fra iPatch og ny brikke.<span class="ok yes" id="ok-4"></span></div></div>
+
+<div class="toolbar">
+  <span>Valgt:</span><span class="total" id="total"></span><span id="count"></span>
+  <span class="spacer"></span>
+  <button id="forslag" title="Kutt lysbildene som er foreslått kuttet">Bruk forslag til kutt</button>
+  <button id="alle">Behold alle</button>
+  <button id="skriv">Skriv ut</button>
+</div>
+
+<h2>Oversikt</h2>
+<table>
+<thead><tr><th class="num">Nr</th><th>Lysbilde</th><th>Faglærerpunkt</th><th class="num">Tid</th><th class="num">Trinn</th><th>Merknad</th><th>Behold</th></tr></thead>
+<tbody><tr data-slide="cover"><td class="num">1</td><td>BootROM-exploits</td><td>–</td><td class="num">0,25 min</td><td class="num"></td><td class="merk"></td><td class="keep"><label class="keepbox"><input type="checkbox" data-keep="cover" checked> behold</label></td></tr><tr data-slide="problem"><td class="num">2</td><td>«Hvordan kan feil i BootROM omgå sikker oppstart, og hvordan viser Fusée Gelée på Nintendo Switch hvorfor slike feil er alvorlige og vanskelige å rette?»</td><td>Problemstillingen</td><td class="num">0,25 min</td><td class="num"></td><td class="merk"></td><td class="keep"><label class="keepbox"><input type="checkbox" data-keep="problem" checked> behold</label></td></tr><tr data-slide="secureboot"><td class="num">3</td><td>Oppstarten er en tillitskjede</td><td>Grunnlag: tillitskjeden</td><td class="num">1 min</td><td class="num"></td><td class="merk"></td><td class="keep"><label class="keepbox"><input type="checkbox" data-keep="secureboot" checked> behold</label></td></tr><tr data-slide="rcm"><td class="num">4</td><td>En nødmodus inne i BootROM</td><td><span class="tag">1 · RCM</span></td><td class="num">1,5 min</td><td class="num"></td><td class="merk"></td><td class="keep"><label class="keepbox"><input type="checkbox" data-keep="rcm" checked> behold</label></td></tr><tr data-slide="rcm-praksis"><td class="num">5</td><td>Inn i RCM på en Switch</td><td><span class="tag">1 · RCM</span></td><td class="num">0,5 min</td><td class="num"></td><td class="merk">RCM er allerede forklart på lysbildet før. Kan sies muntlig.</td><td class="keep"><label class="keepbox"><input type="checkbox" data-keep="rcm-praksis" checked> behold</label></td></tr><tr data-slide="vuln"><td class="num">6</td><td>Lengden sjekkes aldri</td><td><span class="tag">2 · Sårbarheten</span></td><td class="num">1,25 min</td><td class="num"></td><td class="merk"></td><td class="keep"><label class="keepbox"><input type="checkbox" data-keep="vuln" checked> behold</label></td></tr><tr data-slide="memory"><td class="num">7</td><td>Kopien går over stacken</td><td><span class="tag">2 · Sårbarheten</span></td><td class="num">1,25 min</td><td class="num"></td><td class="merk">Overlapper med «Angrepet i fire steg». Behold ett av dem.</td><td class="keep"><label class="keepbox"><input type="checkbox" data-keep="memory" checked> behold</label></td></tr><tr data-slide="steps4"><td class="num">8</td><td>Angrepet i fire steg</td><td><span class="tag">2 · Sårbarheten</span></td><td class="num">1 min</td><td class="num">4</td><td class="merk">Overlapper med «Kopien går over stacken». Behold ett av dem.</td><td class="keep"><label class="keepbox"><input type="checkbox" data-keep="steps4" checked> behold</label></td></tr><tr data-slide="chain"><td class="num">9</td><td>Bruddet skjer i første ledd</td><td>Problemstillingen, del 1</td><td class="num">1,5 min</td><td class="num"></td><td class="merk"></td><td class="keep"><label class="keepbox"><input type="checkbox" data-keep="chain" checked> behold</label></td></tr><tr data-slide="devices"><td class="num">10</td><td>Det er brikken som er sårbar</td><td><span class="tag">3 · Berørte enheter</span></td><td class="num">1,5 min</td><td class="num"></td><td class="merk"></td><td class="keep"><label class="keepbox"><input type="checkbox" data-keep="devices" checked> behold</label></td></tr><tr data-slide="devices-photos"><td class="num">11</td><td>Utenpå likner de, inni er brikken forskjellig</td><td><span class="tag">3 · Berørte enheter</span></td><td class="num">0,5 min</td><td class="num"></td><td class="merk">Tabellen før sier det samme. Bildene er pynt.</td><td class="keep"><label class="keepbox"><input type="checkbox" data-keep="devices-photos" checked> behold</label></td></tr><tr data-slide="chip"><td class="num">12</td><td>Tegra X1: brikken det handler om</td><td><span class="tag">3 · Berørte enheter</span></td><td class="num">0,5 min</td><td class="num"></td><td class="merk">Viser at det er brikken, men er ikke nødvendig.</td><td class="keep"><label class="keepbox"><input type="checkbox" data-keep="chip" checked> behold</label></td></tr><tr data-slide="fixes"><td class="num">13</td><td>Tre nivåer av fiks</td><td><span class="tag">4 · Programvare vs silisium</span></td><td class="num">1,5 min</td><td class="num"></td><td class="merk">Rosen fra faglærer: «hvorfor ROM-feil er vanskelige å rette». Bør ikke kuttes.</td><td class="keep"><label class="keepbox"><input type="checkbox" data-keep="fixes" checked> behold</label></td></tr><tr data-slide="fuse"><td class="num">14</td><td>Én fuse er én bit</td><td><span class="tag">4 · Programvare vs silisium</span></td><td class="num">0,5 min</td><td class="num">3</td><td class="merk">Kan slås sammen med IPATCH-lysbildet eller sies muntlig.</td><td class="keep"><label class="keepbox"><input type="checkbox" data-keep="fuse" checked> behold</label></td></tr><tr data-slide="ipatch"><td class="num">15</td><td>IPATCH-kretsen svarer i stedet for ROM-en</td><td><span class="tag">4 · Programvare vs silisium</span></td><td class="num">1 min</td><td class="num">3</td><td class="merk">Behold for å vise iPatch i detalj; ellers dekker «Tre nivåer av fiks» det.</td><td class="keep"><label class="keepbox"><input type="checkbox" data-keep="ipatch" checked> behold</label></td></tr><tr data-slide="bruk"><td class="num">16</td><td>Hva brukes det til?</td><td>Tillegg: hva det brukes til</td><td class="num">1 min</td><td class="num"></td><td class="merk">Ikke ett av faglærers punkter. Kan kortes ned eller tas som svar på spørsmål.</td><td class="keep"><label class="keepbox"><input type="checkbox" data-keep="bruk" checked> behold</label></td></tr><tr data-slide="conclusion"><td class="num">17</td><td>Svar på problemstillingen</td><td>Svar på problemstillingen</td><td class="num">0,5 min</td><td class="num"></td><td class="merk"></td><td class="keep"><label class="keepbox"><input type="checkbox" data-keep="conclusion" checked> behold</label></td></tr><tr data-slide="sources"><td class="num">18</td><td>Kilder</td><td>–</td><td class="num">–</td><td class="num"></td><td class="merk"></td><td class="keep"><label class="keepbox"><input type="checkbox" data-keep="sources" checked> behold</label></td></tr><tr data-slide="image-credits"><td class="num">19</td><td>Bildekilder</td><td>–</td><td class="num">–</td><td class="num"></td><td class="merk"></td><td class="keep"><label class="keepbox"><input type="checkbox" data-keep="image-credits" checked> behold</label></td></tr></tbody>
+</table>
+<p class="sub" style="margin-top:10px">Alle lysbildene tar ca. 15,5 min. Målet er ca. 10 min. Tiden blir oransje over 10,5 min.</p>
+
+<h2>Lysbilde for lysbilde</h2>
+<article class="card" data-slide="cover" id="s-cover"><h3><span class="nr">1.</span> BootROM-exploits <span style="flex:1"></span><label class="keepbox"><input type="checkbox" data-keep="cover" checked> behold</label></h3><div class="meta">– · ca. 0,25 min</div><p class="note">STIKKORD
+• Hvem vi er
+• Tema: feil i BootROM, med Switch som eksempel
+• Ca. 10 minutter
+
+MER HVIS DU TRENGER
+Presenter dere kort. Prosjektet handler om BootROM-exploits generelt, med Fusée Gelée på Nintendo Switch som konkret eksempel. Hele presentasjonen er ca. ti minutter.</p><textarea data-note="cover" placeholder="Egne notater (lagres i nettleseren)"></textarea></article><article class="card" data-slide="problem" id="s-problem"><h3><span class="nr">2.</span> «Hvordan kan feil i BootROM omgå sikker oppstart, og hvordan viser Fusée Gelée på Nintendo Switch hvorfor slike feil er alvorlige og vanskelige å rette?» <span style="flex:1"></span><label class="keepbox"><input type="checkbox" data-keep="problem" checked> behold</label></h3><div class="meta">Problemstillingen · ca. 0,25 min</div><p class="note">STIKKORD
+• Les spørsmålet
+• To deler: hvordan, og hvorfor alvorlig og vanskelig å rette
+• Vi svarer på begge til slutt
+
+MER HVIS DU TRENGER
+Les problemstillingen. Den har to deler: hvordan en BootROM-feil omgår secure boot, og hvorfor slike feil er alvorlige og vanskelige å rette. Vi går gjennom sju steg, og konklusjonen svarer på begge delene.</p><textarea data-note="problem" placeholder="Egne notater (lagres i nettleseren)"></textarea></article><article class="card" data-slide="secureboot" id="s-secureboot"><h3><span class="nr">3.</span> Oppstarten er en tillitskjede <span style="flex:1"></span><label class="keepbox"><input type="checkbox" data-keep="secureboot" checked> behold</label></h3><div class="meta">Grunnlag: tillitskjeden · ca. 1 min</div><p class="note">STIKKORD
+• Oppstart = en kjede av programmer
+• Hvert ledd sjekker det neste før det får kjøre
+• Første ledd er BootROM, fast i brikken
+• Ingen sjekker BootROM, vi må stole på den
+
+MER HVIS DU TRENGER
+BootROM kjører på BPMP, en liten hjelpeprosessor. Bootloaderen heter package1. Secure Monitor kjører i TrustZone, på nivå EL3, det høyeste sikkerhetsnivået på hovedprosessoren. Secure boot betyr at hvert ledd i oppstarten sjekker signaturen på neste ledd før det får kjøre. Det er en tillitskjede. Det første leddet er BootROM: koden som kjører når strømmen kommer på. I Tegra X1 ligger den i maske-ROM, etset inn i brikken under produksjon. Ingen kan endre den, verken en angriper eller produsenten. Det gjør den egnet som rot av tillit, og det er også det som gjør en feil i den så alvorlig. (ca. 1 min)</p><textarea data-note="secureboot" placeholder="Egne notater (lagres i nettleseren)"></textarea></article><article class="card" data-slide="rcm" id="s-rcm"><h3><span class="nr">4.</span> En nødmodus inne i BootROM <span style="flex:1"></span><label class="keepbox"><input type="checkbox" data-keep="rcm" checked> behold</label></h3><div class="meta">1 · RCM · ca. 1,5 min</div><p class="note">STIKKORD
+• Nødmodus inne i BootROM
+• Tar imot et program over USB
+• Laget for fabrikk og reparasjon
+• På Switch: VOL+ og HOME (pin 10)
+• Problemet: USB-koden kjører før signatursjekken
+
+MER HVIS DU TRENGER
+HOME lages ved å kortslutte pin 10 i høyre skinne, der høyre Joy-Con sitter, mot jord. RCM, USB Recovery Mode, er en nødmodus som ligger i selve BootROM-en. I RCM laster ikke brikken bootloaderen fra lagringen, men venter på et lite program over USB. NVIDIA laget den for fabrikkflashing og for å redde enheter der lagringen er ødelagt. På Switch starter man RCM med VOL+ og HOME ved oppstart. HOME-signalet går gjennom høyre skinne, der høyre Joy-Con sitter, og kan lages ved å kortslutte pin 10 mot jord med en enkel RCM-jig. RCM i seg selv er ikke en feil, akkurat som CTRL-AP i kapittel 2. Poenget er at koden som tar imot USB-forespørslene, kjører før signatursjekken. Det er angrepsflaten. Angrepet krever fysisk tilgang, derfor CVSS 6,8. (ca. 1,5 min)</p><textarea data-note="rcm" placeholder="Egne notater (lagres i nettleseren)"></textarea></article><article class="card" data-slide="rcm-praksis" id="s-rcm-praksis"><h3><span class="nr">5.</span> Inn i RCM på en Switch <span style="flex:1"></span><label class="keepbox"><input type="checkbox" data-keep="rcm-praksis" checked> behold</label></h3><div class="meta">1 · RCM · ca. 0,5 min</div><div class="merknad"><b>Merknad:</b> RCM er allerede forklart på lysbildet før. Kan sies muntlig.</div><p class="note">STIKKORD
+• Bildet: skinna der Joy-Con festes
+• Jig = en ledning fra pin 10 til jord
+• Slå av, jig inn, hold VOL+ og trykk POWER
+• Svart skjerm: BootROM venter på USB
+
+MER HVIS DU TRENGER
+HOME som BootROM leser, er ikke knappen på Joy-Con-en, men en ledning til brikken. Joy-Con-en sender knappetrykk som data, og det forstår ikke BootROM. Derfor trengs jiggen. Skinnene på begge sider ser like ut. Jiggen skal i den høyre. Slik ser RCM ut i praksis. Bildet viser skinna på siden av konsollen, der en Joy-Con skyves inn. Konsollen har en slik skinne på hver side, og gjennom den høyre går HOME-signalet på pin 10. En RCM-jig er bare en liten plastbit med en ledning som kobler pin 10 til jord når den skyves inn i skinna. Da tror BootROM at HOME holdes inne. Med VOL+ og POWER starter konsollen i RCM. Skjermen er svart, og BootROM venter på et program over USB. Skissen av jiggen er tegnet av oss, den viser prinsippet og ikke nøyaktig hvor jordpinnen sitter. (ca. 0,5 min)</p><textarea data-note="rcm-praksis" placeholder="Egne notater (lagres i nettleseren)"></textarea></article><article class="card" data-slide="vuln" id="s-vuln"><h3><span class="nr">6.</span> Lengden sjekkes aldri <span style="flex:1"></span><label class="keepbox"><input type="checkbox" data-keep="vuln" checked> behold</label></h3><div class="meta">2 · Sårbarheten · ca. 1,25 min</div><p class="note">STIKKORD
+• Kilde: Temkins whitepaper [2] (pseudokoden og minnekartet er hentet derfra)
+• PC-en ber om status og sier hvor mange byte den vil ha
+• Riktig svar er 2 byte
+• BootROM sjekker ikke tallet
+• Angriperen kan be om opptil 65 535 byte
+• Nederste linje: riktig kode, lengden kappes til 2
+
+MER HVIS DU TRENGER
+Retningen: GET_STATUS er et svar fra Switchen til PC-en. Før svaret sendes, kopierer BootROM det med memcpy fra der statusverdien ligger (data) til DMA-bufferet, som USB-kontrolleren sender fra. Selve kopien skjer inne i Switchen, og det er den som gjør skaden. Med stor lengde leser kopien langt forbi de 2 bytene, gjennom data angriperen har lastet opp, og skriver langt forbi bufferet, inn i stacken. Feltet heter wLength. Riktig kode ville vært min(wLength, 2). Feiltypen kalles CWE-119, manglende grensesjekk. I RCM svarer BootROM på vanlige USB-kontrollforespørsler, for eksempel GET_STATUS. Forespørselen har et felt, wLength, der verten oppgir hvor mange byte den vil ha tilbake. Riktig svar på GET_STATUS er 2 byte. BootROM bruker likevel wLength direkte som lengde i en kopi til et DMA-buffer, uten å begrense den til 2. Angriperen kan be om opptil 65 535 byte. Feilen er en manglende grensesjekk, CWE-119. Det er en vanlig programvarefeil, ikke feilinjeksjon: ingenting elektrisk manipuleres, og den virker likt hver gang.</p><textarea data-note="vuln" placeholder="Egne notater (lagres i nettleseren)"></textarea></article><article class="card" data-slide="memory" id="s-memory"><h3><span class="nr">7.</span> Kopien går over stacken <span style="flex:1"></span><label class="keepbox"><input type="checkbox" data-keep="memory" checked> behold</label></h3><div class="meta">2 · Sårbarheten · ca. 1,25 min</div><div class="merknad"><b>Merknad:</b> Overlapper med «Angrepet i fire steg». Behold ett av dem.</div><p class="note">STIKKORD
+• Bufferet ligger rett under stacken
+• En for lang kopi går over i stacken
+• På stacken ligger returadressen: hvor prosessoren skal fortsette
+• Angriperen bytter den ut
+
+MER HVIS DU TRENGER
+DMA-bufferet ligger på 0x40009000, og angriperens kode lastes opp fra 0x40010000. Stegene: 1) koden lastes opp via RCM, 2) GET_STATUS med stor wLength, 3) kopien går opp i stacken, 4) returadressen peker til angriperens kode. DMA-bufferet ligger rett under stacken til BootROM i minnet. Med en stor nok lengde fortsetter kopien forbi bufferet og overskriver stacken, med data angriperen har lastet opp på forhånd gjennom den vanlige opplastingen i RCM. På stacken ligger returadressen. Når funksjonen returnerer, hopper prosessoren dit angriperen har bestemt. Oppsettet i minnet er likt på alle enheter med samme BootROM, og angriperen fyller området med samme adresse mange ganger, så det treffer hver gang. (Steg 3 totalt ca. 2,5 min)</p><textarea data-note="memory" placeholder="Egne notater (lagres i nettleseren)"></textarea></article><article class="card" data-slide="steps4" id="s-steps4"><h3><span class="nr">8.</span> Angrepet i fire steg <span style="flex:1"></span><label class="keepbox"><input type="checkbox" data-keep="steps4" checked> behold</label></h3><div class="meta">2 · Sårbarheten · ca. 1 min · 4 trinn, trykk → for hvert</div><div class="merknad"><b>Merknad:</b> Overlapper med «Kopien går over stacken». Behold ett av dem.</div><p class="note">STIKKORD
+• 1: koden lastes opp, men får ikke kjøre
+• 2: stor wLength, ingen kode
+• 3: kopien overskriver returadressen
+• 4: prosessoren hopper til koden
+
+MER HVIS DU TRENGER
+Trykk → for hvert steg. Steg 1: angriperen laster opp koden med den vanlige opplastingen i RCM. Den havner i IRAM, men får ikke kjøre, fordi signaturen ikke er sjekket. Steg 2: så sendes en GET_STATUS med stor wLength. Den inneholder ingen kode, bare et tall. Svaret skal være 2 byte. Steg 3: BootROM bruker wLength direkte, og kopien går forbi DMA-bufferet og opp i stacken. Returadressen blir overskrevet med adressen til den opplastede koden. Steg 4: når funksjonen returnerer, hopper prosessoren dit, og angriperens kode kjører på BPMP, før noen signatursjekk. Poenget: det er ikke koden som havner på stacken, men en peker til den. (ca. 1 min)</p><textarea data-note="steps4" placeholder="Egne notater (lagres i nettleseren)"></textarea></article><article class="card" data-slide="chain" id="s-chain"><h3><span class="nr">9.</span> Bruddet skjer i første ledd <span style="flex:1"></span><label class="keepbox"><input type="checkbox" data-keep="chain" checked> behold</label></h3><div class="meta">Problemstillingen, del 1 · ca. 1,5 min</div><p class="note">STIKKORD
+• Angriperen styrer første ledd
+• Alle sjekker etterpå hoppes over
+• Ikke fordi de er svake, men fordi angriperen aldri passerer dem
+
+MER HVIS DU TRENGER
+Koden kjører også før BootROM har låst nøklene i fuses, så angriperen kan lese dem. BootROM kjører på BPMP, en liten hjelpeprosessor som starter før hovedprosessorene. Angriperens kode kjører nå der, med full tilgang til brikken, før BootROM har låst nøklene i fuses og før første signatursjekk. Derfra kan koden starte hovedprosessorene med egen fastvare på det høyeste privilegienivået, EL3. Dette svarer på første del av problemstillingen: alle senere signatursjekker, TrustZone og operativsystemets vern blir uten betydning, ikke fordi de er svake, men fordi angriperen aldri passerer dem. (ca. 1,5 min)</p><textarea data-note="chain" placeholder="Egne notater (lagres i nettleseren)"></textarea></article><article class="card" data-slide="devices" id="s-devices"><h3><span class="nr">10.</span> Det er brikken som er sårbar <span style="flex:1"></span><label class="keepbox"><input type="checkbox" data-keep="devices" checked> behold</label></h3><div class="meta">3 · Berørte enheter · ca. 1,5 min</div><p class="note">STIKKORD
+• Det er brikken som er sårbar, ikke «Switch»
+• Gammel T210 uten iPatch: sårbar
+• Andre enheter med samme brikke også
+• Nyere: iPatch eller Mariko
+
+MER HVIS DU TRENGER
+De to første radene er samme konsoll med samme brikkemodell. Forskjellen synes bare på hvordan BootROM oppfører seg, eller i serienummerlister fra brukermiljøet. Shield TV fra 2019 har T210B01 og er ikke sårbar. Switch-modellen heter HAC-001. Det er ikke «Switch» som er sårbar, men brikken: Tegra X1, T210, uten iPatch-rettelsen. Alle enheter med en slik brikke har samme BootROM og samme feil, også enheter som ikke er laget av Nintendo, for eksempel Shield TV og Jetson TX1. Konsoller laget fra midten av 2018 har iPatch og er ikke sårbare, og fra 2019 kom den nye brikken Mariko i den reviderte Switch, Lite og OLED. Merk: sjekk listen over andre T210-enheter mot NVIDIAs sikkerhetsvarsel før eksamen. (ca. 1,5 min)</p><textarea data-note="devices" placeholder="Egne notater (lagres i nettleseren)"></textarea></article><article class="card" data-slide="devices-photos" id="s-devices-photos"><h3><span class="nr">11.</span> Utenpå likner de, inni er brikken forskjellig <span style="flex:1"></span><label class="keepbox"><input type="checkbox" data-keep="devices-photos" checked> behold</label></h3><div class="meta">3 · Berørte enheter · ca. 0,5 min</div><div class="merknad"><b>Merknad:</b> Tabellen før sier det samme. Bildene er pynt.</div><p class="note">STIKKORD
+• Utenpå likner de
+• Switch fra 2017: sårbar hvis laget før midten av 2018
+• Lite og OLED: ny brikke, ikke sårbare
+
+MER HVIS DU TRENGER
+Tre modeller. Den første Switch fra 2017 har T210, Erista, og er sårbar hvis den er laget før midten av 2018. Etter det fikk nye T210-brikker iPatch-rettelsen. Switch Lite og OLED har den nye brikken T210B01, Mariko, og er ikke sårbare. Merk: den reviderte Switch fra 2019 ser ut som den fra 2017, men har Mariko. Man kan altså ikke se på utsiden om en konsoll er sårbar. (ca. 0,5 min)</p><textarea data-note="devices-photos" placeholder="Egne notater (lagres i nettleseren)"></textarea></article><article class="card" data-slide="chip" id="s-chip"><h3><span class="nr">12.</span> Tegra X1: brikken det handler om <span style="flex:1"></span><label class="keepbox"><input type="checkbox" data-keep="chip" checked> behold</label></h3><div class="meta">3 · Berørte enheter · ca. 0,5 min</div><div class="merknad"><b>Merknad:</b> Viser at det er brikken, men er ikke nødvendig.</div><p class="note">STIKKORD
+• Tegra X1 er brikken
+• BootROM ligger inne i den
+• Samme brikke i Shield TV
+
+MER HVIS DU TRENGER
+Kodenavnet er Erista, og den er laget på 20 nm. Bildet til venstre er fra en Shield TV, med samme BootROM og samme feil. Til venstre selve Tegra X1-brikken, T210. Bildet er fra en Shield TV, ikke en Switch, men det er den samme brikken med den samme BootROM-en. Derfor er Shield TV og Jetson TX1 også sårbare. Til høyre innsiden av en Switch: brikken sitter under kjøleren midt på hovedkortet. BootROM er en del av brikken, den er ikke en egen komponent man kan bytte. Mariko, T210B01, er laget på 16 nm med nye masker og ny BootROM. Vi fant ikke noe fritt lisensiert bilde av den. (ca. 0,5 min)</p><textarea data-note="chip" placeholder="Egne notater (lagres i nettleseren)"></textarea></article><article class="card" data-slide="fixes" id="s-fixes"><h3><span class="nr">13.</span> Tre nivåer av fiks <span style="flex:1"></span><label class="keepbox"><input type="checkbox" data-keep="fixes" checked> behold</label></h3><div class="meta">4 · Programvare vs silisium · ca. 1,5 min</div><div class="merknad"><b>Merknad:</b> Rosen fra faglærer: «hvorfor ROM-feil er vanskelige å rette». Bør ikke kuttes.</div><p class="note">STIKKORD
+• Nivå 1: oppdateringer retter ikke BootROM
+• Nivå 2: iPatch, en lapp på fabrikken, bare nye brikker
+• Nivå 3: ny brikke uten feilen
+• Solgte konsoller kan aldri fikses
+
+MER HVIS DU TRENGER
+Nivå 1: systemoppdateringer endrer bootloader, operativsystem og nettjenester. De kan begrense følgene med anti-nedgradering i fuses og utestengelse fra nett. Nivå 2: samme silisium, en liten rettelse brennes i fuses på fabrikken, bare nye T210-brikker fra midten av 2018. Nivå 3: T210B01 Mariko (2019) med nye masker og ny BootROM, i den reviderte Switch, Lite og OLED. Faglærer ba oss skille mellom programvareoppdateringer og endret silisium. Det finnes et tredje nivå mellom dem. Nivå 1: systemoppdateringer endrer bare senere ledd i kjeden. De kan gjøre angrepet mindre nyttig: Nintendo brenner en fuse per større oppdatering, så eldre fastvare ikke kan legges inn igjen, og stenger konsoller med endret fastvare ute fra nett. Men BootROM kjører før all oppdatert kode, så selve feilen rettes ikke. Nivå 2: iPatch. Samme silisium og samme maske-ROM, men en liten rettelse brennes i fuses på fabrikken, og maskinvaren legger den over ROM-koden ved oppstart. Rettelsen er kode, men den lagres fysisk og kan bare legges inn før brikken forlater fabrikken. Solgte enheter får den aldri. Nivå 3: nytt silisium. T210B01, Mariko, har nye masker og ny BootROM uten feilen. (ca. 1,5 min)</p><textarea data-note="fixes" placeholder="Egne notater (lagres i nettleseren)"></textarea></article><article class="card" data-slide="fuse" id="s-fuse"><h3><span class="nr">14.</span> Én fuse er én bit <span style="flex:1"></span><label class="keepbox"><input type="checkbox" data-keep="fuse" checked> behold</label></h3><div class="meta">4 · Programvare vs silisium · ca. 0,5 min · 3 trinn, trykk → for hvert</div><div class="merknad"><b>Merknad:</b> Kan slås sammen med IPATCH-lysbildet eller sies muntlig.</div><p class="note">STIKKORD
+• En fuse er en bitteliten ledning
+• Hel = 0, brent = 1
+• Kan bare brennes én gang
+• En lapp er et mønster av slike bits
+
+MER HVIS DU TRENGER
+CVE-lappen er instruksjonen movs r1, #0, som er 0x2100. Bare de to fusene som skal være 1, brennes. Forenklet: i fusene lagres verdien sammen med adressen. Trykk → for hvert trinn. En fuse er en bitteliten ledning i brikken. Hel ledning har lav motstand og leses som 0. En kort strømpuls bryter den, og da leses den som 1. Det kan bare skje én gang: 0 kan bli 1, men aldri tilbake. Siste trinn: en ipatch er et mønster av slike bits. CVE-lappen er instruksjonen movs r1, #0, som er 0x2100. Bare de to fusene som skal være 1, brennes. (ca. 0,5 min)</p><textarea data-note="fuse" placeholder="Egne notater (lagres i nettleseren)"></textarea></article><article class="card" data-slide="ipatch" id="s-ipatch"><h3><span class="nr">15.</span> IPATCH-kretsen svarer i stedet for ROM-en <span style="flex:1"></span><label class="keepbox"><input type="checkbox" data-keep="ipatch" checked> behold</label></h3><div class="meta">4 · Programvare vs silisium · ca. 1 min · 3 trinn, trykk → for hvert</div><div class="merknad"><b>Merknad:</b> Behold for å vise iPatch i detalj; ellers dekker «Tre nivåer av fiks» det.</div><p class="note">STIKKORD
+• Lappen leses inn ved oppstart
+• Før: ROM-en svarer, wLength opptil 65 535
+• Etter: IPATCH svarer med movs r1, #0
+• Øverste 8 bit blir 0 → høyst 255 byte
+• ROM-en er uendret
+
+MER HVIS DU TRENGER
+Lappen gjelder adresse 0x0010769A i BootROM, og den nye instruksjonen er movs r1, #0 (0x2100). Trykk → for hvert trinn. Øverst veien lappen går: fusene på plass 3 leses inn i fuse-cachen ved oppstart, og bootROM kopierer lappen til IPATCH-kretsen, som husker adressen og den nye instruksjonen. Før: på en sårbar konsoll svarer ROM-en med den opprinnelige koden, og wLength kan være opptil 65 535 byte. Etter: på en patchet konsoll svarer IPATCH-kretsen i stedet med movs r1, #0. Ifølge switchbrew nuller det de øverste 8 bitene av wLength, så den blir høyst 255, og kopien når ikke stacken. ROM-en er uendret. Før og etter er to produksjonsrunder, ikke samme konsoll brent på nytt. (ca. 1 min)</p><textarea data-note="ipatch" placeholder="Egne notater (lagres i nettleseren)"></textarea></article><article class="card" data-slide="bruk" id="s-bruk"><h3><span class="nr">16.</span> Hva brukes det til? <span style="flex:1"></span><label class="keepbox"><input type="checkbox" data-keep="bruk" checked> behold</label></h3><div class="meta">Tillegg: hva det brukes til · ca. 1 min</div><div class="merknad"><b>Merknad:</b> Ikke ett av faglærers punkter. Kan kortes ned eller tas som svar på spørsmål.</div><p class="note">STIKKORD
+• Atmosphère: eget system oppå Nintendos (CFW)
+• Homebrew: egne apper, f.eks. MissionControl
+• Linux og Android på Switch
+• Emulatorer for eldre konsoller
+• Sikkerhetskopi av lagring og spill
+• Piratkopiering: ulovlig, og grunnen til at Nintendo slår ned
+
+MER HVIS DU TRENGER
+Atmosphère er en egendefinert fastvare (custom firmware, CFW) som erstatter deler av Nintendos system, så konsollen kan kjøre kode som ikke er signert av Nintendo. Homebrew er programmer laget av hobbyutviklere. MissionControl er et tillegg som lar deg bruke kontrollere fra andre konsoller, for eksempel PlayStation og Xbox, over Bluetooth. Switchroot-prosjektet lager Linux (Ubuntu) og Android (LineageOS) for Switch. Det går fordi Tegra X1 er en vanlig ARM-brikke med drivere fra NVIDIA. Emulatorer som RetroArch kjører spill fra eldre konsoller. Emulatorer for Switch på PC trenger nøkler og fastvare som hentes ut fra en hacket konsoll. Sikkerhetskopi: hele lagringsminnet og lagrede spill kan kopieres ut. Piratkopiering, å kjøre kopierte spill, er ulovlig og hovedgrunnen til at Nintendo stenger hackede konsoller ute fra nett. Poenget: sårbarheten gir full kontroll. Hva den brukes til, er et valg, og den samme teknikken kan brukes både lovlig og ulovlig. (ca. 1 min)</p><textarea data-note="bruk" placeholder="Egne notater (lagres i nettleseren)"></textarea></article><article class="card" data-slide="conclusion" id="s-conclusion"><h3><span class="nr">17.</span> Svar på problemstillingen <span style="flex:1"></span><label class="keepbox"><input type="checkbox" data-keep="conclusion" checked> behold</label></h3><div class="meta">Svar på problemstillingen · ca. 0,5 min</div><p class="note">STIKKORD
+• Omgår secure boot: kode kjører før første sjekk
+• Alvorlig: full kontroll, alle sårbare brikker
+• Vanskelig å rette: ROM kan ikke endres
+• Avslutt med setningen nederst
+
+MER HVIS DU TRENGER
+Oppsummer med én setning per del av problemstillingen. Hvordan omgås secure boot: en feil i BootROM gir kodekjøring i første ledd, før noen signatur er sjekket. Hvorfor alvorlig: full kontroll over brikken, også nøklene, på alle enheter med samme BootROM. Hvorfor vanskelig å rette: maske-ROM kan ikke endres, programvare kan bare begrense følgene, og selve feilen kunne bare rettes i nye brikker. Avslutt med setningen nederst. (ca. 0,5 min)</p><textarea data-note="conclusion" placeholder="Egne notater (lagres i nettleseren)"></textarea></article><article class="card" data-slide="sources" id="s-sources"><h3><span class="nr">18.</span> Kilder <span style="flex:1"></span><label class="keepbox"><input type="checkbox" data-keep="sources" checked> behold</label></h3><div class="meta">–</div><p class="note">Kildelisten fra prosjektbeskrivelsen. Vis den bare hvis eksaminator spør, eller la den stå mens dere tar spørsmål.</p><textarea data-note="sources" placeholder="Egne notater (lagres i nettleseren)"></textarea></article><article class="card" data-slide="image-credits" id="s-image-credits"><h3><span class="nr">19.</span> Bildekilder <span style="flex:1"></span><label class="keepbox"><input type="checkbox" data-keep="image-credits" checked> behold</label></h3><div class="meta">–</div><p class="note">Kreditering for bildene. Trenger ikke vises, men skal være med.</p><textarea data-note="image-credits" placeholder="Egne notater (lagres i nettleseren)"></textarea></article>
+
+<h2>Øvingslogg</h2>
+<div class="log"><textarea data-note="__logg" placeholder="Dato, tid brukt, hva gikk bra, hva må øves mer …"></textarea></div>
+</main>
+<script>var SLIDES = [{"id": "cover", "tid": 0.25, "punkt": ""}, {"id": "problem", "tid": 0.25, "punkt": "Problemstillingen"}, {"id": "secureboot", "tid": 1.0, "punkt": "Grunnlag: tillitskjeden"}, {"id": "rcm", "tid": 1.5, "punkt": "1"}, {"id": "rcm-praksis", "tid": 0.5, "punkt": "1"}, {"id": "vuln", "tid": 1.25, "punkt": "2"}, {"id": "memory", "tid": 1.25, "punkt": "2"}, {"id": "steps4", "tid": 1.0, "punkt": "2"}, {"id": "chain", "tid": 1.5, "punkt": "Problemstillingen, del 1"}, {"id": "devices", "tid": 1.5, "punkt": "3"}, {"id": "devices-photos", "tid": 0.5, "punkt": "3"}, {"id": "chip", "tid": 0.5, "punkt": "3"}, {"id": "fixes", "tid": 1.5, "punkt": "4"}, {"id": "fuse", "tid": 0.5, "punkt": "4"}, {"id": "ipatch", "tid": 1.0, "punkt": "4"}, {"id": "bruk", "tid": 1.0, "punkt": "Tillegg: hva det brukes til"}, {"id": "conclusion", "tid": 0.5, "punkt": "Svar på problemstillingen"}, {"id": "sources", "tid": 0.0, "punkt": ""}, {"id": "image-credits", "tid": 0.0, "punkt": ""}]; var PUNKTER = ["1","2","3","4"]; var FORSLAG = ["chip", "devices-photos", "fuse", "memory", "rcm-praksis"];
+(function () {
+  var KEY = 'h26-ovingsmanus';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  state.keep = state.keep || {}; state.notes = state.notes || {};
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function kept(id) { return state.keep[id] !== false; }
+  function fmt(t) { return (Math.round(t * 100) / 100).toString().replace('.', ','); }
+
+  function render() {
+    var total = 0, n = 0;
+    SLIDES.forEach(function (s) {
+      var k = kept(s.id);
+      if (k) { total += s.tid; n++; }
+      document.querySelectorAll('[data-slide="' + s.id + '"]').forEach(function (el) { el.classList.toggle('cut', !k); });
+      document.querySelectorAll('input[data-keep="' + s.id + '"]').forEach(function (cb) { cb.checked = k; });
+    });
+    var el = document.getElementById('total');
+    el.textContent = 'ca. ' + fmt(total) + ' min';
+    el.classList.toggle('over', total > 10.5);
+    document.getElementById('count').textContent = n + ' av ' + SLIDES.length + ' lysbilder';
+    PUNKTER.forEach(function (p) {
+      var ok = SLIDES.some(function (s) { return s.punkt === p && kept(s.id); });
+      var o = document.getElementById('ok-' + p);
+      o.textContent = ok ? '✓ dekket' : '✗ ikke dekket lenger';
+      o.className = 'ok ' + (ok ? 'yes' : 'no');
+    });
+  }
+
+  document.querySelectorAll('input[data-keep]').forEach(function (cb) {
+    cb.addEventListener('change', function () { state.keep[cb.getAttribute('data-keep')] = cb.checked; save(); render(); });
+  });
+  document.querySelectorAll('textarea[data-note]').forEach(function (ta) {
+    var id = ta.getAttribute('data-note');
+    ta.value = state.notes[id] || '';
+    ta.addEventListener('input', function () { state.notes[id] = ta.value; save(); });
+  });
+  document.getElementById('forslag').onclick = function () {
+    SLIDES.forEach(function (s) { state.keep[s.id] = FORSLAG.indexOf(s.id) < 0; }); save(); render();
+  };
+  document.getElementById('alle').onclick = function () { state.keep = {}; save(); render(); };
+  document.getElementById('skriv').onclick = function () { window.print(); };
+  render();
+})();
+</script>
+</body>
+</html>
