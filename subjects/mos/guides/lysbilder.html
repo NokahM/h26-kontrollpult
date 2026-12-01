@@ -41,6 +41,7 @@
     .notes { position: fixed; left: 0; right: 0; bottom: 0; height: var(--notes-h, 0px); overflow: auto; box-sizing: border-box;
              background: #161B22; border-top: 1px solid #2C333D; color: #D5DAE1; padding: 16px 24px; font-size: 17px; line-height: 1.6; }
     .notes[hidden] { display: none; }
+    .notes p { white-space: pre-wrap; }
     .notes strong { color: #F2944F; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: 4px; }
 
     /* Trinnvis visning: data-step="k" vises fra trinn k (→ viser neste trinn før neste lysbilde). */
@@ -156,7 +157,13 @@
 <p style="font-size:44px;line-height:1.3;color:#B8C0CC">Fusée Gelée (CVE-2018-6242) på Nintendo Switch</p>
 </div>
 <p style="font-size:28px;color:#B8C0CC">Jeppe Høines og Håkon Moen · høsten 2026</p>
-<aside>Presenter dere kort. Prosjektet handler om BootROM-exploits generelt, med Fusée Gelée på Nintendo Switch som konkret eksempel. Hele presentasjonen er ca. ti minutter.</aside>
+<aside>STIKKORD
+• Hvem vi er
+• Tema: feil i BootROM, med Switch som eksempel
+• Ca. 10 minutter
+
+MER HVIS DU TRENGER
+Presenter dere kort. Prosjektet handler om BootROM-exploits generelt, med Fusée Gelée på Nintendo Switch som konkret eksempel. Hele presentasjonen er ca. ti minutter.</aside>
 </section>
 <section id="problem" data-tid="0.25" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:space-between">
 <p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#B8501A">Problemstilling</p>
@@ -170,7 +177,13 @@
 <p style="font-size:24px;padding:12px 20px;border:1px solid #CFCAC0;border-radius:999px;color:#4A5260">6 Tre nivåer av fiks</p>
 <p style="font-size:24px;padding:12px 20px;border:1px solid #CFCAC0;border-radius:999px;color:#4A5260">7 Konklusjon</p>
 </div>
-<aside>Les problemstillingen. Den har to deler: hvordan en BootROM-feil omgår secure boot, og hvorfor slike feil er alvorlige og vanskelige å rette. Vi går gjennom sju steg, og konklusjonen svarer på begge delene.</aside>
+<aside>STIKKORD
+• Les spørsmålet
+• To deler: hvordan, og hvorfor alvorlig og vanskelig å rette
+• Vi svarer på begge til slutt
+
+MER HVIS DU TRENGER
+Les problemstillingen. Den har to deler: hvordan en BootROM-feil omgår secure boot, og hvorfor slike feil er alvorlige og vanskelige å rette. Vi går gjennom sju steg, og konklusjonen svarer på begge delene.</aside>
 </section>
 <section id="secureboot" data-tid="1" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:space-between">
 <div style="display:flex;flex-direction:column;gap:16px">
@@ -181,28 +194,35 @@
 <div style="display:flex;align-items:center;gap:20px">
 <div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#FBFAF7;padding:32px;border:3px solid #2F5FA8;border-radius:16px">
 <h3 style="font-size:36px;font-weight:600;color:#2F5FA8">BootROM</h3>
-<p style="font-size:24px;color:#4A5260">maske-ROM på BPMP, rot av tillit</p>
+<p style="font-size:24px;color:#4A5260">i brikken, kan ikke endres</p>
 </div>
 <svg width="56" height="28" viewBox="0 0 56 28" aria-hidden="true" style="flex:none"><polygon points="0,8.4 33.6,8.4 33.6,0 56,14 33.6,28 33.6,19.6 0,19.6" fill="#8A93A0"/></svg>
 <div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#FBFAF7;padding:32px;border:1px solid #CFCAC0;border-radius:16px">
 <h3 style="font-size:36px;font-weight:600">Bootloader</h3>
-<p style="font-size:24px;color:#4A5260">package1, fra lagringen</p>
+<p style="font-size:24px;color:#4A5260">fra lagringen</p>
 </div>
 <svg width="56" height="28" viewBox="0 0 56 28" aria-hidden="true" style="flex:none"><polygon points="0,8.4 33.6,8.4 33.6,0 56,14 33.6,28 33.6,19.6 0,19.6" fill="#8A93A0"/></svg>
 <div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#FBFAF7;padding:32px;border:1px solid #CFCAC0;border-radius:16px">
 <h3 style="font-size:36px;font-weight:600">Secure Monitor</h3>
-<p style="font-size:24px;color:#4A5260">TrustZone, nivå EL3</p>
+<p style="font-size:24px;color:#4A5260">høyeste sikkerhetsnivå</p>
 </div>
 <svg width="56" height="28" viewBox="0 0 56 28" aria-hidden="true" style="flex:none"><polygon points="0,8.4 33.6,8.4 33.6,0 56,14 33.6,28 33.6,19.6 0,19.6" fill="#8A93A0"/></svg>
 <div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#FBFAF7;padding:32px;border:1px solid #CFCAC0;border-radius:16px">
 <h3 style="font-size:36px;font-weight:600">Horizon</h3>
-<p style="font-size:24px;color:#4A5260">Switch sitt operativsystem</p>
+<p style="font-size:24px;color:#4A5260">operativsystemet</p>
 </div>
 </div>
-<p style="font-size:28px;color:#4A5260">Hver pil: sjekk signaturen på neste ledd før det får kjøre.</p>
+<p style="font-size:28px;color:#4A5260">Hver pil = signatursjekk</p>
 </div>
-<p style="font-size:40px;line-height:1.3;font-weight:600;color:#1B2028">Kjeden er aldri sterkere enn første ledd, og ingen sjekker første ledd.</p>
-<aside>Secure boot betyr at hvert ledd i oppstarten sjekker signaturen på neste ledd før det får kjøre. Det er en tillitskjede. Det første leddet er BootROM: koden som kjører når strømmen kommer på. I Tegra X1 ligger den i maske-ROM, etset inn i brikken under produksjon. Ingen kan endre den, verken en angriper eller produsenten. Det gjør den egnet som rot av tillit, og det er også det som gjør en feil i den så alvorlig. (ca. 1 min)</aside>
+<p style="font-size:40px;line-height:1.3;font-weight:600;color:#1B2028">Ingen sjekker første ledd.</p>
+<aside>STIKKORD
+• Oppstart = en kjede av programmer
+• Hvert ledd sjekker det neste før det får kjøre
+• Første ledd er BootROM, fast i brikken
+• Ingen sjekker BootROM, vi må stole på den
+
+MER HVIS DU TRENGER
+BootROM kjører på BPMP, en liten hjelpeprosessor. Bootloaderen heter package1. Secure Monitor kjører i TrustZone, på nivå EL3, det høyeste sikkerhetsnivået på hovedprosessoren. Secure boot betyr at hvert ledd i oppstarten sjekker signaturen på neste ledd før det får kjøre. Det er en tillitskjede. Det første leddet er BootROM: koden som kjører når strømmen kommer på. I Tegra X1 ligger den i maske-ROM, etset inn i brikken under produksjon. Ingen kan endre den, verken en angriper eller produsenten. Det gjør den egnet som rot av tillit, og det er også det som gjør en feil i den så alvorlig. (ca. 1 min)</aside>
 </section>
 <section id="rcm" data-tid="1.5" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:56px">
 <div style="display:flex;flex-direction:column;gap:16px">
@@ -213,29 +233,37 @@
 <div style="flex:3;display:flex;flex-direction:column;gap:32px">
 <div style="display:flex;flex-direction:column;gap:8px">
 <h3 style="font-size:36px;font-weight:600">Hva</h3>
-<p style="font-size:30px;line-height:1.4;color:#4A5260">Brikken tar imot et program over USB i stedet for å starte fra lagringen.</p>
+<p style="font-size:30px;line-height:1.4;color:#4A5260">Tar imot et program over USB.</p>
 </div>
 <div style="display:flex;flex-direction:column;gap:8px">
 <h3 style="font-size:36px;font-weight:600">Hvorfor</h3>
-<p style="font-size:30px;line-height:1.4;color:#4A5260">Flashing i fabrikken og redning av enheter som ikke starter.</p>
+<p style="font-size:30px;line-height:1.4;color:#4A5260">Fabrikk og reparasjon.</p>
 </div>
 <div style="display:flex;flex-direction:column;gap:8px">
 <h3 style="font-size:36px;font-weight:600">Hvordan på Switch</h3>
-<p style="font-size:30px;line-height:1.4;color:#4A5260">VOL+ og HOME ved oppstart. HOME lages ved å kortslutte pin 10 i høyre skinne, der høyre Joy-Con sitter, mot jord.</p>
+<p style="font-size:30px;line-height:1.4;color:#4A5260">VOL+ og HOME (pin 10) ved oppstart.</p>
 </div>
 </div>
 <div style="flex:2;display:flex;flex-direction:column;justify-content:center;gap:24px;background:#161B22;padding:56px;border-radius:16px">
 <p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F2944F">Angrepsflaten</p>
-<p style="font-size:40px;line-height:1.3;font-weight:600;color:#F5F3EE">Koden som tar imot USB-forespørslene, kjører før noen signatur er sjekket.</p>
+<p style="font-size:40px;line-height:1.3;font-weight:600;color:#F5F3EE">USB-koden kjører før signatursjekken.</p>
 </div>
 </div>
-<aside>RCM, USB Recovery Mode, er en nødmodus som ligger i selve BootROM-en. I RCM laster ikke brikken bootloaderen fra lagringen, men venter på et lite program over USB. NVIDIA laget den for fabrikkflashing og for å redde enheter der lagringen er ødelagt. På Switch starter man RCM med VOL+ og HOME ved oppstart. HOME-signalet går gjennom høyre skinne, der høyre Joy-Con sitter, og kan lages ved å kortslutte pin 10 mot jord med en enkel RCM-jig. RCM i seg selv er ikke en feil, akkurat som CTRL-AP i kapittel 2. Poenget er at koden som tar imot USB-forespørslene, kjører før signatursjekken. Det er angrepsflaten. Angrepet krever fysisk tilgang, derfor CVSS 6,8. (ca. 1,5 min)</aside>
+<aside>STIKKORD
+• Nødmodus inne i BootROM
+• Tar imot et program over USB
+• Laget for fabrikk og reparasjon
+• På Switch: VOL+ og HOME (pin 10)
+• Problemet: USB-koden kjører før signatursjekken
+
+MER HVIS DU TRENGER
+HOME lages ved å kortslutte pin 10 i høyre skinne, der høyre Joy-Con sitter, mot jord. RCM, USB Recovery Mode, er en nødmodus som ligger i selve BootROM-en. I RCM laster ikke brikken bootloaderen fra lagringen, men venter på et lite program over USB. NVIDIA laget den for fabrikkflashing og for å redde enheter der lagringen er ødelagt. På Switch starter man RCM med VOL+ og HOME ved oppstart. HOME-signalet går gjennom høyre skinne, der høyre Joy-Con sitter, og kan lages ved å kortslutte pin 10 mot jord med en enkel RCM-jig. RCM i seg selv er ikke en feil, akkurat som CTRL-AP i kapittel 2. Poenget er at koden som tar imot USB-forespørslene, kjører før signatursjekken. Det er angrepsflaten. Angrepet krever fysisk tilgang, derfor CVSS 6,8. (ca. 1,5 min)</aside>
 </section>
 <section id="rcm-praksis" data-tid="0.5" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px"><div style="display:flex;flex-direction:column;gap:16px"><p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#2F5FA8">2 · RCM</p><h2 style="font-size:72px;font-weight:600;line-height:1.1">Inn i RCM på en Switch</h2></div>
 <div style="display:flex;gap:56px;flex:1;min-height:0">
 <figure class="photo" style="flex:1.05;margin:0">
 <img src="../../../assets/img/mos/switch-skinne.jpg" alt="Nintendo Switch-konsollen uten Joy-Con, sett fra siden, med skinna der en Joy-Con skyves inn." style="object-fit:contain;background:#FFFFFF">
-<figcaption><b>Skinna på siden av konsollen</b>, med Joy-Con tatt av. Skinnene på begge sider ser like ut. RCM-jiggen skyves inn i den høyre, der HOME-signalet går på pin 10.</figcaption>
+<figcaption><b>Skinna på siden av konsollen</b>, uten Joy-Con</figcaption>
 <p class="credit">Foto: Evan-Amos, Wikimedia Commons, offentlig eiendom</p>
 </figure>
 <div style="flex:1;display:flex;flex-direction:column;gap:28px;min-height:0">
@@ -249,15 +277,22 @@
 <text class="t1" x="500" y="150" text-anchor="middle" style="fill:#2F5FA8">jord</text>
 <text class="lbl" x="300" y="24" text-anchor="middle" style="fill:#2F5FA8;font-weight:600">jiggen = en ledning mellom pin 10 og jord</text>
 </svg>
-<ol style="font-size:30px;line-height:1.4;display:flex;flex-direction:column;gap:14px">
-<li>Slå av konsollen.</li>
-<li>Skyv jiggen inn i høyre skinne. Den kobler pin 10 til jord, som om HOME holdes inne.</li>
-<li>Hold VOL+ og trykk POWER.</li>
-<li>Skjermen forblir svart: BootROM venter på USB.</li>
+<ol style="font-size:40px;line-height:1.35;display:flex;flex-direction:column;gap:18px">
+<li>Slå av</li>
+<li>Jig i høyre skinne</li>
+<li>VOL+ og POWER</li>
+<li>Svart skjerm = RCM</li>
 </ol>
 </div>
 </div>
-<aside>Slik ser RCM ut i praksis. Bildet viser skinna på siden av konsollen, der en Joy-Con skyves inn. Konsollen har en slik skinne på hver side, og gjennom den høyre går HOME-signalet på pin 10. En RCM-jig er bare en liten plastbit med en ledning som kobler pin 10 til jord når den skyves inn i skinna. Da tror BootROM at HOME holdes inne. Med VOL+ og POWER starter konsollen i RCM. Skjermen er svart, og BootROM venter på et program over USB. Skissen av jiggen er tegnet av oss, den viser prinsippet og ikke nøyaktig hvor jordpinnen sitter. (ca. 0,5 min)</aside>
+<aside>STIKKORD
+• Bildet: skinna der Joy-Con festes
+• Jig = en ledning fra pin 10 til jord
+• Slå av, jig inn, hold VOL+ og trykk POWER
+• Svart skjerm: BootROM venter på USB
+
+MER HVIS DU TRENGER
+HOME som BootROM leser, er ikke knappen på Joy-Con-en, men en ledning til brikken. Joy-Con-en sender knappetrykk som data, og det forstår ikke BootROM. Derfor trengs jiggen. Skinnene på begge sider ser like ut. Jiggen skal i den høyre. Slik ser RCM ut i praksis. Bildet viser skinna på siden av konsollen, der en Joy-Con skyves inn. Konsollen har en slik skinne på hver side, og gjennom den høyre går HOME-signalet på pin 10. En RCM-jig er bare en liten plastbit med en ledning som kobler pin 10 til jord når den skyves inn i skinna. Da tror BootROM at HOME holdes inne. Med VOL+ og POWER starter konsollen i RCM. Skjermen er svart, og BootROM venter på et program over USB. Skissen av jiggen er tegnet av oss, den viser prinsippet og ikke nøyaktig hvor jordpinnen sitter. (ca. 0,5 min)</aside>
 </section>
 <section id="vuln" data-tid="1.25" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:space-between">
 <div style="display:flex;flex-direction:column;gap:16px">
@@ -266,23 +301,26 @@
 </div>
 <div style="display:flex;flex-direction:column;gap:12px;background:#161B22;padding:48px 56px;border-radius:16px">
 <p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:40px;color:#F5F3EE">memcpy(dma_buffer, data, <span style="color:#F2944F">wLength</span>);</p>
-<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:32px;color:#8DB4EE">// riktig: min(wLength, 2)</p>
+
 </div>
 <div style="display:flex;gap:32px">
 <div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#FBFAF7;padding:40px;border:1px solid #CFCAC0;border-radius:16px">
 <p style="font-size:64px;font-weight:700;line-height:1.1;color:#2F5FA8">2 byte</p>
-<p style="font-size:26px;color:#4A5260">riktig svar på GET_STATUS</p>
+<p style="font-size:26px;color:#4A5260">riktig svar</p>
 </div>
 <div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#FBFAF7;padding:40px;border:1px solid #CFCAC0;border-radius:16px">
 <p style="font-size:64px;font-weight:700;line-height:1.1;color:#B8501A">65 535 byte</p>
-<p style="font-size:26px;color:#4A5260">største wLength angriperen kan be om</p>
-</div>
-<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#FBFAF7;padding:40px;border:1px solid #CFCAC0;border-radius:16px">
-<p style="font-size:64px;font-weight:700;line-height:1.1;color:#1B2028">CWE-119</p>
-<p style="font-size:26px;color:#4A5260">manglende grensesjekk</p>
+<p style="font-size:26px;color:#4A5260">det angriperen ber om</p>
 </div>
 </div>
-<aside>I RCM svarer BootROM på vanlige USB-kontrollforespørsler, for eksempel GET_STATUS. Forespørselen har et felt, wLength, der verten oppgir hvor mange byte den vil ha tilbake. Riktig svar på GET_STATUS er 2 byte. BootROM bruker likevel wLength direkte som lengde i en kopi til et DMA-buffer, uten å begrense den til 2. Angriperen kan be om opptil 65 535 byte. Feilen er en manglende grensesjekk, CWE-119. Det er en vanlig programvarefeil, ikke feilinjeksjon: ingenting elektrisk manipuleres, og den virker likt hver gang.</aside>
+<aside>STIKKORD
+• PC-en ber om status og sier hvor mange byte den vil ha
+• Riktig svar er 2 byte
+• BootROM sjekker ikke tallet
+• Angriperen kan be om opptil 65 535 byte
+
+MER HVIS DU TRENGER
+Feltet heter wLength. Riktig kode ville vært min(wLength, 2). Feiltypen kalles CWE-119, manglende grensesjekk. I RCM svarer BootROM på vanlige USB-kontrollforespørsler, for eksempel GET_STATUS. Forespørselen har et felt, wLength, der verten oppgir hvor mange byte den vil ha tilbake. Riktig svar på GET_STATUS er 2 byte. BootROM bruker likevel wLength direkte som lengde i en kopi til et DMA-buffer, uten å begrense den til 2. Angriperen kan be om opptil 65 535 byte. Feilen er en manglende grensesjekk, CWE-119. Det er en vanlig programvarefeil, ikke feilinjeksjon: ingenting elektrisk manipuleres, og den virker likt hver gang.</aside>
 </section>
 <section id="memory" data-tid="1.25" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
 <div style="display:flex;flex-direction:column;gap:16px">
@@ -295,8 +333,8 @@
 <div style="display:flex;gap:24px">
 <div style="width:520px;display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;flex-direction:column;gap:4px;background:#FBFAF7;padding:24px 32px;border:1px solid #CFCAC0;border-radius:12px">
-<h3 style="font-size:32px;font-weight:600">Opplastet payload</h3>
-<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#4A5260">fra 0x40010000</p>
+<h3 style="font-size:32px;font-weight:600">Opplastet kode</h3>
+<p style="font-size:24px;color:#4A5260">angriperens kode</p>
 </div>
 <div style="display:flex;flex-direction:column;gap:4px;background:#F7E6DA;padding:24px 32px;border:3px solid #B8501A;border-radius:12px">
 <h3 style="font-size:32px;font-weight:600;color:#B8501A">BootROM-stack</h3>
@@ -304,32 +342,41 @@
 </div>
 <div style="display:flex;flex-direction:column;gap:4px;background:#FBFAF7;padding:24px 32px;border:3px solid #2F5FA8;border-radius:12px">
 <h3 style="font-size:32px;font-weight:600;color:#2F5FA8">DMA-buffer</h3>
-<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;color:#4A5260">0x40009000</p>
+<p style="font-size:24px;color:#4A5260">her starter kopien</p>
 </div>
 </div>
 <div style="display:flex;flex-direction:column;justify-content:end;padding:0 0 56px 0">
 <svg width="56" height="140" viewBox="0 0 56 140" aria-hidden="true" style="flex:none"><polygon points="16.8,140 16.8,56 0,56 28,0 56,56 39.2,56 39.2,140" fill="#B8501A"/></svg>
 </div>
 <div style="width:220px;display:flex;flex-direction:column;justify-content:end;padding:0 0 80px 0">
-<p style="font-size:26px;font-weight:600;line-height:1.3;color:#B8501A">memcpy med lengde = wLength</p>
+<p style="font-size:26px;font-weight:600;line-height:1.3;color:#B8501A">for lang kopi</p>
 </div>
 </div>
 </div>
-<ol style="flex:1;font-size:30px;line-height:1.4;color:#1B2028;display:flex;flex-direction:column;gap:20px">
-<li>Angriperen laster opp egne data via RCM.</li>
-<li>Ber om GET_STATUS med stor wLength.</li>
-<li>Kopien fyller bufferet og fortsetter opp i stacken.</li>
-<li>Returadressen peker nå til angriperens kode.</li>
-</ol>
+<p style="flex:1;font-size:48px;line-height:1.3;font-weight:600;color:#1B2028">For lang kopi<br>= ny returadresse</p>
 </div>
-<aside>DMA-bufferet ligger rett under stacken til BootROM i minnet. Med en stor nok lengde fortsetter kopien forbi bufferet og overskriver stacken, med data angriperen har lastet opp på forhånd gjennom den vanlige opplastingen i RCM. På stacken ligger returadressen. Når funksjonen returnerer, hopper prosessoren dit angriperen har bestemt. Oppsettet i minnet er likt på alle enheter med samme BootROM, og angriperen fyller området med samme adresse mange ganger, så det treffer hver gang. (Steg 3 totalt ca. 2,5 min)</aside>
+<aside>STIKKORD
+• Bufferet ligger rett under stacken
+• En for lang kopi går over i stacken
+• På stacken ligger returadressen: hvor prosessoren skal fortsette
+• Angriperen bytter den ut
+
+MER HVIS DU TRENGER
+DMA-bufferet ligger på 0x40009000, og angriperens kode lastes opp fra 0x40010000. Stegene: 1) koden lastes opp via RCM, 2) GET_STATUS med stor wLength, 3) kopien går opp i stacken, 4) returadressen peker til angriperens kode. DMA-bufferet ligger rett under stacken til BootROM i minnet. Med en stor nok lengde fortsetter kopien forbi bufferet og overskriver stacken, med data angriperen har lastet opp på forhånd gjennom den vanlige opplastingen i RCM. På stacken ligger returadressen. Når funksjonen returnerer, hopper prosessoren dit angriperen har bestemt. Oppsettet i minnet er likt på alle enheter med samme BootROM, og angriperen fyller området med samme adresse mange ganger, så det treffer hver gang. (Steg 3 totalt ca. 2,5 min)</aside>
 </section>
 <section id="steps4" data-tid="1" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px"><div style="display:flex;flex-direction:column;gap:16px"><p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#B8501A">3 · Sårbarheten</p><h2 style="font-size:72px;font-weight:600;line-height:1.1">Angrepet i fire steg</h2></div>
-<svg class="sfig" viewBox="0 0 770 400" style="flex:1;min-height:0;height:100%" role="img" aria-label="RCM-angrepet i fire steg: opplasting, forespørsel med stor wLength, overflyt inn i stacken, retur til angriperens kode."><g><rect class="panel" x="10" y="10" width="175" height="380" rx="8"/><text class="t1" x="97.5" y="36" text-anchor="middle">1 · Opplasting</text><text class="t2" x="97.5" y="56" text-anchor="middle">PC sender koden med</text><text class="t2" x="97.5" y="72" text-anchor="middle">vanlig RCM-opplasting</text><g class="node node--attack"><rect x="32" y="110" width="131" height="54" rx="6"/><text class="t1" x="97.5" y="133" text-anchor="middle">Payload</text><text class="t2" x="97.5" y="151" text-anchor="middle">angriperens kode</text></g><g class="node"><rect x="32" y="180" width="131" height="54" rx="6"/><text class="t1" x="97.5" y="203" text-anchor="middle">Stack</text><text class="t2" x="97.5" y="221" text-anchor="middle">returadresse</text></g><g class="node"><rect x="32" y="250" width="131" height="54" rx="6"/><text class="t1" x="97.5" y="273" text-anchor="middle">DMA-buffer</text><text class="t2" x="97.5" y="291" text-anchor="middle">0x40009000</text></g><path class="edge edge--attack" d="M97.5 80 L 97.5 106" marker-end="url(#sa-attack)"/><text class="lbl" x="97.5" y="336" text-anchor="middle">Koden ligger i IRAM,</text><text class="lbl" x="97.5" y="354" text-anchor="middle">men får ikke kjøre ennå</text></g>
-<g data-step="1"><rect class="panel" x="200" y="10" width="175" height="380" rx="8"/><text class="t1" x="287.5" y="36" text-anchor="middle">2 · Forespørsel</text><text class="t2" x="287.5" y="56" text-anchor="middle">PC sender GET_STATUS,</text><text class="t2" x="287.5" y="72" text-anchor="middle">stor wLength, ingen kode</text><g class="node node--attack"><rect x="222" y="110" width="131" height="54" rx="6"/><text class="t1" x="287.5" y="133" text-anchor="middle">Payload</text><text class="t2" x="287.5" y="151" text-anchor="middle">angriperens kode</text></g><g class="node"><rect x="222" y="180" width="131" height="54" rx="6"/><text class="t1" x="287.5" y="203" text-anchor="middle">Stack</text><text class="t2" x="287.5" y="221" text-anchor="middle">returadresse</text></g><g class="node node--attack"><rect x="222" y="250" width="131" height="54" rx="6"/><text class="t1" x="287.5" y="273" text-anchor="middle">DMA-buffer</text><text class="t2" x="287.5" y="291" text-anchor="middle">0x40009000</text></g><path class="edge edge--attack" d="M211 80 L 211 277 L 219 277" marker-end="url(#sa-attack)"/><text class="lbl" x="287.5" y="336" text-anchor="middle">Svaret skal være 2 byte,</text><text class="lbl" x="287.5" y="354" text-anchor="middle">men wLength brukes direkte</text></g>
-<g data-step="2"><rect class="panel" x="390" y="10" width="175" height="380" rx="8"/><text class="t1" x="477.5" y="36" text-anchor="middle">3 · Overflyt</text><text class="t2" x="477.5" y="56" text-anchor="middle">BootROM kopierer</text><text class="t2" x="477.5" y="72" text-anchor="middle">wLength byte</text><g class="node node--attack"><rect x="412" y="110" width="131" height="54" rx="6"/><text class="t1" x="477.5" y="133" text-anchor="middle">Payload</text><text class="t2" x="477.5" y="151" text-anchor="middle">angriperens kode</text></g><g class="node node--attack"><rect x="412" y="180" width="131" height="54" rx="6"/><text class="t1" x="477.5" y="203" text-anchor="middle">Stack</text><text class="t2" x="477.5" y="221" text-anchor="middle">returadr. → payload</text></g><g class="node"><rect x="412" y="250" width="131" height="54" rx="6"/><text class="t1" x="477.5" y="273" text-anchor="middle">DMA-buffer</text><text class="t2" x="477.5" y="291" text-anchor="middle">0x40009000</text></g><path class="edge edge--attack" d="M543 277 C 562 277, 562 207, 547 207" marker-end="url(#sa-attack)"/><text class="lbl" x="477.5" y="336" text-anchor="middle">Kopien går forbi bufferet</text><text class="lbl" x="477.5" y="354" text-anchor="middle">og overskriver returadressen</text></g>
-<g data-step="3"><rect class="panel" x="580" y="10" width="175" height="380" rx="8"/><text class="t1" x="667.5" y="36" text-anchor="middle">4 · Retur</text><text class="t2" x="667.5" y="56" text-anchor="middle">Funksjonen returnerer</text><text class="t2" x="667.5" y="72" text-anchor="middle">til returadressen</text><g class="node node--attack"><rect x="602" y="110" width="131" height="54" rx="6"/><text class="t1" x="667.5" y="133" text-anchor="middle">Payload</text><text class="t2" x="667.5" y="151" text-anchor="middle">kjører på BPMP</text></g><g class="node node--attack"><rect x="602" y="180" width="131" height="54" rx="6"/><text class="t1" x="667.5" y="203" text-anchor="middle">Stack</text><text class="t2" x="667.5" y="221" text-anchor="middle">returadr. → payload</text></g><g class="node"><rect x="602" y="250" width="131" height="54" rx="6"/><text class="t1" x="667.5" y="273" text-anchor="middle">DMA-buffer</text><text class="t2" x="667.5" y="291" text-anchor="middle">0x40009000</text></g><path class="edge edge--attack" d="M602 207 C 586 207, 586 137, 598 137" marker-end="url(#sa-attack)"/><text class="lbl" x="667.5" y="336" text-anchor="middle">Angriperens kode kjører,</text><text class="lbl" x="667.5" y="354" text-anchor="middle">før noen signatursjekk</text></g></svg>
-<aside>Trykk → for hvert steg. Steg 1: angriperen laster opp koden med den vanlige opplastingen i RCM. Den havner i IRAM, men får ikke kjøre, fordi signaturen ikke er sjekket. Steg 2: så sendes en GET_STATUS med stor wLength. Den inneholder ingen kode, bare et tall. Svaret skal være 2 byte. Steg 3: BootROM bruker wLength direkte, og kopien går forbi DMA-bufferet og opp i stacken. Returadressen blir overskrevet med adressen til den opplastede koden. Steg 4: når funksjonen returnerer, hopper prosessoren dit, og angriperens kode kjører på BPMP, før noen signatursjekk. Poenget: det er ikke koden som havner på stacken, men en peker til den. (ca. 1 min)</aside>
+<svg class="sfig" viewBox="0 0 770 400" style="flex:1;min-height:0;height:100%" role="img" aria-label="RCM-angrepet i fire steg: opplasting, forespørsel med stor wLength, overflyt inn i stacken, retur til angriperens kode."><g><rect class="panel" x="10" y="10" width="175" height="380" rx="8"/><text class="t1" x="97.5" y="36" text-anchor="middle">1 · Opplasting</text><text class="t2" x="97.5" y="56" text-anchor="middle">koden lastes opp</text><text class="t2" x="97.5" y="72" text-anchor="middle"></text><g class="node node--attack"><rect x="32" y="110" width="131" height="54" rx="6"/><text class="t1" x="97.5" y="133" text-anchor="middle">Payload</text><text class="t2" x="97.5" y="151" text-anchor="middle">angriperens kode</text></g><g class="node"><rect x="32" y="180" width="131" height="54" rx="6"/><text class="t1" x="97.5" y="203" text-anchor="middle">Stack</text><text class="t2" x="97.5" y="221" text-anchor="middle">returadresse</text></g><g class="node"><rect x="32" y="250" width="131" height="54" rx="6"/><text class="t1" x="97.5" y="273" text-anchor="middle">DMA-buffer</text><text class="t2" x="97.5" y="291" text-anchor="middle">her starter kopien</text></g><path class="edge edge--attack" d="M97.5 80 L 97.5 106" marker-end="url(#sa-attack)"/><text class="lbl" x="97.5" y="336" text-anchor="middle"></text><text class="lbl" x="97.5" y="354" text-anchor="middle"></text></g>
+<g data-step="1"><rect class="panel" x="200" y="10" width="175" height="380" rx="8"/><text class="t1" x="287.5" y="36" text-anchor="middle">2 · Forespørsel</text><text class="t2" x="287.5" y="56" text-anchor="middle">stor wLength,</text><text class="t2" x="287.5" y="72" text-anchor="middle">ingen kode</text><g class="node node--attack"><rect x="222" y="110" width="131" height="54" rx="6"/><text class="t1" x="287.5" y="133" text-anchor="middle">Payload</text><text class="t2" x="287.5" y="151" text-anchor="middle">angriperens kode</text></g><g class="node"><rect x="222" y="180" width="131" height="54" rx="6"/><text class="t1" x="287.5" y="203" text-anchor="middle">Stack</text><text class="t2" x="287.5" y="221" text-anchor="middle">returadresse</text></g><g class="node node--attack"><rect x="222" y="250" width="131" height="54" rx="6"/><text class="t1" x="287.5" y="273" text-anchor="middle">DMA-buffer</text><text class="t2" x="287.5" y="291" text-anchor="middle">her starter kopien</text></g><path class="edge edge--attack" d="M211 80 L 211 277 L 219 277" marker-end="url(#sa-attack)"/><text class="lbl" x="287.5" y="336" text-anchor="middle"></text><text class="lbl" x="287.5" y="354" text-anchor="middle"></text></g>
+<g data-step="2"><rect class="panel" x="390" y="10" width="175" height="380" rx="8"/><text class="t1" x="477.5" y="36" text-anchor="middle">3 · Overflyt</text><text class="t2" x="477.5" y="56" text-anchor="middle">kopien blir</text><text class="t2" x="477.5" y="72" text-anchor="middle">for lang</text><g class="node node--attack"><rect x="412" y="110" width="131" height="54" rx="6"/><text class="t1" x="477.5" y="133" text-anchor="middle">Payload</text><text class="t2" x="477.5" y="151" text-anchor="middle">angriperens kode</text></g><g class="node node--attack"><rect x="412" y="180" width="131" height="54" rx="6"/><text class="t1" x="477.5" y="203" text-anchor="middle">Stack</text><text class="t2" x="477.5" y="221" text-anchor="middle">returadr. → payload</text></g><g class="node"><rect x="412" y="250" width="131" height="54" rx="6"/><text class="t1" x="477.5" y="273" text-anchor="middle">DMA-buffer</text><text class="t2" x="477.5" y="291" text-anchor="middle">her starter kopien</text></g><path class="edge edge--attack" d="M543 277 C 562 277, 562 207, 547 207" marker-end="url(#sa-attack)"/><text class="lbl" x="477.5" y="336" text-anchor="middle"></text><text class="lbl" x="477.5" y="354" text-anchor="middle"></text></g>
+<g data-step="3"><rect class="panel" x="580" y="10" width="175" height="380" rx="8"/><text class="t1" x="667.5" y="36" text-anchor="middle">4 · Retur</text><text class="t2" x="667.5" y="56" text-anchor="middle">hopper til</text><text class="t2" x="667.5" y="72" text-anchor="middle">angriperens kode</text><g class="node node--attack"><rect x="602" y="110" width="131" height="54" rx="6"/><text class="t1" x="667.5" y="133" text-anchor="middle">Payload</text><text class="t2" x="667.5" y="151" text-anchor="middle">kjører på BPMP</text></g><g class="node node--attack"><rect x="602" y="180" width="131" height="54" rx="6"/><text class="t1" x="667.5" y="203" text-anchor="middle">Stack</text><text class="t2" x="667.5" y="221" text-anchor="middle">returadr. → payload</text></g><g class="node"><rect x="602" y="250" width="131" height="54" rx="6"/><text class="t1" x="667.5" y="273" text-anchor="middle">DMA-buffer</text><text class="t2" x="667.5" y="291" text-anchor="middle">her starter kopien</text></g><path class="edge edge--attack" d="M602 207 C 586 207, 586 137, 598 137" marker-end="url(#sa-attack)"/><text class="lbl" x="667.5" y="336" text-anchor="middle"></text><text class="lbl" x="667.5" y="354" text-anchor="middle"></text></g></svg>
+<aside>STIKKORD
+• 1: koden lastes opp, men får ikke kjøre
+• 2: stor wLength, ingen kode
+• 3: kopien overskriver returadressen
+• 4: prosessoren hopper til koden
+
+MER HVIS DU TRENGER
+Trykk → for hvert steg. Steg 1: angriperen laster opp koden med den vanlige opplastingen i RCM. Den havner i IRAM, men får ikke kjøre, fordi signaturen ikke er sjekket. Steg 2: så sendes en GET_STATUS med stor wLength. Den inneholder ingen kode, bare et tall. Svaret skal være 2 byte. Steg 3: BootROM bruker wLength direkte, og kopien går forbi DMA-bufferet og opp i stacken. Returadressen blir overskrevet med adressen til den opplastede koden. Steg 4: når funksjonen returnerer, hopper prosessoren dit, og angriperens kode kjører på BPMP, før noen signatursjekk. Poenget: det er ikke koden som havner på stacken, men en peker til den. (ca. 1 min)</aside>
 </section>
 <section id="chain" data-tid="1.5" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:space-between">
 <div style="display:flex;flex-direction:column;gap:16px">
@@ -344,7 +391,7 @@
 <div style="display:flex;align-items:center;gap:20px">
 <div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#F7E6DA;padding:32px;border:3px solid #B8501A;border-radius:16px">
 <h3 style="font-size:36px;font-weight:600;color:#B8501A">BootROM</h3>
-<p style="font-size:24px;color:#4A5260">kapret på BPMP</p>
+<p style="font-size:24px;color:#4A5260">kapret</p>
 </div>
 <svg width="56" height="28" viewBox="0 0 56 28" aria-hidden="true" style="flex:none"><polygon points="0,8.4 33.6,8.4 33.6,0 56,14 33.6,28 33.6,19.6 0,19.6" fill="#CFCAC0"/></svg>
 <div style="flex:1;display:flex;flex-direction:column;gap:8px;padding:32px;border:2px dashed #A9A396;border-radius:16px">
@@ -354,7 +401,7 @@
 <svg width="56" height="28" viewBox="0 0 56 28" aria-hidden="true" style="flex:none"><polygon points="0,8.4 33.6,8.4 33.6,0 56,14 33.6,28 33.6,19.6 0,19.6" fill="#CFCAC0"/></svg>
 <div style="flex:1;display:flex;flex-direction:column;gap:8px;padding:32px;border:2px dashed #A9A396;border-radius:16px">
 <h3 style="font-size:36px;font-weight:600;color:#6B7280">Secure Monitor</h3>
-<p style="font-size:24px;color:#6B7280">angriperen på EL3</p>
+<p style="font-size:24px;color:#6B7280">angriperen styrer</p>
 </div>
 <svg width="56" height="28" viewBox="0 0 56 28" aria-hidden="true" style="flex:none"><polygon points="0,8.4 33.6,8.4 33.6,0 56,14 33.6,28 33.6,19.6 0,19.6" fill="#CFCAC0"/></svg>
 <div style="flex:1;display:flex;flex-direction:column;gap:8px;padding:32px;border:2px dashed #A9A396;border-radius:16px">
@@ -363,24 +410,35 @@
 </div>
 </div>
 </div>
-<p style="font-size:36px;line-height:1.35;color:#1B2028">Koden kjører <b>før første signatursjekk</b> og før nøklene i fuses er låst. Alt senere vern blir uten betydning.</p>
-<aside>BootROM kjører på BPMP, en liten hjelpeprosessor som starter før hovedprosessorene. Angriperens kode kjører nå der, med full tilgang til brikken, før BootROM har låst nøklene i fuses og før første signatursjekk. Derfra kan koden starte hovedprosessorene med egen fastvare på det høyeste privilegienivået, EL3. Dette svarer på første del av problemstillingen: alle senere signatursjekker, TrustZone og operativsystemets vern blir uten betydning, ikke fordi de er svake, men fordi angriperen aldri passerer dem. (ca. 1,5 min)</aside>
+<p style="font-size:36px;line-height:1.35;color:#1B2028">Koden kjører <b>før første signatursjekk</b>. Alt etterpå hoppes over.</p>
+<aside>STIKKORD
+• Angriperen styrer første ledd
+• Alle sjekker etterpå hoppes over
+• Ikke fordi de er svake, men fordi angriperen aldri passerer dem
+
+MER HVIS DU TRENGER
+Koden kjører også før BootROM har låst nøklene i fuses, så angriperen kan lese dem. BootROM kjører på BPMP, en liten hjelpeprosessor som starter før hovedprosessorene. Angriperens kode kjører nå der, med full tilgang til brikken, før BootROM har låst nøklene i fuses og før første signatursjekk. Derfra kan koden starte hovedprosessorene med egen fastvare på det høyeste privilegienivået, EL3. Dette svarer på første del av problemstillingen: alle senere signatursjekker, TrustZone og operativsystemets vern blir uten betydning, ikke fordi de er svake, men fordi angriperen aldri passerer dem. (ca. 1,5 min)</aside>
 </section>
 <section id="devices" data-tid="1.5" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
 <div style="display:flex;flex-direction:column;gap:16px">
 <p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#2F5FA8">5 · Berørte enheter</p>
 <h2 style="font-size:72px;font-weight:600;line-height:1.1">Det er brikken som er sårbar</h2>
 </div>
-<table style="font-size:28px;color:#1B2028">
+<table style="font-size:36px;color:#1B2028">
 <tr><th style="width:56%;text-align:left">Enhet</th><th style="width:22%;text-align:left">Brikke</th><th style="width:22%;text-align:left">Sårbar?</th></tr>
-<tr style="background:#F7E6DA"><td>Switch HAC-001, 2017 – midten av 2018</td><td>T210</td><td style="color:#B8501A">Ja, permanent</td></tr>
-<tr><td>Switch HAC-001, midten av 2018 – 2019</td><td>T210 + iPatch</td><td>Nei</td></tr>
-<tr><td>Switch-revisjon, Switch Lite, Switch OLED (2019 →)</td><td>T210B01 «Mariko»</td><td>Nei</td></tr>
-<tr style="background:#F7E6DA"><td>Shield TV (2015, 2017), Jetson TX1, Pixel C</td><td>T210</td><td style="color:#B8501A">Ja, samme BootROM</td></tr>
-<tr><td>Shield TV (2019)</td><td>T210B01</td><td>Nei</td></tr>
+<tr style="background:#F7E6DA"><td>Switch, 2017 – midten av 2018</td><td>T210</td><td style="color:#B8501A">Ja, permanent</td></tr>
+<tr><td>Switch, midten av 2018 – 2019</td><td>T210 + iPatch</td><td>Nei</td></tr>
+<tr><td>Switch 2019, Lite og OLED</td><td>T210B01 «Mariko»</td><td>Nei</td></tr>
+<tr style="background:#F7E6DA"><td>Shield TV, Jetson TX1, Pixel C</td><td>T210</td><td style="color:#B8501A">Ja, samme BootROM</td></tr>
 </table>
-<p style="font-size:30px;line-height:1.4;color:#4A5260">De to første radene er samme konsoll med samme brikkemodell. Forskjellen synes bare på hvordan BootROM oppfører seg, eller i serienummerlister fra brukermiljøet.</p>
-<aside>Det er ikke «Switch» som er sårbar, men brikken: Tegra X1, T210, uten iPatch-rettelsen. Alle enheter med en slik brikke har samme BootROM og samme feil, også enheter som ikke er laget av Nintendo, for eksempel Shield TV og Jetson TX1. Konsoller laget fra midten av 2018 har iPatch og er ikke sårbare, og fra 2019 kom den nye brikken Mariko i den reviderte Switch, Lite og OLED. Merk: sjekk listen over andre T210-enheter mot NVIDIAs sikkerhetsvarsel før eksamen. (ca. 1,5 min)</aside>
+<aside>STIKKORD
+• Det er brikken som er sårbar, ikke «Switch»
+• Gammel T210 uten iPatch: sårbar
+• Andre enheter med samme brikke også
+• Nyere: iPatch eller Mariko
+
+MER HVIS DU TRENGER
+De to første radene er samme konsoll med samme brikkemodell. Forskjellen synes bare på hvordan BootROM oppfører seg, eller i serienummerlister fra brukermiljøet. Shield TV fra 2019 har T210B01 og er ikke sårbar. Switch-modellen heter HAC-001. Det er ikke «Switch» som er sårbar, men brikken: Tegra X1, T210, uten iPatch-rettelsen. Alle enheter med en slik brikke har samme BootROM og samme feil, også enheter som ikke er laget av Nintendo, for eksempel Shield TV og Jetson TX1. Konsoller laget fra midten av 2018 har iPatch og er ikke sårbare, og fra 2019 kom den nye brikken Mariko i den reviderte Switch, Lite og OLED. Merk: sjekk listen over andre T210-enheter mot NVIDIAs sikkerhetsvarsel før eksamen. (ca. 1,5 min)</aside>
 </section>
 <section id="devices-photos" data-tid="0.5" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px"><div style="display:flex;flex-direction:column;gap:16px"><p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#2F5FA8">5 · Berørte enheter</p><h2 style="font-size:72px;font-weight:600;line-height:1.1">Utenpå likner de, inni er brikken forskjellig</h2></div>
 <div style="display:flex;gap:40px;flex:1;min-height:0">
@@ -403,22 +461,34 @@
 <p class="credit">Foto: PantheraLeo1359531, Wikimedia Commons, CC BY 4.0</p>
 </figure>
 </div>
-<aside>Tre modeller. Den første Switch fra 2017 har T210, Erista, og er sårbar hvis den er laget før midten av 2018. Etter det fikk nye T210-brikker iPatch-rettelsen. Switch Lite og OLED har den nye brikken T210B01, Mariko, og er ikke sårbare. Merk: den reviderte Switch fra 2019 ser ut som den fra 2017, men har Mariko. Man kan altså ikke se på utsiden om en konsoll er sårbar. (ca. 0,5 min)</aside>
+<aside>STIKKORD
+• Utenpå likner de
+• Switch fra 2017: sårbar hvis laget før midten av 2018
+• Lite og OLED: ny brikke, ikke sårbare
+
+MER HVIS DU TRENGER
+Tre modeller. Den første Switch fra 2017 har T210, Erista, og er sårbar hvis den er laget før midten av 2018. Etter det fikk nye T210-brikker iPatch-rettelsen. Switch Lite og OLED har den nye brikken T210B01, Mariko, og er ikke sårbare. Merk: den reviderte Switch fra 2019 ser ut som den fra 2017, men har Mariko. Man kan altså ikke se på utsiden om en konsoll er sårbar. (ca. 0,5 min)</aside>
 </section>
 <section id="chip" data-tid="0.5" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px"><div style="display:flex;flex-direction:column;gap:16px"><p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#2F5FA8">5 · Berørte enheter</p><h2 style="font-size:72px;font-weight:600;line-height:1.1">Tegra X1: brikken det handler om</h2></div>
 <div style="display:flex;gap:48px;flex:1;min-height:0">
 <figure class="photo" style="flex:0.8;margin:0">
 <img src="../../../assets/img/mos/tegra-x1-erista.jpg" alt="Tegra X1-brikken sett ovenfra med varmespredeplaten fjernet, så selve silisiumbrikken synes." style="background:#000">
-<figcaption><b>Tegra X1, T210 «Erista»</b>, 20 nm. Denne er fra en Shield TV, med samme BootROM og samme feil.</figcaption>
+<figcaption><b>Tegra X1</b> (T210)</figcaption>
 <p class="credit">Foto: Fritzchens Fritz, Wikimedia Commons, CC0</p>
 </figure>
 <figure class="photo" style="flex:1.2;margin:0">
 <img src="../../../assets/img/mos/switch-innsiden.jpg" alt="Innsiden av en Nintendo Switch: hovedkort, batteri og vifte med kjølerør over Tegra-brikken.">
-<figcaption><b>Innsiden av en Switch.</b> Tegra-brikken sitter under kjøleren midt på hovedkortet. BootROM ligger inne i den.</figcaption>
+<figcaption><b>Innsiden av en Switch</b>: brikken sitter under kjøleren</figcaption>
 <p class="credit">Foto: PantheraLeo1359531, Wikimedia Commons, CC BY 4.0</p>
 </figure>
 </div>
-<aside>Til venstre selve Tegra X1-brikken, T210. Bildet er fra en Shield TV, ikke en Switch, men det er den samme brikken med den samme BootROM-en. Derfor er Shield TV og Jetson TX1 også sårbare. Til høyre innsiden av en Switch: brikken sitter under kjøleren midt på hovedkortet. BootROM er en del av brikken, den er ikke en egen komponent man kan bytte. Mariko, T210B01, er laget på 16 nm med nye masker og ny BootROM. Vi fant ikke noe fritt lisensiert bilde av den. (ca. 0,5 min)</aside>
+<aside>STIKKORD
+• Tegra X1 er brikken
+• BootROM ligger inne i den
+• Samme brikke i Shield TV
+
+MER HVIS DU TRENGER
+Kodenavnet er Erista, og den er laget på 20 nm. Bildet til venstre er fra en Shield TV, med samme BootROM og samme feil. Til venstre selve Tegra X1-brikken, T210. Bildet er fra en Shield TV, ikke en Switch, men det er den samme brikken med den samme BootROM-en. Derfor er Shield TV og Jetson TX1 også sårbare. Til høyre innsiden av en Switch: brikken sitter under kjøleren midt på hovedkortet. BootROM er en del av brikken, den er ikke en egen komponent man kan bytte. Mariko, T210B01, er laget på 16 nm med nye masker og ny BootROM. Vi fant ikke noe fritt lisensiert bilde av den. (ca. 0,5 min)</aside>
 </section>
 <section id="fixes" data-tid="1.5" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
 <div style="display:flex;flex-direction:column;gap:16px">
@@ -429,29 +499,33 @@
 <div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FBFAF7;padding:40px;border:1px solid #CFCAC0;border-radius:16px">
 <p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#4A5260">Nivå 1</p>
 <h3 style="font-size:40px;font-weight:600">Programvare</h3>
-<p style="font-size:26px;line-height:1.4;color:#4A5260">Systemoppdateringer endrer bootloader, operativsystem og nettjenester.</p>
-<p style="font-size:26px;line-height:1.4;color:#4A5260">Kan begrense følgene: anti-nedgradering i fuses og utestengelse fra nett.</p>
+<p style="font-size:32px;line-height:1.35;color:#4A5260">Oppdaterer alt etter BootROM.</p>
 <div style="flex:1"></div>
 <p style="font-size:26px;font-weight:600;padding:10px 20px;background:#F7E6DA;color:#8F3D12;border-radius:999px">Retter ikke BootROM</p>
 </div>
 <div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FBFAF7;padding:40px;border:1px solid #CFCAC0;border-radius:16px">
 <p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#4A5260">Nivå 2</p>
 <h3 style="font-size:40px;font-weight:600">iPatch i fuses</h3>
-<p style="font-size:26px;line-height:1.4;color:#4A5260">Samme silisium. En liten rettelse brennes i fuses på fabrikken og legges over ROM-koden.</p>
-<p style="font-size:26px;line-height:1.4;color:#4A5260">Bare nye T210-brikker, fra midten av 2018.</p>
+<p style="font-size:32px;line-height:1.35;color:#4A5260">Lapp brent inn på fabrikken.</p>
 <div style="flex:1"></div>
 <p style="font-size:26px;font-weight:600;padding:10px 20px;background:#DCE6F5;color:#1F4580;border-radius:999px">Retter nye brikker</p>
 </div>
 <div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FBFAF7;padding:40px;border:1px solid #CFCAC0;border-radius:16px">
 <p style="font-size:24px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#4A5260">Nivå 3</p>
 <h3 style="font-size:40px;font-weight:600">Nytt silisium</h3>
-<p style="font-size:26px;line-height:1.4;color:#4A5260">T210B01 «Mariko» (2019): nye masker og ny BootROM.</p>
-<p style="font-size:26px;line-height:1.4;color:#4A5260">Switch-revisjon, Lite og OLED.</p>
+<p style="font-size:32px;line-height:1.35;color:#4A5260">Mariko: ny brikke, ny BootROM.</p>
 <div style="flex:1"></div>
 <p style="font-size:26px;font-weight:600;padding:10px 20px;background:#DCE6F5;color:#1F4580;border-radius:999px">Feilen finnes ikke</p>
 </div>
 </div>
-<aside>Faglærer ba oss skille mellom programvareoppdateringer og endret silisium. Det finnes et tredje nivå mellom dem. Nivå 1: systemoppdateringer endrer bare senere ledd i kjeden. De kan gjøre angrepet mindre nyttig: Nintendo brenner en fuse per større oppdatering, så eldre fastvare ikke kan legges inn igjen, og stenger konsoller med endret fastvare ute fra nett. Men BootROM kjører før all oppdatert kode, så selve feilen rettes ikke. Nivå 2: iPatch. Samme silisium og samme maske-ROM, men en liten rettelse brennes i fuses på fabrikken, og maskinvaren legger den over ROM-koden ved oppstart. Rettelsen er kode, men den lagres fysisk og kan bare legges inn før brikken forlater fabrikken. Solgte enheter får den aldri. Nivå 3: nytt silisium. T210B01, Mariko, har nye masker og ny BootROM uten feilen. (ca. 1,5 min)</aside>
+<aside>STIKKORD
+• Nivå 1: oppdateringer retter ikke BootROM
+• Nivå 2: iPatch, en lapp på fabrikken, bare nye brikker
+• Nivå 3: ny brikke uten feilen
+• Solgte konsoller kan aldri fikses
+
+MER HVIS DU TRENGER
+Nivå 1: systemoppdateringer endrer bootloader, operativsystem og nettjenester. De kan begrense følgene med anti-nedgradering i fuses og utestengelse fra nett. Nivå 2: samme silisium, en liten rettelse brennes i fuses på fabrikken, bare nye T210-brikker fra midten av 2018. Nivå 3: T210B01 Mariko (2019) med nye masker og ny BootROM, i den reviderte Switch, Lite og OLED. Faglærer ba oss skille mellom programvareoppdateringer og endret silisium. Det finnes et tredje nivå mellom dem. Nivå 1: systemoppdateringer endrer bare senere ledd i kjeden. De kan gjøre angrepet mindre nyttig: Nintendo brenner en fuse per større oppdatering, så eldre fastvare ikke kan legges inn igjen, og stenger konsoller med endret fastvare ute fra nett. Men BootROM kjører før all oppdatert kode, så selve feilen rettes ikke. Nivå 2: iPatch. Samme silisium og samme maske-ROM, men en liten rettelse brennes i fuses på fabrikken, og maskinvaren legger den over ROM-koden ved oppstart. Rettelsen er kode, men den lagres fysisk og kan bare legges inn før brikken forlater fabrikken. Solgte enheter får den aldri. Nivå 3: nytt silisium. T210B01, Mariko, har nye masker og ny BootROM uten feilen. (ca. 1,5 min)</aside>
 </section>
 <section id="fuse" data-tid="0.5" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px"><div style="display:flex;flex-direction:column;gap:16px"><p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#2F5FA8">6 · Fiksen</p><h2 style="font-size:72px;font-weight:600;line-height:1.1">Én fuse er én bit</h2></div>
 <svg class="sfig" viewBox="0 0 760 310" style="flex:1;min-height:0;height:100%" role="img" aria-label="En ubrent fuse leses som 0. Etter en strømpuls er ledningen brutt, og den leses som 1. CVE-lappen movs r1, #0 er 0x2100, der bare to fuses er brent.">
@@ -474,46 +548,70 @@
 <text class="t1" x="550" y="166" text-anchor="middle" style="fill:#2F5FA8">leses som 1, for alltid</text>
 </g>
 <g data-step="2">
-<text class="lbl" x="380" y="222" text-anchor="middle">CVE-lappen: movs r1, #0 = 0x2100. Bare fusene som skal være 1, brennes.</text>
+<text class="lbl" x="380" y="222" text-anchor="middle">En lapp er et mønster av bits</text>
 <rect x="156" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="168" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="184" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="196" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="212" y="236" width="24" height="28" rx="3" style="fill:#2F5FA8"/><text class="mono" x="224" y="255" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#FFFFFF">1</text><rect x="240" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="252" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="272" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="284" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="300" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="312" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="328" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="340" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="356" y="236" width="24" height="28" rx="3" style="fill:#2F5FA8"/><text class="mono" x="368" y="255" text-anchor="middle" style="font-size:14px;font-weight:700;fill:#FFFFFF">1</text><rect x="388" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="400" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="416" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="428" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="444" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="456" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="472" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="484" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="504" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="516" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="532" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="544" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="560" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="572" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text><rect x="588" y="236" width="24" height="28" rx="3" style="fill:#FBFAF7;stroke:#CFCAC0"/><text class="mono" x="600" y="255" text-anchor="middle" style="font-size:14px;fill:#8A93A0">0</text>
-<text class="lbl" x="380" y="292" text-anchor="middle">grå = ubrent (0) · blå = brent (1) · forenklet: verdien lagres sammen med adressen</text>
+<text class="lbl" x="380" y="292" text-anchor="middle">grå = ubrent (0) · blå = brent (1)</text>
 </g>
 </svg>
-<aside>Trykk → for hvert trinn. En fuse er en bitteliten ledning i brikken. Hel ledning har lav motstand og leses som 0. En kort strømpuls bryter den, og da leses den som 1. Det kan bare skje én gang: 0 kan bli 1, men aldri tilbake. Siste trinn: en ipatch er et mønster av slike bits. CVE-lappen er instruksjonen movs r1, #0, som er 0x2100. Bare de to fusene som skal være 1, brennes. (ca. 0,5 min)</aside>
+<aside>STIKKORD
+• En fuse er en bitteliten ledning
+• Hel = 0, brent = 1
+• Kan bare brennes én gang
+• En lapp er et mønster av slike bits
+
+MER HVIS DU TRENGER
+CVE-lappen er instruksjonen movs r1, #0, som er 0x2100. Bare de to fusene som skal være 1, brennes. Forenklet: i fusene lagres verdien sammen med adressen. Trykk → for hvert trinn. En fuse er en bitteliten ledning i brikken. Hel ledning har lav motstand og leses som 0. En kort strømpuls bryter den, og da leses den som 1. Det kan bare skje én gang: 0 kan bli 1, men aldri tilbake. Siste trinn: en ipatch er et mønster av slike bits. CVE-lappen er instruksjonen movs r1, #0, som er 0x2100. Bare de to fusene som skal være 1, brennes. (ca. 0,5 min)</aside>
 </section>
 <section id="ipatch" data-tid="1" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px"><div style="display:flex;flex-direction:column;gap:16px"><p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#2F5FA8">6 · Fiksen</p><h2 style="font-size:72px;font-weight:600;line-height:1.1">IPATCH-kretsen svarer i stedet for ROM-en</h2></div>
 <svg class="sfig" viewBox="0 0 760 400" style="flex:1;min-height:0;height:100%" role="img" aria-label="Fuses på plass 3 leses ved oppstart inn i fuse-cachen, og bootROM kopierer lappen til IPATCH-kretsen. Før: ROM-en svarer med den opprinnelige instruksjonen, og wLength kan være opptil 65 535. Etter: IPATCH-kretsen svarer med movs r1, #0, og wLength blir høyst 255.">
 <g>
-<g class="node"><rect x="10" y="16" width="200" height="72" rx="6"/><text class="t1" x="110.0" y="39" text-anchor="middle">Fuses, plass 3</text><text class="t2" x="110.0" y="57" text-anchor="middle">adresse + ny 16-bit verdi</text><text class="t2" x="110.0" y="73" text-anchor="middle">brent på fabrikken</text></g>
+<g class="node"><rect x="10" y="16" width="200" height="72" rx="6"/><text class="t1" x="110.0" y="39" text-anchor="middle">Fuses, plass 3</text><text class="t2" x="110.0" y="57" text-anchor="middle">lappen</text><text class="t2" x="110.0" y="73" text-anchor="middle">brent på fabrikken</text></g>
 <path class="edge" d="M212 52 L 278 52" marker-end="url(#sa)"/>
 <text class="lbl" x="245" y="74" text-anchor="middle">strøm på</text>
-<g class="node"><rect x="280" y="16" width="200" height="72" rx="6"/><text class="t1" x="380.0" y="39" text-anchor="middle">Fuse-cache</text><text class="t2" x="380.0" y="57" text-anchor="middle">vanlige registre,</text><text class="t2" x="380.0" y="73" text-anchor="middle">fylt ved hver oppstart</text></g>
+<g class="node"><rect x="280" y="16" width="200" height="72" rx="6"/><text class="t1" x="380.0" y="39" text-anchor="middle">Fuse-cache</text><text class="t2" x="380.0" y="57" text-anchor="middle">leses inn</text><text class="t2" x="380.0" y="73" text-anchor="middle">ved oppstart</text></g>
 <path class="edge" d="M482 52 L 548 52" marker-end="url(#sa)"/>
 <text class="lbl" x="515" y="74" text-anchor="middle">bootROM</text>
 <text class="lbl" x="515" y="90" text-anchor="middle">kopierer</text>
-<g class="node node--good"><rect x="550" y="16" width="200" height="72" rx="6"/><text class="t1" x="650.0" y="39" text-anchor="middle">IPATCH-krets</text><text class="t2" x="650.0" y="57" text-anchor="middle">husker adresse og</text><text class="t2" x="650.0" y="73" text-anchor="middle">ny verdi</text></g>
+<g class="node node--good"><rect x="550" y="16" width="200" height="72" rx="6"/><text class="t1" x="650.0" y="39" text-anchor="middle">IPATCH-krets</text><text class="t2" x="650.0" y="57" text-anchor="middle">husker lappen</text><text class="t2" x="650.0" y="73" text-anchor="middle"></text></g>
 </g>
 <g data-step="1">
 <rect class="panel" x="10" y="116" width="360" height="274" rx="8"/>
 <text class="t1" x="190" y="142" text-anchor="middle">Før: sårbar T210 (2017–2018)</text>
-<g class="node"><rect x="30" y="158" width="320" height="52" rx="6"/><text class="t1" x="190.0" y="181" text-anchor="middle">BPMP henter instruksjon</text><text class="t2" x="190.0" y="199" text-anchor="middle">fra adresse 0x0010769A i bootROM</text></g>
+<g class="node"><rect x="30" y="158" width="320" height="52" rx="6"/><text class="t1" x="190.0" y="181" text-anchor="middle">BPMP henter instruksjon</text><text class="t2" x="190.0" y="199" text-anchor="middle">fra BootROM</text></g>
 <path class="edge" d="M190 212 L 190 232" marker-end="url(#sa)"/>
-<g class="node"><rect x="30" y="234" width="320" height="52" rx="6"/><text class="t1" x="190.0" y="257" text-anchor="middle">ROM-en svarer</text><text class="t2" x="190.0" y="275" text-anchor="middle">den opprinnelige instruksjonen</text></g>
+<g class="node"><rect x="30" y="234" width="320" height="52" rx="6"/><text class="t1" x="190.0" y="257" text-anchor="middle">ROM-en svarer</text><text class="t2" x="190.0" y="275" text-anchor="middle">den gamle koden</text></g>
 <path class="edge edge--attack" d="M190 288 L 190 308" marker-end="url(#sa-attack)"/>
 <g class="node node--attack"><rect x="30" y="310" width="320" height="52" rx="6"/><text class="t1" x="190.0" y="333" text-anchor="middle">wLength opptil 65 535 byte</text><text class="t2" x="190.0" y="351" text-anchor="middle">kopien overskriver stacken</text></g>
 </g>
 <g data-step="2">
 <rect class="panel" x="390" y="116" width="360" height="274" rx="8"/>
 <text class="t1" x="570" y="142" text-anchor="middle">Etter: patchet T210 (fra midten av 2018)</text>
-<g class="node"><rect x="410" y="158" width="320" height="52" rx="6"/><text class="t1" x="570.0" y="181" text-anchor="middle">BPMP henter instruksjon</text><text class="t2" x="570.0" y="199" text-anchor="middle">fra adresse 0x0010769A i bootROM</text></g>
+<g class="node"><rect x="410" y="158" width="320" height="52" rx="6"/><text class="t1" x="570.0" y="181" text-anchor="middle">BPMP henter instruksjon</text><text class="t2" x="570.0" y="199" text-anchor="middle">fra BootROM</text></g>
 <path class="edge" d="M570 212 L 570 232" marker-end="url(#sa)"/>
-<g class="node node--good"><rect x="410" y="234" width="320" height="52" rx="6"/><text class="t1" x="570.0" y="257" text-anchor="middle">IPATCH-kretsen svarer i stedet</text><text class="t2" x="570.0" y="275" text-anchor="middle">movs r1, #0 (ROM-en er uendret)</text></g>
+<g class="node node--good"><rect x="410" y="234" width="320" height="52" rx="6"/><text class="t1" x="570.0" y="257" text-anchor="middle">IPATCH-kretsen svarer i stedet</text><text class="t2" x="570.0" y="275" text-anchor="middle">rettet kode, ROM-en er uendret</text></g>
 <path class="edge edge--good" d="M570 288 L 570 308" marker-end="url(#sa-good)"/>
-<g class="node node--good"><rect x="410" y="310" width="320" height="52" rx="6"/><text class="t1" x="570.0" y="333" text-anchor="middle">wLength høyst 255 byte</text><text class="t2" x="570.0" y="351" text-anchor="middle">kopien får plass, ingen overflyt</text></g>
+<g class="node node--good"><rect x="410" y="310" width="320" height="52" rx="6"/><text class="t1" x="570.0" y="333" text-anchor="middle">wLength høyst 255 byte</text><text class="t2" x="570.0" y="351" text-anchor="middle">ingen overflyt</text></g>
 </g>
 </svg>
-<aside>Trykk → for hvert trinn. Øverst veien lappen går: fusene på plass 3 leses inn i fuse-cachen ved oppstart, og bootROM kopierer lappen til IPATCH-kretsen, som husker adressen og den nye verdien. Før: på en sårbar konsoll henter BPMP den opprinnelige instruksjonen, og wLength kan være opptil 65 535. Etter: på en patchet konsoll svarer IPATCH-kretsen i stedet for ROM-en med movs r1, #0. Det nuller de øverste 8 bitene av wLength, så den blir høyst 255, og kopien når ikke stacken. ROM-en er uendret. Før og etter er to produksjonsrunder, ikke samme konsoll brent på nytt. (ca. 1 min)</aside>
+<aside>STIKKORD
+• Lappen leses inn ved oppstart
+• Før: ROM-en svarer med den gamle koden
+• Etter: lappen svarer i stedet
+• ROM-en er uendret
+
+MER HVIS DU TRENGER
+Lappen gjelder adresse 0x0010769A i BootROM. Ny instruksjon: movs r1, #0. Lappen ligger i fuses på plass 3, leses inn i fuse-cachen og kopieres til IPATCH-kretsen. Trykk → for hvert trinn. Øverst veien lappen går: fusene på plass 3 leses inn i fuse-cachen ved oppstart, og bootROM kopierer lappen til IPATCH-kretsen, som husker adressen og den nye verdien. Før: på en sårbar konsoll henter BPMP den opprinnelige instruksjonen, og wLength kan være opptil 65 535. Etter: på en patchet konsoll svarer IPATCH-kretsen i stedet for ROM-en med movs r1, #0. Det nuller de øverste 8 bitene av wLength, så den blir høyst 255, og kopien når ikke stacken. ROM-en er uendret. Før og etter er to produksjonsrunder, ikke samme konsoll brent på nytt. (ca. 1 min)</aside>
 </section>
+<section id="bruk" data-tid="1" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:48px"><div style="display:flex;flex-direction:column;gap:16px"><p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#2F5FA8">Til slutt</p><h2 style="font-size:72px;font-weight:600;line-height:1.1">Hva brukes det til?</h2></div><div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:28px;flex:1"><div style="display:flex;flex-direction:column;gap:10px;background:#FBFAF7;padding:36px 40px;border:1px solid #CFCAC0;border-radius:16px"><h3 style="font-size:44px;font-weight:600;color:#1B2028">Atmosphère</h3><p style="font-size:28px;line-height:1.35;color:#4A5260">eget system (CFW)</p></div><div style="display:flex;flex-direction:column;gap:10px;background:#FBFAF7;padding:36px 40px;border:1px solid #CFCAC0;border-radius:16px"><h3 style="font-size:44px;font-weight:600;color:#1B2028">Homebrew</h3><p style="font-size:28px;line-height:1.35;color:#4A5260">egne apper, f.eks. MissionControl</p></div><div style="display:flex;flex-direction:column;gap:10px;background:#FBFAF7;padding:36px 40px;border:1px solid #CFCAC0;border-radius:16px"><h3 style="font-size:44px;font-weight:600;color:#1B2028">Linux og Android</h3><p style="font-size:28px;line-height:1.35;color:#4A5260">Ubuntu og Android på Switch</p></div><div style="display:flex;flex-direction:column;gap:10px;background:#FBFAF7;padding:36px 40px;border:1px solid #CFCAC0;border-radius:16px"><h3 style="font-size:44px;font-weight:600;color:#1B2028">Emulatorer</h3><p style="font-size:28px;line-height:1.35;color:#4A5260">eldre konsoller på Switch</p></div><div style="display:flex;flex-direction:column;gap:10px;background:#FBFAF7;padding:36px 40px;border:1px solid #CFCAC0;border-radius:16px"><h3 style="font-size:44px;font-weight:600;color:#1B2028">Sikkerhetskopi</h3><p style="font-size:28px;line-height:1.35;color:#4A5260">lagring og lagrede spill</p></div><div style="display:flex;flex-direction:column;gap:10px;background:#F7E6DA;padding:36px 40px;border:2px solid #B8501A;border-radius:16px"><h3 style="font-size:44px;font-weight:600;color:#B8501A">Piratkopiering</h3><p style="font-size:28px;line-height:1.35;color:#4A5260">ulovlig</p></div></div><aside>STIKKORD
+• Atmosphère: eget system oppå Nintendos (CFW)
+• Homebrew: egne apper, f.eks. MissionControl
+• Linux og Android på Switch
+• Emulatorer for eldre konsoller
+• Sikkerhetskopi av lagring og spill
+• Piratkopiering: ulovlig, og grunnen til at Nintendo slår ned
+
+MER HVIS DU TRENGER
+Atmosphère er en egendefinert fastvare (custom firmware, CFW) som erstatter deler av Nintendos system, så konsollen kan kjøre kode som ikke er signert av Nintendo. Homebrew er programmer laget av hobbyutviklere. MissionControl er et tillegg som lar deg bruke kontrollere fra andre konsoller, for eksempel PlayStation og Xbox, over Bluetooth. Switchroot-prosjektet lager Linux (Ubuntu) og Android (LineageOS) for Switch. Det går fordi Tegra X1 er en vanlig ARM-brikke med drivere fra NVIDIA. Emulatorer som RetroArch kjører spill fra eldre konsoller. Emulatorer for Switch på PC trenger nøkler og fastvare som hentes ut fra en hacket konsoll. Sikkerhetskopi: hele lagringsminnet og lagrede spill kan kopieres ut. Piratkopiering, å kjøre kopierte spill, er ulovlig og hovedgrunnen til at Nintendo stenger hackede konsoller ute fra nett. Poenget: sårbarheten gir full kontroll. Hva den brukes til, er et valg, og den samme teknikken kan brukes både lovlig og ulovlig. (ca. 1 min)</aside></section>
 <section id="conclusion" data-tid="0.5" class="slide" hidden data-transition="fade" style="background:#161B22;color:#F5F3EE;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:space-between">
 <div style="display:flex;flex-direction:column;gap:16px">
 <p style="font-size:28px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#F2944F">7 · Konklusjon</p>
@@ -522,19 +620,26 @@
 <div style="display:flex;flex-direction:column;gap:28px">
 <div style="display:flex;gap:48px">
 <p style="width:420px;font-size:32px;font-weight:600;color:#8DB4EE">Omgår secure boot</p>
-<p style="flex:1;font-size:32px;line-height:1.4;color:#D5DAE1">Kodekjøring i første ledd, før noen signatur er sjekket.</p>
+<p style="flex:1;font-size:32px;line-height:1.4;color:#D5DAE1">Kode kjører før første sjekk.</p>
 </div>
 <div style="display:flex;gap:48px">
 <p style="width:420px;font-size:32px;font-weight:600;color:#8DB4EE">Alvorlig</p>
-<p style="flex:1;font-size:32px;line-height:1.4;color:#D5DAE1">Full kontroll over brikken og nøklene, på alle enheter med samme BootROM.</p>
+<p style="flex:1;font-size:32px;line-height:1.4;color:#D5DAE1">Full kontroll, på alle sårbare brikker.</p>
 </div>
 <div style="display:flex;gap:48px">
 <p style="width:420px;font-size:32px;font-weight:600;color:#8DB4EE">Vanskelig å rette</p>
-<p style="flex:1;font-size:32px;line-height:1.4;color:#D5DAE1">Maske-ROM kan ikke endres. Bare nye brikker ble rettet, solgte er sårbare for alltid.</p>
+<p style="flex:1;font-size:32px;line-height:1.4;color:#D5DAE1">ROM kan ikke endres. Solgte konsoller er sårbare for alltid.</p>
 </div>
 </div>
-<p style="font-size:40px;line-height:1.3;font-weight:600;color:#F2944F">Det som gjør BootROM til en sterk rot av tillit, at ingen kan endre den, gjør også en feil i den permanent.</p>
-<aside>Oppsummer med én setning per del av problemstillingen. Hvordan omgås secure boot: en feil i BootROM gir kodekjøring i første ledd, før noen signatur er sjekket. Hvorfor alvorlig: full kontroll over brikken, også nøklene, på alle enheter med samme BootROM. Hvorfor vanskelig å rette: maske-ROM kan ikke endres, programvare kan bare begrense følgene, og selve feilen kunne bare rettes i nye brikker. Avslutt med setningen nederst. (ca. 0,5 min)</aside>
+<p style="font-size:40px;line-height:1.3;font-weight:600;color:#F2944F">Det som gjør BootROM trygg, gjør også feilen permanent.</p>
+<aside>STIKKORD
+• Omgår secure boot: kode kjører før første sjekk
+• Alvorlig: full kontroll, alle sårbare brikker
+• Vanskelig å rette: ROM kan ikke endres
+• Avslutt med setningen nederst
+
+MER HVIS DU TRENGER
+Oppsummer med én setning per del av problemstillingen. Hvordan omgås secure boot: en feil i BootROM gir kodekjøring i første ledd, før noen signatur er sjekket. Hvorfor alvorlig: full kontroll over brikken, også nøklene, på alle enheter med samme BootROM. Hvorfor vanskelig å rette: maske-ROM kan ikke endres, programvare kan bare begrense følgene, og selve feilen kunne bare rettes i nye brikker. Avslutt med setningen nederst. (ca. 0,5 min)</aside>
 </section>
 <section id="sources" data-tid="0" class="slide" hidden data-transition="fade" style="background:#F5F3EE;color:#1B2028;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
 <h2 style="font-size:72px;font-weight:600;line-height:1.1">Kilder</h2>
