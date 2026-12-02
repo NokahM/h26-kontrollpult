@@ -74,6 +74,11 @@
     /* I fullskjerm (på projektoren) skjules knapperaden til musa er over den. */
     html:fullscreen .bar { opacity: 0; }
     html:fullscreen .bar:hover { opacity: 1; }
+    /* Publikumsskjermen (presentatørvinduet er åpent): ingen knapperad, ingen musepeker
+       over lysbildet. Knapperaden kommer bare fram når musa holdes over hjørnet. */
+    body.audience .bar { opacity: 0; }
+    body.audience .bar:hover { opacity: 1; }
+    body.audience .viewport { cursor: none; }
 
     /* Presentatørvisning (?presenter) */
     body.presenter .bar, body.presenter .notes { display: none; }
@@ -719,7 +724,13 @@ Oppsummer med én setning per del av problemstillingen. Hvordan omgås secure bo
         else if (typeof msg.resetSlide === 'number') resetSlide(msg.resetSlide, true);
         else setRunning(!!msg.running, true);
       }
-      else if (msg.type === 'hello' && !PRESENTER) send({ type: 'goto', i: i, step: step });
+      else if (msg.type === 'hello' && !PRESENTER) { audienceMode(); send({ type: 'goto', i: i, step: step }); }
+    }
+    // Når presentatørvinduet er åpent, er dette vinduet publikumsskjermen: skjul
+    // knapperaden og talenotatene (knappene og notatene finnes i presentatørvisningen).
+    function audienceMode() {
+      document.body.classList.add('audience');
+      if (!notes.hidden) { notes.hidden = true; fit(); }   // ikke lagret: vises igjen neste gang uten presentatør
     }
     if (channel) channel.onmessage = function (e) { receive(e.data); };
     window.addEventListener('message', function (e) { receive(e.data); });
