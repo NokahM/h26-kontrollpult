@@ -1580,7 +1580,7 @@ mjx-container[display="true"] { margin: .9rem 0 !important; }
 .a4 th, .a4 td { border: 1px solid var(--line-2); padding: .05em .3em; text-align: left; font-weight: 400; }
 .a4 th { color: var(--muted); }
 /* Bestå-arket: tre spalter, liten skrift og kretsfigurer fra oppgavesidene */
-.a4--bestaa { --hl: .98; --hl-print: 5.1pt; columns: 3; column-gap: .6rem; line-height: 1.18; padding: .5rem .6rem; }
+.a4--bestaa { --hl: .86; --hl-print: 5.1pt; columns: 3; column-gap: .6rem; line-height: 1.18; padding: .5rem .6rem; }
 .a4--bestaa .box { margin-bottom: .4em; }
 .a4--bestaa h4 { margin: 0 0 .1em; }
 .a4--bestaa .tikz { margin: .15em auto; }
