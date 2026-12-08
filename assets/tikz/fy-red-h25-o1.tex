@@ -1,0 +1,28 @@
+% Forenklingsrekke for H2025 O1: R12 = 60, R45 = 40, så 60 || 40 = 24, så RT = 6 + 24 = 30 ohm.
+% alt: Tre kretser etter hverandre: R3 og E i serie med R12 60 ohm parallell R45 40 ohm, så med 24 ohm, så E 24 V over RT 30 ohm som gir 0.8 A
+\documentclass[tikz,border=2pt]{standalone}
+\input{krets}
+\begin{document}
+\begin{circuitikz}
+\ctikzset{bipoles/length=.95cm}
+\tikzset{pil/.style={-{Stealth[length=5pt]}, acc, line width=.8pt}}
+% steg 1
+\draw (0,0) to[V, invert, l=$24\,$V] (0,1.1) to[R, l=$R_3$, a=$6\Om$] (0,2.6) -- (3.4,2.6) to[R, l_=$R_{45}$, a^=$40\Om$, color=acc] (3.4,0) -- (0,0);
+\draw (1.7,2.6) to[R, l_=$R_{12}$, a^=$60\Om$, color=acc, *-*] (1.7,0);
+\node[font=\small, acc] at (1.9,-.45) {$R_{12}=100\parallel150=60$};
+\draw[pil] (4.5,1.3) -- (5.5,1.3);
+% steg 2
+\begin{scope}[xshift=6.9cm]
+\draw (0,0) to[V, invert, l=$24\,$V] (0,1.1) to[R, l=$R_3$, a=$6\Om$] (0,2.6) -- (1.8,2.6) to[R, l_=$R_{p}$, a^=$24\Om$, color=acc] (1.8,0) -- (0,0);
+\node[font=\small, acc] at (1.2,-.45) {$60\parallel40=24\Om$};
+\end{scope}
+% steg 3
+\begin{scope}[yshift=-3.8cm]
+\draw[pil] (-.9,1.3) -- (.1,1.3);
+\begin{scope}[xshift=1.3cm]
+\draw (0,0) to[V, invert, l=$24\,$V] (0,2.6) -- (1.6,2.6) to[R, l_=$R_T$, a^=$30\Om$, color=acc] (1.6,0) -- (0,0);
+\node[font=\small, anchor=west, align=left] at (2.8,1.3) {$R_T=6+24=30\Om$\\[2pt] $I=\frac{24}{30}=0.8\,$A\\[2pt] Tilbake ut: $V_p=0.8\cdot24=19.2\,$V};
+\end{scope}
+\end{scope}
+\end{circuitikz}
+\end{document}

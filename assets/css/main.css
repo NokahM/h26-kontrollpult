@@ -1585,6 +1585,13 @@ mjx-container[display="true"] { margin: .9rem 0 !important; }
 .a4--bestaa h4 { margin: 0 0 .1em; }
 .a4--bestaa .tikz { margin: .15em auto; }
 .a4--bestaa .figrad { display: flex; gap: .4em; justify-content: center; }
+/* Fargekode per oppgave: 1 serie-parallell, 2 knutepunkt/maske, 3 superposisjon/Thévenin, 4 transient */
+.a4--bestaa [data-o="1"] { --o: #1f6feb; }
+.a4--bestaa [data-o="2"] { --o: #1a7f37; }
+.a4--bestaa [data-o="3"] { --o: #c2410c; }
+.a4--bestaa [data-o="4"] { --o: #8250df; }
+.a4--bestaa .box[data-o] { border-left: 2px solid var(--o); padding-left: .35em; }
+.a4--bestaa .box[data-o] h4, .a4--bestaa tr[data-o] td:first-child { color: var(--o); }
 .a4--bestaa .figrad .tikz { margin: 0; min-width: 0; }
 
 /* ==========================================================================

@@ -1,0 +1,33 @@
+% Thévenin-rekke for H2024 O4: RTh med E kortsluttet, ETh i tomgang, så ekvivalenten med bryter, C og R3.
+% alt: Tre kretser: E kortsluttet gir RTh 8 parallell 24 = 6 kilo-ohm mellom a og b, tomgang gir ETh minus 15 V, og ekvivalenten ETh i serie med RTh, bryter, C og R3 4 kilo-ohm
+\documentclass[tikz,border=2pt]{standalone}
+\input{krets}
+\begin{document}
+\begin{circuitikz}
+\ctikzset{bipoles/length=.95cm}
+\tikzset{pil/.style={-{Stealth[length=5pt]}, acc, line width=.8pt}}
+% steg 1: RTh
+\draw (0,0) to[short, l=kortsl.] (0,2.4) to[R, l=$8\kO$] (1.9,2.4) to[short, -o] (2.8,2.4) node[above] {$a$};
+\draw (1.9,2.4) to[R, l_=$24\kO$, *-*] (1.9,0);
+\draw (0,0) to[short, -o] (2.8,0) node[below] {$b$};
+\node[font=\small, acc] at (1.4,-.75) {$R_{Th}=8\parallel24=6\kO$};
+\draw[pil] (3.6,1.2) -- (4.6,1.2);
+% steg 2: ETh
+\begin{scope}[xshift=6.2cm]
+\draw (0,2.4) to[V, invert, l_=$20\,$V] (0,0);
+\draw (0,2.4) to[R, l=$8\kO$] (1.9,2.4) to[short, -o] (2.8,2.4) node[above] {$a$};
+\draw (1.9,2.4) to[R, l_=$24\kO$, *-*] (1.9,0);
+\draw (0,0) to[short, -o] (2.8,0) node[below] {$b$};
+\node[font=\small, acc] at (1.4,-.75) {$E_{Th}=\frac{24}{32}(-20)=-15\,$V};
+\end{scope}
+% steg 3: ekvivalent
+\begin{scope}[yshift=-4.2cm]
+\draw[pil] (-.9,1.2) -- (.1,1.2);
+\begin{scope}[xshift=1.3cm]
+\draw (0,2.4) to[V, l_=$-15\,$V] (0,0);
+\draw (0,2.4) to[R, l=$R_{Th}$, a=$6\kO$, color=acc] (1.8,2.4) to[cspst] (2.9,2.4) to[C, l=$15\,\mu$F] (4.3,2.4) to[R, l_=$R_3$, a^=$4\kO$] (4.3,0) -- (0,0);
+\node[font=\small, acc] at (2.15,-.5) {$\tau=(6+4)\kO\cdot15\,\mu\mathrm{F}=0.15\,$s};
+\end{scope}
+\end{scope}
+\end{circuitikz}
+\end{document}
