@@ -1580,7 +1580,14 @@ mjx-container[display="true"] { margin: .9rem 0 !important; }
 .a4 th, .a4 td { border: 1px solid var(--line-2); padding: .05em .3em; text-align: left; font-weight: 400; }
 .a4 th { color: var(--muted); }
 /* Bestå-arket: tre spalter, liten skrift og kretsfigurer fra oppgavesidene */
-.a4--bestaa { --hl: .78; --hl-print: 5.1pt; columns: 3; column-gap: .6rem; line-height: 1.18; padding: .5rem .6rem; }
+/* Samme mål på skjerm som på papir (A4, 3 mm marg, 5.1 pt), så spaltene brytes likt.
+   bestaa.html skalerer arket til lesekolonnen med zoom, og utskriften nullstiller zoom. */
+.a4--bestaa {
+  --hl-print: 5.1pt; columns: 3; column-gap: 2.5mm; line-height: 1.18;
+  width: 210mm; height: 297mm; aspect-ratio: auto; padding: 3mm; border: 0;
+  container-type: normal;
+}
+.a4--bestaa > * { font-size: 5.1pt; }
 .a4--bestaa .box { margin-bottom: .4em; }
 .a4--bestaa h4 { margin: 0 0 .1em; }
 .a4--bestaa .tikz { margin: .15em auto; }
@@ -1705,7 +1712,7 @@ mjx-container[display="true"] { margin: .9rem 0 !important; }
   .a4:last-of-type { break-after: auto; }
   /* Bestå-arket: minimale marger (egen sidemal) */
   @page bestaa { size: A4; margin: 3mm; }
-  .a4--bestaa { page: bestaa; width: 204mm; height: 291mm; padding: 0; column-gap: 2.5mm; }
+  .a4--bestaa { page: bestaa; width: 204mm; height: 291mm; padding: 0; column-gap: 2.5mm; zoom: 1 !important; }
   /* Fast størrelse ved utskrift, litt under --hl på skjerm, så arket sikkert får plass på én side */
   .a4 { container-type: normal; }
   .a4 > * { font-size: var(--hl-print, 6.8pt); }
