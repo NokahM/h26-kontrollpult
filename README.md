@@ -116,9 +116,11 @@ forelesning (12, `track: 'page'`), med lenke til forelesnings- og lab-PDF-en.
 `subjects/fysikk2/oppgaver/` har 41 oppgaver fra ti eksamenssett (des 2021 – vår
 2026), sortert på type (A serie-parallell, B Thévenin/Norton, C superposisjon,
 D maske/knutepunkt, E transienter). `subjects/fysikk2/eksamen/` har
-eksamensoversikt, prioritering og huskelappen: et forslag til det tosidige
-A4-arket, som skrives ut som nøyaktig to sider (`.a4` og `@media print` i
-`main.css`). Formelpanelet ligger i `subjects/fysikk2/formler.html`. `subjects/fysikk2/kompendium.html` er en veiviser til
+eksamensoversikt, prioritering, huskelappen (et forslag til det tosidige
+A4-arket, som skrives ut som nøyaktig to sider: `.a4` og `@media print` i
+`main.css`) og bestå-arket (`bestaa.html`): strategi for å bestå og en slank
+utgave av arket. Skriftstørrelsen per ark styres med `--hl` (skjerm) og
+`--hl-print` (utskrift). Formelpanelet ligger i `subjects/fysikk2/formler.html`. `subjects/fysikk2/kompendium.html` er en veiviser til
 labheftet (`pb1120-digital-normal.pdf`), med sidelenker inn i PDF-en og oppgavene
 merket etter eksamensrelevans. `subjects/fysikk2/eksamenssett.html` lenker til de ti
 eksamenssettene med løsningsforslag. De ligger i
