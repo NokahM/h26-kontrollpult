@@ -27,7 +27,7 @@
         <header class="page-header">
           <div class="page-header__eyebrow">TSD3060 eksamensforberedelse</div>
           <h1>Øvingsplan</h1>
-          <p class="page-header__desc">Sju dager til eksamen: hva du gjør hver dag, leseoppgaver på det sammensatte eksempelet fra uke 39&#8211;40, og skriveoppgaver for det du må kunne skrive uten hjelpemidler.</p>
+          <p class="page-header__desc">Sju dager til eksamen: hva du gjør hver dag, leseoppgaver på <a href="39-sammensatt-eksempel.html">det sammensatte eksempelet fra uke 39&#8211;40</a>, og skriveoppgaver for det du må kunne skrive uten hjelpemidler.</p>
           <span class="page-header__status" data-status="active"><i></i>lese og skrive</span>
         </header>
 
@@ -38,17 +38,17 @@
           <table style="width:100%; margin-top:1rem; border-collapse:collapse; font-size:.9rem;">
             <thead><tr style="text-align:left; border-bottom:1px solid var(--line)"><th style="padding:.4rem .3rem">Dag</th><th style="padding:.4rem .3rem">Hva</th><th style="padding:.4rem .3rem">Oppgaver</th></tr></thead>
             <tbody>
-              <tr style="border-bottom:1px solid var(--line)"><td style="padding:.5rem .3rem">1</td><td style="padding:.5rem .3rem">Les db2-eksempelet (<code>rest.sh</code>, <code>api.c</code>, <code>db2.js</code>, Containerfile, compose) og forklar hver del skriftlig. Det er nesten ordrett koden fra de to siste ordinære eksamenene.</td><td style="padding:.5rem .3rem">L1&#8211;L7</td></tr>
-              <tr style="border-bottom:1px solid var(--line)"><td style="padding:.5rem .3rem">2</td><td style="padding:.5rem .3rem">Skriv fra hukommelsen: CGI med GET og POST, rå HTTP-respons, <code>fetch</code> med informasjonskapsler, Containerfile og compose.yaml.</td><td style="padding:.5rem .3rem">S1&#8211;S5</td></tr>
-              <tr style="border-bottom:1px solid var(--line)"><td style="padding:.5rem .3rem">3</td><td style="padding:.5rem .3rem">Autentisering: innloggingsgrenen i shell, sesjonsfiksering, tilgangskontroll, Basic Auth. Ha «vurder og forbedre»-listen klar.</td><td style="padding:.5rem .3rem">S6&#8211;S8</td></tr>
-              <tr style="border-bottom:1px solid var(--line)"><td style="padding:.5rem .3rem">4</td><td style="padding:.5rem .3rem">SOP/CORS, SRI, SQL-injeksjon og preparerte kommandoer, konteinere (namespaces, cgroups, chroot, lag, bilde fra tarball), klient uten Javascript, demonisering. Kveld: 2024&#8211;2025 konte (begrepsspørsmål) på 1 time.</td><td style="padding:.5rem .3rem">S9&#8211;S12</td></tr>
-              <tr style="border-bottom:1px solid var(--line)"><td style="padding:.5rem .3rem">5</td><td style="padding:.5rem .3rem"><strong>Prøveeksamen, 3 timer:</strong> 2025&#8211;2026 ordinær fra kurssystemet. Rett deg selv etter sensorveiledningen der.</td><td style="padding:.5rem .3rem"><a href="https://debbie.usn.no/tsd3060/" target="_blank" rel="noopener">debbie</a> V6</td></tr>
+              <tr style="border-bottom:1px solid var(--line)"><td style="padding:.5rem .3rem">1</td><td style="padding:.5rem .3rem">Les <a href="39-sammensatt-eksempel.html">db2-eksempelet</a> (<a href="../../../assets/resources/tsd3060/eksempler/tjenerside_og_klientside/db2/rest.sh" target="_blank" rel="noopener"><code>rest.sh</code></a>, <a href="../../../assets/resources/tsd3060/eksempler/tjenerside_og_klientside/db2/api.c" target="_blank" rel="noopener"><code>api.c</code></a>, <a href="../../../assets/resources/tsd3060/eksempler/tjenerside_og_klientside/web/db2.js" target="_blank" rel="noopener"><code>db2.js</code></a>, <a href="../../../assets/resources/tsd3060/eksempler/tjenerside_og_klientside/db2/Containerfile" target="_blank" rel="noopener">Containerfile</a>, <a href="../../../assets/resources/tsd3060/eksempler/tjenerside_og_klientside/compose.yaml" target="_blank" rel="noopener">compose</a>) og forklar hver del skriftlig. Det er nesten ordrett koden fra de to siste ordinære eksamenene (<a href="https://debbie.usn.no/tsd3060/#sensorveiledning_2024--2025_01" target="_blank" rel="noopener">2024&#8211;2025</a>, <a href="https://debbie.usn.no/tsd3060/#sensorveiledning_2025--2026_01" target="_blank" rel="noopener">2025&#8211;2026</a>).</td><td style="padding:.5rem .3rem"><a href="#l1-api-c">L1</a>&#8211;<a href="#l7-containerfile">L7</a></td></tr>
+              <tr style="border-bottom:1px solid var(--line)"><td style="padding:.5rem .3rem">2</td><td style="padding:.5rem .3rem">Skriv fra hukommelsen: CGI med GET og POST, rå HTTP-respons, <code>fetch</code> med informasjonskapsler, Containerfile og compose.yaml.</td><td style="padding:.5rem .3rem"><a href="#s1-cgi-get">S1</a>&#8211;<a href="#s5-konteiner">S5</a></td></tr>
+              <tr style="border-bottom:1px solid var(--line)"><td style="padding:.5rem .3rem">3</td><td style="padding:.5rem .3rem">Autentisering: innloggingsgrenen i shell, sesjonsfiksering, tilgangskontroll, Basic Auth. Ha <a href="#forbedringslisten">«vurder og forbedre»-listen</a> klar.</td><td style="padding:.5rem .3rem"><a href="#s6-login">S6</a>&#8211;<a href="#s8-tilgang">S8</a></td></tr>
+              <tr style="border-bottom:1px solid var(--line)"><td style="padding:.5rem .3rem">4</td><td style="padding:.5rem .3rem">SOP/CORS, SRI, SQL-injeksjon og preparerte kommandoer, konteinere (namespaces, cgroups, chroot, lag, bilde fra tarball), klient uten Javascript, demonisering. Kveld: <a href="https://debbie.usn.no/tsd3060/#eksamen_2024--2025_02" target="_blank" rel="noopener">2024&#8211;2025 konte</a> (begrepsspørsmål) på 1 time, <a href="https://debbie.usn.no/tsd3060/#sensorveiledning_2024--2025_02" target="_blank" rel="noopener">sensorveiledning</a>.</td><td style="padding:.5rem .3rem"><a href="#s9-preparert">S9</a>&#8211;<a href="#s12-begreper">S12</a></td></tr>
+              <tr style="border-bottom:1px solid var(--line)"><td style="padding:.5rem .3rem">5</td><td style="padding:.5rem .3rem"><strong>Prøveeksamen, 3 timer:</strong> <a href="https://debbie.usn.no/tsd3060/#eksamen" target="_blank" rel="noopener">2025&#8211;2026 ordinær</a> fra kurssystemet (oppgaven er den tredje i V6). Rett deg selv etter <a href="https://debbie.usn.no/tsd3060/#sensorveiledning_2025--2026_01" target="_blank" rel="noopener">sensorveiledningen</a>.</td><td style="padding:.5rem .3rem"><a href="https://debbie.usn.no/tsd3060/#eksamen" target="_blank" rel="noopener">debbie V6</a></td></tr>
               <tr style="border-bottom:1px solid var(--line)"><td style="padding:.5rem .3rem">6</td><td style="padding:.5rem .3rem"><strong>Prøveeksamen, 3 timer:</strong> den nye prøveeksamenen. Rett etter sensorveiledningen, og gjør om det du mistet mest på.</td><td style="padding:.5rem .3rem"><a href="proveeksamen.html">Prøveeksamen H26</a></td></tr>
-              <tr><td style="padding:.5rem .3rem">7</td><td style="padding:.5rem .3rem">Lett dag. Skisser 2025&#8211;2026 konte (to REST-klienter) på 45 minutter, les gjennom forbedringslisten under, og sov.</td><td style="padding:.5rem .3rem">&#8212;</td></tr>
+              <tr><td style="padding:.5rem .3rem">7</td><td style="padding:.5rem .3rem">Lett dag. Skisser <a href="https://debbie.usn.no/tsd3060/#eksamen" target="_blank" rel="noopener">2025&#8211;2026 konte</a> (to REST-klienter) på 45 minutter, sammenlign med <a href="https://debbie.usn.no/tsd3060/#sensorveiledning_2025--2026_02" target="_blank" rel="noopener">sensorveiledningen</a>, les gjennom <a href="#forbedringslisten">forbedringslisten</a>, og sov.</td><td style="padding:.5rem .3rem">&#8212;</td></tr>
             </tbody>
           </table>
 
-          <h2>Forbedringslisten</h2>
+          <h2 id="forbedringslisten">Forbedringslisten</h2>
           <p>Disse svakhetene finnes i eksamenskoden fra 2024&#8211;2026 og i prøveeksamenen. Ha dem klare for «vurder og foreslå en forbedring»:</p>
           <ul>
             <li><strong>SQL-injeksjon:</strong> sti, JSON-verdier og til og med sesjons-ID-en fra kapselen limes rett inn i SQL. Løsning: preparert kommando (<code>sqlite3_prepare_v2</code> + <code>bind</code>), eller validering.</li>
@@ -72,7 +72,7 @@
             <span class="task__tags"><span class="tag">api.c</span><span class="tag">fork og dup2</span></span>
           </header>
           <div class="task__q">
-            <p>Forklar <code>db2/api.c</code> slik du ville gjort på eksamen.</p>
+            <p>Forklar <a href="../../../assets/resources/tsd3060/eksempler/tjenerside_og_klientside/db2/api.c" target="_blank" rel="noopener"><code>db2/api.c</code></a> slik du ville gjort på eksamen.</p>
             <ol>
               <li>Hva gjør linje 16&#8211;30?</li>
               <li>Hva skjer i løkka (linje 31 og utover) når en klient kobler seg til? Hvorfor <code>dup2</code> på både 0 og 1?</li>
@@ -96,7 +96,7 @@
             <span class="task__tags"><span class="tag">rest.sh 4&#8211;31</span><span class="tag">CRLF</span></span>
           </header>
           <div class="task__q">
-            <p>Klienten sender dette til API-et:</p>
+            <p>Klienten sender dette til API-et (<a href="../../../assets/resources/tsd3060/eksempler/tjenerside_og_klientside/db2/rest.sh" target="_blank" rel="noopener"><code>rest.sh</code></a>):</p>
             <pre class="codeblock">PUT /login/ola HTTP/1.1
 Host: localhost:1234
 Content-Type: application/json
@@ -150,7 +150,7 @@ Cookie: SESJONSID=4f1c…
             <span class="task__tags"><span class="tag">rest.sh 52&#8211;96</span><span class="tag">mkpasswd</span></span>
           </header>
           <div class="task__q">
-            <p>Følg forespørselen fra L2 gjennom linje 52&#8211;96. Hva skjer på hvert trinn, og hva sender tjeneren tilbake når passordet er riktig? Skriv opp hele responsen.</p>
+            <p>Følg forespørselen fra <a href="#l2-hode">L2</a> gjennom linje 52&#8211;96 i <a href="../../../assets/resources/tsd3060/eksempler/tjenerside_og_klientside/db2/rest.sh" target="_blank" rel="noopener"><code>rest.sh</code></a>. Hva skjer på hvert trinn, og hva sender tjeneren tilbake når passordet er riktig? Skriv opp hele responsen.</p>
           </div>
           <details class="sol">
             <summary>Løsningsforslag</summary>
@@ -183,7 +183,7 @@ Set-cookie: SESJONSID=7c0e…; SameSite=Strict; Path=/person/
           </header>
           <div class="task__q">
             <ol>
-              <li>Hvor kjøres <code>db2.js</code>, og hvordan kan du begrunne det ut fra koden?</li>
+              <li>Hvor kjøres <a href="../../../assets/resources/tsd3060/eksempler/tjenerside_og_klientside/web/db2.js" target="_blank" rel="noopener"><code>db2.js</code></a>, og hvordan kan du begrunne det ut fra koden?</li>
               <li>Hva gjør <code>credentials:'include'</code>, og hva skjer uten?</li>
               <li><code>liste()</code> bruker <code>window.location.href</code> i stedet for <code>fetch</code>. Hva ser brukeren, og hvorfor sendes kapselen likevel med?</li>
               <li>Nettleseren sender en forespørsel før PUT-en i <code>login()</code>. Hvilken, og hvorfor?</li>
@@ -207,7 +207,7 @@ Set-cookie: SESJONSID=7c0e…; SameSite=Strict; Path=/person/
             <span class="task__tags"><span class="tag">vurder og forbedre</span></span>
           </header>
           <div class="task__q">
-            <p>Gå gjennom <code>rest.sh</code> og list opp minst seks sikkerhetssvakheter med linjenummer. Foreslå en forbedring for hver.</p>
+            <p>Gå gjennom <a href="../../../assets/resources/tsd3060/eksempler/tjenerside_og_klientside/db2/rest.sh" target="_blank" rel="noopener"><code>rest.sh</code></a> og list opp minst seks sikkerhetssvakheter med linjenummer. Foreslå en forbedring for hver.</p>
           </div>
           <details class="sol">
             <summary>Løsningsforslag</summary>
@@ -234,9 +234,9 @@ Set-cookie: SESJONSID=7c0e…; SameSite=Strict; Path=/person/
           </header>
           <div class="task__q">
             <ol>
-              <li>Forklar <code>db2/Containerfile</code> linje for linje.</li>
+              <li>Forklar <a href="../../../assets/resources/tsd3060/eksempler/tjenerside_og_klientside/db2/Containerfile" target="_blank" rel="noopener"><code>db2/Containerfile</code></a> linje for linje.</li>
               <li>Hvorfor kan det være lurt å slå sammen <code>RUN</code>-linjene?</li>
-              <li>Forklar <code>compose.yaml</code>. Hva betyr <code>1234:80</code>, og hvordan når nettleseren de fire tjenestene?</li>
+              <li>Forklar <a href="../../../assets/resources/tsd3060/eksempler/tjenerside_og_klientside/compose.yaml" target="_blank" rel="noopener"><code>compose.yaml</code></a>. Hva betyr <code>1234:80</code>, og hvordan når nettleseren de fire tjenestene?</li>
             </ol>
           </div>
           <details class="sol">
@@ -520,13 +520,13 @@ done</pre>
           <div class="task__q">
             <ol>
               <li>Forklar et sesjonsfikseringsangrep trinn for trinn, og hva tjeneren må gjøre for å hindre det.</li>
-              <li>Forklar forskjellen på autentisering og tilgangskontroll med et eksempel fra <code>rest.sh</code>.</li>
+              <li>Forklar forskjellen på autentisering og tilgangskontroll med et eksempel fra <a href="../../../assets/resources/tsd3060/eksempler/tjenerside_og_klientside/db2/rest.sh" target="_blank" rel="noopener"><code>rest.sh</code></a>.</li>
             </ol>
           </div>
           <details class="sol">
             <summary>Løsningsforslag</summary>
             <div class="sol__body">
-              <p><strong>a)</strong> (Etter forelesningsnotatene, uke 34.) Angriperen logger inn med egen bruker og får et berettigelsestegn (sesjons-ID). Angriperen lurer offeret til å logge inn slik at offerets nettleser sender angriperens tegn. Tjenesten autentiserer offeret og knytter tegnet til offerets ID. Angriperen bruker tegnet og blir identifisert som offeret. Det er mulig hvis eksisterende tegn ikke slettes eller byttes ved ny innlogging. Hindres ved alltid å lage en ny, tilfeldig sesjons-ID ved vellykket innlogging og aldri godta en ID klienten foreslår.</p>
+              <p><strong>a)</strong> (Etter <a href="https://debbie.usn.no/tsd3060/#uke_34" target="_blank" rel="noopener">forelesningsnotatene, uke 34</a>.) Angriperen logger inn med egen bruker og får et berettigelsestegn (sesjons-ID). Angriperen lurer offeret til å logge inn slik at offerets nettleser sender angriperens tegn. Tjenesten autentiserer offeret og knytter tegnet til offerets ID. Angriperen bruker tegnet og blir identifisert som offeret. Det er mulig hvis eksisterende tegn ikke slettes eller byttes ved ny innlogging. Hindres ved alltid å lage en ny, tilfeldig sesjons-ID ved vellykket innlogging og aldri godta en ID klienten foreslår.</p>
               <p><strong>b)</strong> Autentisering avgjør <em>hvem</em> brukeren er (passord eller sesjons-ID gir <code>BRUKERID</code>, linje 104&#8211;118). Tilgangskontroll avgjør <em>hva</em> brukeren får gjøre. <code>rest.sh</code> har autentisering, men ikke tilgangskontroll: <code>DELETE /person/kari</code> fra innlogget <code>ola</code> sletter kari. Rettelse før endring og sletting:</p>
               <pre class="codeblock">if [ "$RAD" != "$BRUKERID" ]; then
     printf "\r\n"; echo '{"feilmelding":"Ingen tilgang"}'; exit
@@ -595,7 +595,7 @@ Access-Control-Allow-Methods: GET,PUT,POST,DELETE
 Access-Control-Allow-Headers: Content-Type
 Access-Control-Allow-Credentials: true</pre>
               <p>Med kapsler kan ikke <code>Allow-Origin</code> være <code>*</code>, den må være det eksakte opphavet. Nettleseren sender først en <code>OPTIONS</code>-forespørsel (preflight) og sjekker disse hodene.</p>
-              <p><strong>c)</strong> <code>integrity="sha384-…"</code> på <code>&lt;script&gt;</code> inneholder hashen av skriptfila. Nettleseren beregner hashen av den nedlastede fila og nekter å kjøre den hvis de ikke er like. Hjelper når skriptet hentes fra en annen kilde enn HTML-fila (CDN eller annen tjener). Kommer begge fra samme tjener, kan en angriper som endrer skriptet også endre hashen (sensorveiledningen 2025&#8211;2026).</p>
+              <p><strong>c)</strong> <code>integrity="sha384-…"</code> på <code>&lt;script&gt;</code> inneholder hashen av skriptfila. Nettleseren beregner hashen av den nedlastede fila og nekter å kjøre den hvis de ikke er like. Hjelper når skriptet hentes fra en annen kilde enn HTML-fila (CDN eller annen tjener). Kommer begge fra samme tjener, kan en angriper som endrer skriptet også endre hashen (<a href="https://debbie.usn.no/tsd3060/#sensorveiledning_2025--2026_01" target="_blank" rel="noopener">sensorveiledningen 2025&#8211;2026</a>).</p>
             </div>
           </details>
         </article>
@@ -607,7 +607,7 @@ Access-Control-Allow-Credentials: true</pre>
             <span class="task__tags"><span class="tag">CGI + curl</span><span class="tag">konte 2025&#8211;2026</span></span>
           </header>
           <div class="task__q">
-            <p>Lag en REST-klient som kan brukes fra en nettleser uten Javascript (f.eks. Lynx). Den skal kjøre i en egen konteiner og snakke med API-et i konteineren <code>db</code>. Vis Containerfile, HTML-skjema og CGI-skript.</p>
+            <p>(Som i <a href="https://debbie.usn.no/tsd3060/#sensorveiledning_2025--2026_02" target="_blank" rel="noopener">konte 2025&#8211;2026</a>, med mønster fra <a href="../../../assets/resources/tsd3060/eksempler/tjenerside_og_klientside/app/app.cgi" target="_blank" rel="noopener"><code>app/app.cgi</code></a>.) Lag en REST-klient som kan brukes fra en nettleser uten Javascript (f.eks. Lynx). Den skal kjøre i en egen konteiner og snakke med API-et i konteineren <code>db</code>. Vis Containerfile, HTML-skjema og CGI-skript.</p>
           </div>
           <details class="sol">
             <summary>Løsningsforslag</summary>
@@ -666,7 +666,7 @@ tar -C rot -czf rot.tar.gz .
 podman import -c 'CMD ["/bin/busybox","httpd","-f","-h","/var/www"]' rot.tar.gz minweb
 podman run -d -p 8080:80 minweb</pre>
               <p>Sikrere fordi bildet bare inneholder det vi selv har lagt i det (liten angrepsflate), og vi slipper å stole på dem som bygger og distribuerer bilder på docker.io. Alternativt <code>FROM scratch</code> + <code>ADD rot.tar /</code>.</p>
-              <p><strong>d)</strong> (Forelesningsnotatene, uke 33.) <code>fork</code>, og forelderen gjør <code>exit</code>: kjører i bakgrunnen og er ikke prosessgruppeleder. <code>setsid</code>: blir leder for en ny sesjon og fri fra kontrollterminalen. Ignorer <code>SIGHUP</code>. <code>fork</code> igjen, og forelderen gjør <code>exit</code>: er ikke lenger sesjonsleder og kan ikke få en ny kontrollterminal. <code>close</code> på alle unødvendige filer. Hensikten er uavhengighet fra terminalen: nyttig for tjenere, ikke for programmer som trenger terminalen, som et skall.</p>
+              <p><strong>d)</strong> (<a href="https://debbie.usn.no/tsd3060/#uke_33" target="_blank" rel="noopener">Forelesningsnotatene, uke 33</a>.) <code>fork</code>, og forelderen gjør <code>exit</code>: kjører i bakgrunnen og er ikke prosessgruppeleder. <code>setsid</code>: blir leder for en ny sesjon og fri fra kontrollterminalen. Ignorer <code>SIGHUP</code>. <code>fork</code> igjen, og forelderen gjør <code>exit</code>: er ikke lenger sesjonsleder og kan ikke få en ny kontrollterminal. <code>close</code> på alle unødvendige filer. Hensikten er uavhengighet fra terminalen: nyttig for tjenere, ikke for programmer som trenger terminalen, som et skall.</p>
             </div>
           </details>
         </article>

@@ -40,7 +40,7 @@
             <li><strong>Kodegjennomgang.</strong> Ett komplett, lite web-system (som regel <code>compose.yaml</code>/<code>Dockerfile</code> + en <a class="term" href="ordliste.html#b-html">HTML</a>-side + en JS-fil med <code>fetch()</code>-kall + et server-skript i shell/CGI som snakker med <a class="term" href="ordliste.html#b-sqlite">SQLite</a>) er listet opp i sin helhet bakerst i oppgavesettet. Du skal forklare hva filene gjør sammen, gå linje for linje gjennom deler av koden, vurdere autentiseringsmekanismen og foreslå en konkret forbedring. Dette er det klart vanligste formatet — 6 av 8 sett følger det.</li>
             <li><strong>Begrepssjekkliste.</strong> En rekke frittstående deloppgaver (10&#8211;16 % hver) som hver spør «forklar X, gi et eksempel, og vurder om/hvordan X bidrar til sikkerhet» — for temaer som <a class="term" href="ordliste.html#b-demon">demonisering</a>, <a class="term" href="ordliste.html#b-chroot">chroot</a>, <a class="term" href="ordliste.html#b-cookie">cookies</a>, samme opphav, <a class="term" href="ordliste.html#b-konteiner">konteinere</a>. Ett sett (2024&#8211;2025 konte) følger dette formatet helt, og 2022&#8211;2023 ordinær delvis. De to andre konte-settene (2025&#8211;2026 og 2022&#8211;2023) er scenario-oppgaver: «forklar og vis med eksempel hvordan du ville bygget …».</li>
           </ul>
-          <div class="note"><strong>Konsekvens:</strong> du må kunne <em>lese</em> fremmed kode og forklare den (kodebeskrivelsen er 40&#8211;45 % av de ordinære settene), og du må kunne <em>skrive</em> kode uten hjelpemidler. «Vis med eksempel» og «hvordan ville du endret systemet» (20&#8211;30 %) gir ikke full uttelling uten kode. De to siste ordinære settene brukte nesten ordrett det sammensatte eksempelet fra uke 39&#8211;40 (<code>tjenerside_og_klientside/db2</code>).</div>
+          <div class="note"><strong>Konsekvens:</strong> du må kunne <em>lese</em> fremmed kode og forklare den (kodebeskrivelsen er 40&#8211;45 % av de ordinære settene), og du må kunne <em>skrive</em> kode uten hjelpemidler. «Vis med eksempel» og «hvordan ville du endret systemet» (20&#8211;30 %) gir ikke full uttelling uten kode. De to siste ordinære settene brukte nesten ordrett <a href="39-sammensatt-eksempel.html">det sammensatte eksempelet fra uke 39&#8211;40</a> (<a href="../../../assets/resources/tsd3060/eksempler/tjenerside_og_klientside/db2/rest.sh" target="_blank" rel="noopener"><code>tjenerside_og_klientside/db2</code></a>).</div>
 
           <h2>Temaene som går igjen</h2>
           <p>Rangert etter hvor mange av de åtte settene temaet faktisk dukker opp i:</p>
@@ -125,16 +125,16 @@ fi</pre>
           </ul>
 
           <h2>Oppsummeringsforelesningen (uke 45)</h2>
-          <p>Figuren foreleser brukte i oppsummeringen er hans eget kart over emnet. Ved siden av temaene som går igjen i settene står det flere som ennå ikke har vært egne eksamensoppgaver. Det er de beste hintene om hva som er nytt i år:</p>
+          <p><a href="https://debbie.usn.no/tsd3060/#oppsummering" target="_blank" rel="noopener">Figuren foreleser brukte i oppsummeringen</a> er hans eget kart over emnet. Ved siden av temaene som går igjen i settene står det flere som ennå ikke har vært egne eksamensoppgaver. Det er de beste hintene om hva som er nytt i år:</p>
           <ul>
-            <li><strong>Preparert SQL-kommando</strong> (uke 34, <code>sqlite3_prepare_v2</code>). Sensorveiledningen i 2023&#8211;2024 sa at injeksjon ikke var jobbet konkret med, men nå er det i notatene.</li>
+            <li><strong>Preparert SQL-kommando</strong> (<a href="34-sqlite-injeksjon-autentisering.html">uke 34</a>, <a href="../../../assets/resources/tsd3060/eksempler/injeksjon/insert_into_person.c" target="_blank" rel="noopener"><code>sqlite3_prepare_v2</code></a>). Sensorveiledningen i 2023&#8211;2024 sa at injeksjon ikke var jobbet konkret med, men nå er det i notatene.</li>
             <li><strong>Sesjonsfikseringsbeskyttelse</strong>: ny sesjons-ID ved hver innlogging, aldri en ID klienten foreslår.</li>
             <li><strong>Tilgangskontroll</strong>: eksamenskoden lar enhver innlogget bruker endre og slette andres rader.</li>
             <li><strong>Basic Auth</strong> (<code>401</code>, <code>WWW-Authenticate</code>, <code>Authorization: Basic</code>, base64 er ikke kryptering).</li>
             <li><strong>Bilde fra tarball</strong> (<code>podman import</code> eller <code>FROM scratch</code> + <code>ADD rot.tar /</code>). Passer rett inn i svaret «bygg egne grunnbilder» fra 2025&#8211;2026.</li>
             <li><strong>integrity-attributt</strong>, <strong>angrepsflate/kompleksitet/segmentering</strong> og <strong>mikrotjenester</strong>.</li>
           </ul>
-          <p>Alle disse er øvd på i <a href="ovingsplan.html">øvingsplanen</a> og brukt i <a href="proveeksamen.html">prøveeksamenen</a>.</p>
+          <p>Alle disse er øvd på i <a href="ovingsplan.html#s6-login">øvingsplanen</a> og brukt i <a href="proveeksamen.html">prøveeksamenen</a>.</p>
 
           <div class="note"><strong>Ikke lenger sett:</strong> service workers (kun 2022&#8211;2023) dukket opp bare i 2022&#8211;2023, og DTD/XML sist i 2024&#8211;2025 konte &#8212; lavest prioritet av det som faktisk har vært spurt om.</div>
         </article>

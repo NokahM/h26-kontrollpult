@@ -31,7 +31,7 @@
           <span class="page-header__status" data-status="active"><i></i>3 timer · ingen hjelpemidler</span>
         </header>
 
-        <p class="callout"><strong>Dette er ikke en ekte eksamen.</strong> Settet er laget av Claude ut fra de åtte tidligere settene, sensorveiledningene og oppsummeringsforelesningen i uke 45 (som nevner preparert SQL-kommando, sesjonsfikseringsbeskyttelse, tilgangskontroll, integrity-attributt og bilde fra tarball). Systemet er kjørt og testet i en alpine-konteiner, så angrepene i sensorveiledningen virker faktisk.</p>
+        <p class="callout"><strong>Dette er ikke en ekte eksamen.</strong> Settet er laget av Claude ut fra <a href="https://debbie.usn.no/tsd3060/#eksamen" target="_blank" rel="noopener">de åtte tidligere settene</a>, sensorveiledningene og <a href="https://debbie.usn.no/tsd3060/#oppsummering" target="_blank" rel="noopener">oppsummeringsforelesningen i uke 45</a> (som nevner preparert SQL-kommando, sesjonsfikseringsbeskyttelse, tilgangskontroll, integrity-attributt og bilde fra tarball). Systemet er kjørt og testet i en alpine-konteiner, så angrepene i sensorveiledningen virker faktisk.</p>
 
         <article class="prose">
           <h2>Slik bruker du settet</h2>
@@ -173,7 +173,7 @@
                 <li>Angriperen sender sine forespørsler med samme kapsel og blir identifisert som offeret.</li>
               </ol>
               <p>Testet: <code>PUT /login/kari</code> med <code>Cookie: SID=angriper123</code> gir <code>Set-Cookie: SID=angriper123</code>, og databasen får <code>kari|angriper123</code>.</p>
-              <p>Rettelse: lag alltid en ny ID ved vellykket innlogging, slik eksempelet fra undervisningen gjør:</p>
+              <p>Rettelse: lag alltid en ny ID ved vellykket innlogging, slik <a href="../../../assets/resources/tsd3060/eksempler/tjenerside_og_klientside/db2/rest.sh" target="_blank" rel="noopener">eksempelet fra undervisningen</a> gjør:</p>
               <pre class="codeblock">        SESJONSID=$(uuidgen)</pre>
               <p><strong>c) Andre forbedringer</strong> (to godt begrunnede gir full uttelling):</p>
               <ul>
@@ -252,7 +252,7 @@
               <p><em>Linje 66.</em> <code>$TIMER</code> står uten anførselstegn. Med kroppen <code>{"dato":"x","timer":"1);DELETE FROM Timer;--"}</code> blir SQL-en <code>... VALUES ('tux', 'x', 1);DELETE FROM Timer;--)</code>, og <code>sqlite3</code> kjører begge kommandoene. Hele tabellen slettes.</p>
               <p><em>Linje 70.</em> <code>DELETE /timer/nr</code> gir <code>WHERE nr=nr</code>, som er sann for alle rader.</p>
               <p>Det bør komme frem at angrepene gjøres med curl eller tilsvarende, der retningslinjen for samme opphav ikke gjelder.</p>
-              <p><strong>b)</strong> Med en preparert kommando sendes SQL-teksten med plassholdere (<code>?</code>) til databasen og kompileres <em>før</em> verdiene settes inn. Verdiene bindes etterpå som rene data og tolkes aldri som SQL, så <code>'</code>, <code>;</code> og <code>--</code> i dem har ingen virkning. Eksempel i C, slik vi så i undervisningen:</p>
+              <p><strong>b)</strong> Med en preparert kommando sendes SQL-teksten med plassholdere (<code>?</code>) til databasen og kompileres <em>før</em> verdiene settes inn. Verdiene bindes etterpå som rene data og tolkes aldri som SQL, så <code>'</code>, <code>;</code> og <code>--</code> i dem har ingen virkning. Eksempel i C, slik vi så i undervisningen (<a href="../../../assets/resources/tsd3060/eksempler/injeksjon/insert_into_person.c" target="_blank" rel="noopener"><code>insert_into_person.c</code></a>):</p>
               <pre class="codeblock">const char *sql = "SELECT brukerid FROM Ansatt WHERE sesjonsid = ?;";
 sqlite3_prepare_v2(db, sql, -1, &amp;stmt, NULL);
 sqlite3_bind_text (stmt, 1, cookie, -1, SQLITE_TRANSIENT);
@@ -304,7 +304,7 @@ if (sqlite3_step(stmt) == SQLITE_ROW)
           <details class="sol">
             <summary>Sensorveiledning</summary>
             <div class="sol__body">
-              <p><strong>a)</strong> Web-konteineren bygges fra <code>scratch</code>, et tomt bilde. API-konteineren bygges fra <code>alpine</code>. <code>s.sh</code> lager en katalog <code>rot/</code> med en statisk lenket busybox og de to web-filene, og pakker den i <code>rot.tar</code>. <code>ADD rot.tar /</code> pakker tarballen ut i rota på bildet. Det ferdige filsystemet består dermed bare av busybox, <code>index.html</code> og <code>timer.js</code>. (Samme resultat kunne vært oppnådd med <code>podman import web/rot.tar</code>, som vi gjorde i undervisningen.)</p>
+              <p><strong>a)</strong> Web-konteineren bygges fra <code>scratch</code>, et tomt bilde. API-konteineren bygges fra <code>alpine</code>. <code>s.sh</code> lager en katalog <code>rot/</code> med en statisk lenket busybox og de to web-filene, og pakker den i <code>rot.tar</code>. <code>ADD rot.tar /</code> pakker tarballen ut i rota på bildet. Det ferdige filsystemet består dermed bare av busybox, <code>index.html</code> og <code>timer.js</code>. (Samme resultat kunne vært oppnådd med <code>podman import web/rot.tar</code>, som vi gjorde i <a href="https://debbie.usn.no/tsd3060/#uke_35" target="_blank" rel="noopener">undervisningen</a>.)</p>
               <p><code>CMD /api</code> (skallform) kjøres som <code>/bin/sh -c /api</code>, og alpine har et skall. I web-bildet finnes ingen <code>/bin/sh</code>, så kommandoen må gis i exec-form (JSON-liste) og kjøres direkte.</p>
               <p><strong>b)</strong> Vurderinger med gode begrunnelser gir uttelling. I emnet er det lagt vekt på angrepsflate og tillit til leverandør:</p>
               <ul>
