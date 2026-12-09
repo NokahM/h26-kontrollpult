@@ -9,7 +9,7 @@
   <script>try{var t=localStorage.getItem('h26-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <link rel="stylesheet" href="../../../assets/css/main.css?v=54">
 </head>
-<body class="theme-tsd3060" data-updated="2026-09-02">
+<body class="theme-tsd3060" data-updated="2026-12-09">
   <div class="app-shell">
 
     <aside class="sidebar"></aside>
@@ -31,16 +31,16 @@
           <span class="page-header__status" data-status="active"><i></i>basert på 8 eksamenssett</span>
         </header>
 
-        <p class="callout">Poeng per tema, alle oppgavene med vekt, sensors vurderingskriterier og svakhetene i eksamenssystemet står på <a href="eksamensanalyse.html">eksamensanalysen</a>.</p>
+        <p class="callout">Poeng per tema, alle oppgavene med vekt, sensors vurderingskriterier og svakhetene i eksamenssystemet står på <a href="eksamensanalyse.html">eksamensanalysen</a>. Planen for siste uke, med lese- og skriveoppgaver, står på <a href="ovingsplan.html">øvingsplanen</a>, og det finnes en <a href="proveeksamen.html">prøveeksamen</a> i forelesers stil.</p>
 
         <article class="prose">
-          <h2>To eksamensformater — begge kan dukke opp, uansett ordinær/konte</h2>
-          <p>Eksamenene faller stort sett i to bøtter, og hvilken det blir er ikke pålitelig knyttet til om det er ordinær eller konte-eksamen:</p>
+          <h2>To eksamensformater — ordinær har alltid vært kode</h2>
+          <p>Eksamenene faller stort sett i to bøtter. <strong>Alle fire ordinære eksamener (2022&#8211;2023 til 2025&#8211;2026) har tatt utgangspunkt i kodelistinger</strong>: et helt system i tre av dem, og en C-tjener pluss HTML/JS i 2022&#8211;2023. Konte varierer mer: kode (2023&#8211;2024), begreper (2024&#8211;2025) og scenario (2022&#8211;2023 og 2025&#8211;2026). Desember-eksamenen er ordinær, så regn med kodelistinger.</p>
           <ul>
             <li><strong>Kodegjennomgang.</strong> Ett komplett, lite web-system (som regel <code>compose.yaml</code>/<code>Dockerfile</code> + en <a class="term" href="ordliste.html#b-html">HTML</a>-side + en JS-fil med <code>fetch()</code>-kall + et server-skript i shell/CGI som snakker med <a class="term" href="ordliste.html#b-sqlite">SQLite</a>) er listet opp i sin helhet bakerst i oppgavesettet. Du skal forklare hva filene gjør sammen, gå linje for linje gjennom deler av koden, vurdere autentiseringsmekanismen og foreslå en konkret forbedring. Dette er det klart vanligste formatet — 6 av 8 sett følger det.</li>
             <li><strong>Begrepssjekkliste.</strong> En rekke frittstående deloppgaver (10&#8211;16 % hver) som hver spør «forklar X, gi et eksempel, og vurder om/hvordan X bidrar til sikkerhet» — for temaer som <a class="term" href="ordliste.html#b-demon">demonisering</a>, <a class="term" href="ordliste.html#b-chroot">chroot</a>, <a class="term" href="ordliste.html#b-cookie">cookies</a>, samme opphav, <a class="term" href="ordliste.html#b-konteiner">konteinere</a>. Ett sett (2024&#8211;2025 konte) følger dette formatet helt, og 2022&#8211;2023 ordinær delvis. De to andre konte-settene (2025&#8211;2026 og 2022&#8211;2023) er scenario-oppgaver: «forklar og vis med eksempel hvordan du ville bygget …».</li>
           </ul>
-          <div class="note"><strong>Konsekvens:</strong> uansett hvilket format det blir, må du kunne <em>begge</em> ferdighetene — lese fremmed kode linje for linje <em>og</em> forklare enkeltbegreper isolert med eksempel.</div>
+          <div class="note"><strong>Konsekvens:</strong> du må kunne <em>lese</em> fremmed kode og forklare den (kodebeskrivelsen er 40&#8211;45 % av de ordinære settene), og du må kunne <em>skrive</em> kode uten hjelpemidler. «Vis med eksempel» og «hvordan ville du endret systemet» (20&#8211;30 %) gir ikke full uttelling uten kode. De to siste ordinære settene brukte nesten ordrett det sammensatte eksempelet fra uke 39&#8211;40 (<code>tjenerside_og_klientside/db2</code>).</div>
 
           <h2>Temaene som går igjen</h2>
           <p>Rangert etter hvor mange av de åtte settene temaet faktisk dukker opp i:</p>
@@ -118,8 +118,23 @@ fi</pre>
             <li>Sett en utløpstid (<code>Max-Age</code>) på sesjonskapselen &#8212; eksempelkoden lar sesjoner leve for alltid.</li>
             <li>Bruk <a class="term" href="ordliste.html#b-https">HTTPS</a> (TLS) i stedet for ren HTTP &#8212; passord og sesjons-ID sendes i klartekst over transportlaget i eksemplene.</li>
             <li>Rate-limiting/lockout på innloggingsforsøk &#8212; ingenting i eksempelkoden hindrer brute force mot <code>login</code>-endepunktet.</li>
-            <li>Valider/sanitiser input før det brukes i SQL &#8212; flere av eksemplene limer variabler rett inn i SQL-strenger igjen (se <a class="term" href="ordliste.html#b-sqlinj">injeksjon</a>, uke 34) selv i «ordinær»-eksamenskoden.</li>
+            <li>Bruk preparerte SQL-kommandoer (eller valider input) &#8212; flere av eksemplene limer variabler rett inn i SQL-strenger igjen (se <a class="term" href="ordliste.html#b-sqlinj">injeksjon</a>, uke 34) selv i «ordinær»-eksamenskoden. Selv sesjons-ID-en fra kapselen settes rett inn, så en forfalsket kapsel kan omgå innloggingen.</li>
+            <li>Tilgangskontroll: sjekk at raden som endres eller slettes tilhører brukeren fra sesjonen. I dag kan enhver innlogget bruker endre og slette andre.</li>
+            <li>Unikt, tilfeldig salt per bruker, og ikke skriv passord, salt eller hash til stderr (det havner i konteinerloggen).</li>
+            <li>Bytt til en uprivilegert bruker etter <code>bind</code> på port 80, og bygg grunnbildet selv (fra tarball) for mindre angrepsflate.</li>
           </ul>
+
+          <h2>Oppsummeringsforelesningen (uke 45)</h2>
+          <p>Figuren foreleser brukte i oppsummeringen er hans eget kart over emnet. Ved siden av temaene som går igjen i settene står det flere som ennå ikke har vært egne eksamensoppgaver. Det er de beste hintene om hva som er nytt i år:</p>
+          <ul>
+            <li><strong>Preparert SQL-kommando</strong> (uke 34, <code>sqlite3_prepare_v2</code>). Sensorveiledningen i 2023&#8211;2024 sa at injeksjon ikke var jobbet konkret med, men nå er det i notatene.</li>
+            <li><strong>Sesjonsfikseringsbeskyttelse</strong>: ny sesjons-ID ved hver innlogging, aldri en ID klienten foreslår.</li>
+            <li><strong>Tilgangskontroll</strong>: eksamenskoden lar enhver innlogget bruker endre og slette andres rader.</li>
+            <li><strong>Basic Auth</strong> (<code>401</code>, <code>WWW-Authenticate</code>, <code>Authorization: Basic</code>, base64 er ikke kryptering).</li>
+            <li><strong>Bilde fra tarball</strong> (<code>podman import</code> eller <code>FROM scratch</code> + <code>ADD rot.tar /</code>). Passer rett inn i svaret «bygg egne grunnbilder» fra 2025&#8211;2026.</li>
+            <li><strong>integrity-attributt</strong>, <strong>angrepsflate/kompleksitet/segmentering</strong> og <strong>mikrotjenester</strong>.</li>
+          </ul>
+          <p>Alle disse er øvd på i <a href="ovingsplan.html">øvingsplanen</a> og brukt i <a href="proveeksamen.html">prøveeksamenen</a>.</p>
 
           <div class="note"><strong>Ikke lenger sett:</strong> service workers (kun 2022&#8211;2023) dukket opp bare i 2022&#8211;2023, og DTD/XML sist i 2024&#8211;2025 konte &#8212; lavest prioritet av det som faktisk har vært spurt om.</div>
         </article>
@@ -132,7 +147,7 @@ fi</pre>
     </div>
   </div>
 
-  <script src="../../../assets/js/main.js?v=51"></script>
+  <script src="../../../assets/js/main.js?v=52"></script>
   <script src="../../../assets/js/status.js?v=35"></script>
   <script src="../../../assets/js/formler.js?v=35"></script>
   <script src="../../../assets/js/begrep.js?v=2"></script>

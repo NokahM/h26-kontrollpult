@@ -36,6 +36,37 @@ når brukeren spør hvordan det virker. Den eldre `BootROM_Fusee_Gelee.pptx` i
 `Documents/ChatGPT/Maskinvare og sikkerhet/` er fra før faglærers
 tilbakemelding og skal ikke brukes.
 
+## TSD3060-eksamen (desember 2026)
+
+Siste gjenstående emne. Skriftlig, 3 timer, **ingen hjelpemidler**, 100 %.
+Basert på kursets egne kilder (debbie.usn.no/tsd3060, seksjon V6 «Tidligere
+eksamener» med sensorveiledning, og oppsummeringsfiguren i uke 45), ikke på
+kontrollpultens sider. Innlogging til debbie: spør brukeren, ikke lagre den i git.
+
+- **Format:** alle fire ordinære eksamener har tatt utgangspunkt i kode.
+  Kodebeskrivelse er 40–45 %, resten er «vurder og forbedre» og «vis med
+  eksempel». De to siste brukte nesten ordrett det sammensatte eksempelet
+  `assets/resources/tsd3060/eksempler/tjenerside_og_klientside/db2`
+  (busybox-konteiner med HTML og JS, alpine-konteiner med `db.c` og `db.sh`,
+  innlogging med `mkpasswd` og sesjons-ID i en informasjonskapsel).
+- **Øv på både å lese og beskrive og å skrive** for hånd: CGI-skript i shell
+  (GET/`QUERY_STRING`, POST/`CONTENT_LENGTH`), `fetch` med
+  `credentials:'include'`, Containerfile, compose.yaml, HTTP-hoder
+  (statuslinje, `Set-Cookie`/`Cookie`, `Access-Control-Allow-*`, tom linje),
+  `db.sh` linje for linje, og innloggingsgrenen.
+- **Temaer (av 8 sett):** autentisering 7, konteinere 6, samme opphav/CORS 5,
+  kodebeskrivelse 5; ellers demonisering, port 80, chroot, DTD, service worker,
+  SRI. Øv på alle.
+- **Ventet nytt i år** (fra uke 45): preparert SQL-kommando, beskyttelse mot
+  sesjonsfiksering, tilgangskontroll, Basic Auth, bilde fra tarball,
+  integrity-attributtet, angrepsflate. Øv mye på disse.
+- **Sider:** `subjects/tsd3060/guides/ovingsplan.html` (sjudagersplan,
+  leseoppgaver L1–L7, skriveoppgaver S1–S12) og `proveeksamen.html`
+  (prøveeksamen i forelesers stil med sensorveiledning). Systemet i
+  prøveeksamenen er testet i en alpine-konteiner. Hold det slik hvis koden endres.
+- Svar slik sensor vil ha det: forklar, gi eksempel og begrunn (begrunnelsen
+  teller ofte minst 50 %). Knytt stdin/stdout til HTTP-forespørsel og -respons.
+
 ## Regler som ikke må brytes
 
 - **Status-nøkler:** ikke endre `id` på eksisterende `<article class="task">`

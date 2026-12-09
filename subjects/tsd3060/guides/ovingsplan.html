@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Øvingsplan — TSD3060 · H26</title>
+  <meta name="description" content="Sjudagersplan før TSD3060-eksamen, med leseoppgaver på det sammensatte eksempelet (db2: rest.sh, api.c, db2.js) og skriveoppgaver uten hjelpemidler: CGI i shell, fetch med informasjonskapsler, Containerfile, compose.yaml, HTTP-hoder, innlogging, Basic Auth og preparerte SQL-kommandoer.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var t=localStorage.getItem('h26-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=54">
+</head>
+<body class="theme-tsd3060" data-updated="2026-12-09">
+  <div class="app-shell">
+
+    <aside class="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="sidebar__toggle" data-sidebar-toggle aria-label="Vis/skjul sidepanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+        </button>
+        <a class="topbar__back" href="../index.html">TSD3060</a>
+        <div class="topbar__crumb">Øvingsplan</div>
+      </header>
+
+      <main class="content">
+        <header class="page-header">
+          <div class="page-header__eyebrow">TSD3060 eksamensforberedelse</div>
+          <h1>Øvingsplan</h1>
+          <p class="page-header__desc">Sju dager til eksamen: hva du gjør hver dag, leseoppgaver på det sammensatte eksempelet fra uke 39&#8211;40, og skriveoppgaver for det du må kunne skrive uten hjelpemidler.</p>
+          <span class="page-header__status" data-status="active"><i></i>lese og skrive</span>
+        </header>
+
+        <p class="callout"><strong>Lese og skrive.</strong> Kodebeskrivelsen (40&#8211;45 %) handler om å lese og forklare. Men «vis med eksempel» og «hvordan ville du endret systemet» (ofte 20&#8211;30 %) krever at du skriver kode, og sensor gir ikke full uttelling uten eksempel. Eksamen er tre timer uten hjelpemidler, så skriv svarene her for hånd før du åpner løsningen.</p>
+
+        <article class="prose">
+          <h2>Planen</h2>
+          <table style="width:100%; margin-top:1rem; border-collapse:collapse; font-size:.9rem;">
+            <thead><tr style="text-align:left; border-bottom:1px solid var(--line)"><th style="padding:.4rem .3rem">Dag</th><th style="padding:.4rem .3rem">Hva</th><th style="padding:.4rem .3rem">Oppgaver</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--line)"><td style="padding:.5rem .3rem">1</td><td style="padding:.5rem .3rem">Les db2-eksempelet (<code>rest.sh</code>, <code>api.c</code>, <code>db2.js</code>, Containerfile, compose) og forklar hver del skriftlig. Det er nesten ordrett koden fra de to siste ordinære eksamenene.</td><td style="padding:.5rem .3rem">L1&#8211;L7</td></tr>
+              <tr style="border-bottom:1px solid var(--line)"><td style="padding:.5rem .3rem">2</td><td style="padding:.5rem .3rem">Skriv fra hukommelsen: CGI med GET og POST, rå HTTP-respons, <code>fetch</code> med informasjonskapsler, Containerfile og compose.yaml.</td><td style="padding:.5rem .3rem">S1&#8211;S5</td></tr>
+              <tr style="border-bottom:1px solid var(--line)"><td style="padding:.5rem .3rem">3</td><td style="padding:.5rem .3rem">Autentisering: innloggingsgrenen i shell, sesjonsfiksering, tilgangskontroll, Basic Auth. Ha «vurder og forbedre»-listen klar.</td><td style="padding:.5rem .3rem">S6&#8211;S8</td></tr>
+              <tr style="border-bottom:1px solid var(--line)"><td style="padding:.5rem .3rem">4</td><td style="padding:.5rem .3rem">SOP/CORS, SRI, SQL-injeksjon og preparerte kommandoer, konteinere (namespaces, cgroups, chroot, lag, bilde fra tarball), klient uten Javascript, demonisering. Kveld: 2024&#8211;2025 konte (begrepsspørsmål) på 1 time.</td><td style="padding:.5rem .3rem">S9&#8211;S12</td></tr>
+              <tr style="border-bottom:1px solid var(--line)"><td style="padding:.5rem .3rem">5</td><td style="padding:.5rem .3rem"><strong>Prøveeksamen, 3 timer:</strong> 2025&#8211;2026 ordinær fra kurssystemet. Rett deg selv etter sensorveiledningen der.</td><td style="padding:.5rem .3rem"><a href="https://debbie.usn.no/tsd3060/" target="_blank" rel="noopener">debbie</a> V6</td></tr>
+              <tr style="border-bottom:1px solid var(--line)"><td style="padding:.5rem .3rem">6</td><td style="padding:.5rem .3rem"><strong>Prøveeksamen, 3 timer:</strong> den nye prøveeksamenen. Rett etter sensorveiledningen, og gjør om det du mistet mest på.</td><td style="padding:.5rem .3rem"><a href="proveeksamen.html">Prøveeksamen H26</a></td></tr>
+              <tr><td style="padding:.5rem .3rem">7</td><td style="padding:.5rem .3rem">Lett dag. Skisser 2025&#8211;2026 konte (to REST-klienter) på 45 minutter, les gjennom forbedringslisten under, og sov.</td><td style="padding:.5rem .3rem">&#8212;</td></tr>
+            </tbody>
+          </table>
+
+          <h2>Forbedringslisten</h2>
+          <p>Disse svakhetene finnes i eksamenskoden fra 2024&#8211;2026 og i prøveeksamenen. Ha dem klare for «vurder og foreslå en forbedring»:</p>
+          <ul>
+            <li><strong>SQL-injeksjon:</strong> sti, JSON-verdier og til og med sesjons-ID-en fra kapselen limes rett inn i SQL. Løsning: preparert kommando (<code>sqlite3_prepare_v2</code> + <code>bind</code>), eller validering.</li>
+            <li><strong>Tilgangskontroll:</strong> innlogget betyr ikke at du eier raden. Sammenlign raden med brukeren fra sesjonen (<code>AND brukerid='$BRUKER'</code>).</li>
+            <li><strong>Sesjonsfiksering:</strong> lag alltid ny sesjons-ID ved innlogging (<code>uuidgen</code>), aldri gjenbruk en klienten sendte.</li>
+            <li><strong>Passord:</strong> fast eller likt salt, rask hash, passord og hash skrevet til stderr (havner i loggen), POST som lagrer passordet uhashet.</li>
+            <li><strong>Transport og sesjon:</strong> HTTP i stedet for HTTPS, ingen <code>HttpOnly</code>/<code>Secure</code>/<code>Max-Age</code>, ingen utlogging, ingen grense på innloggingsforsøk.</li>
+            <li><strong>Konteiner:</strong> tjeneren kjører som root på port 80, <code>chmod a+w</code> på databasen, grunnbilde fra docker.io (tillit og angrepsflate). Bedre: eget bilde fra tarball, bytte til uprivilegert bruker etter <code>bind</code>.</li>
+          </ul>
+        </article>
+
+        <article class="prose">
+          <h2>Leseoppgaver: det sammensatte eksempelet (db2)</h2>
+          <p>Koden ligger her: <a href="../../../assets/resources/tsd3060/eksempler/tjenerside_og_klientside/db2/rest.sh" target="_blank" rel="noopener">db2/rest.sh</a> · <a href="../../../assets/resources/tsd3060/eksempler/tjenerside_og_klientside/db2/api.c" target="_blank" rel="noopener">db2/api.c</a> · <a href="../../../assets/resources/tsd3060/eksempler/tjenerside_og_klientside/db2/Containerfile" target="_blank" rel="noopener">db2/Containerfile</a> · <a href="../../../assets/resources/tsd3060/eksempler/tjenerside_og_klientside/web/db2.js" target="_blank" rel="noopener">web/db2.js</a> · <a href="../../../assets/resources/tsd3060/eksempler/tjenerside_og_klientside/compose.yaml" target="_blank" rel="noopener">compose.yaml</a>. Linjenumrene under gjelder disse filene. På eksamen heter de <code>db.sh</code> og <code>db.c</code>, og linjenumrene er litt annerledes.</p>
+        </article>
+
+        <article class="task" id="l1-api-c">
+          <header class="task__head">
+            <span class="task__src">L1</span>
+            <span class="task__title">Tjeneren i C</span>
+            <span class="task__tags"><span class="tag">api.c</span><span class="tag">fork og dup2</span></span>
+          </header>
+          <div class="task__q">
+            <p>Forklar <code>db2/api.c</code> slik du ville gjort på eksamen.</p>
+            <ol>
+              <li>Hva gjør linje 16&#8211;30?</li>
+              <li>Hva skjer i løkka (linje 31 og utover) når en klient kobler seg til? Hvorfor <code>dup2</code> på både 0 og 1?</li>
+              <li>Hvorfor <code>env -i</code>? Og hvorfor må programmet kompileres statisk (kommentaren øverst)?</li>
+            </ol>
+          </div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <p><strong>a)</strong> Oppretter en TCP-socket (<code>socket</code>), tillater gjenbruk av adressen så tjeneren kan startes på nytt med en gang (<code>SO_REUSEADDR</code>), binder den til porten fra kommandolinjen på alle nettverksgrensesnitt (<code>INADDR_ANY</code>, <code>htons</code> gir nettverksbyte-rekkefølge) og begynner å lytte med en kø på 10 ventende forbindelser. Feiler <code>bind</code>, avsluttes programmet.</p>
+              <p><strong>b)</strong> <code>accept</code> blokkerer til en klient kobler seg til og returnerer en ny socket for akkurat den forbindelsen. <code>fork</code> lager en barneprosess, så tjeneren kan ta imot nye klienter mens forespørselen behandles. Barnet kopierer socketen til fildeskriptor 1 (standard utgang) og 0 (standard inngang). Alt skriptet leser, kommer da fra klientens forespørsel, og alt det skriver, går til klienten som HTTP-respons. Forelderen lukker sin kopi av socketen.</p>
+              <p><strong>c)</strong> <code>execlp</code> bytter ut barneprosessen med <code>rest.sh</code>. <code>env -i</code> starter skriptet med et tomt miljø, slik at ingen miljøvariabler fra tjeneren arves. Skriptet lager selv variablene det trenger fra forespørselen. Statisk lenking tar med bibliotekene i selve programfila, så programmet virker i en konteiner som ikke har samme C-bibliotek som maskinen det ble kompilert på (alpine bruker musl, ikke glibc).</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="l2-hode">
+          <header class="task__head">
+            <span class="task__src">L2</span>
+            <span class="task__title">Lese forespørselen</span>
+            <span class="task__tags"><span class="tag">rest.sh 4&#8211;31</span><span class="tag">CRLF</span></span>
+          </header>
+          <div class="task__q">
+            <p>Klienten sender dette til API-et:</p>
+            <pre class="codeblock">PUT /login/ola HTTP/1.1
+Host: localhost:1234
+Content-Type: application/json
+Content-Length: 17
+Cookie: SESJONSID=4f1c…
+
+{"passord":"123"}</pre>
+            <ol>
+              <li>Hvilke verdier får <code>REQUEST_METHOD</code>, <code>REQUEST_URI</code>, <code>SCRIPT_NAME</code>, <code>CONTENT_LENGTH</code> og <code>HTTP_COOKIE</code>?</li>
+              <li>Hvorfor avbrytes løkka med <code>-le 2</code>, og ikke når linja er tom?</li>
+              <li>Hvorfor leses kroppen med <code>dd bs=1 count=$CONTENT_LENGTH</code> (linje 54) og ikke med <code>read</code> eller <code>cat</code>?</li>
+            </ol>
+          </div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <p><strong>a)</strong> <code>PUT</code>, <code>/login/ola</code>, <code>/login/ola</code>, <code>17</code> (bare sifrene, <code>tr -cd '[:digit:]'</code> fjerner <code>\r</code>), og <code>SESJONSID=4f1c…</code>. Linje 26&#8211;28 gjør alle andre hodelinjer om til variabler med prefikset <code>HTTP_</code>, store bokstaver og <code>_</code> for <code>-</code>, slik CGI-standarden gjør. <code>Cookie</code> blir <code>HTTP_COOKIE</code>. Linje 104 plukker ut verdien etter <code>=</code> og tar de 36 tegnene en UUID består av, slik at <code>\r</code> forsvinner.</p>
+              <p><strong>b)</strong> HTTP-linjer avsluttes med <code>\r\n</code>. <code>read</code> fjerner <code>\n</code>, men <code>\r</code> blir igjen, så den «tomme» linja som skiller hode og kropp inneholder ett tegn. <code>echo</code> legger til linjeskift, og <code>wc -c</code> gir 2.</p>
+              <p><strong>c)</strong> Klienten lukker ikke forbindelsen etter kroppen, fordi den venter på svar. <code>cat</code> ville ventet på filslutt for alltid, og <code>read</code> venter på et linjeskift som kroppen ikke trenger å ha. <code>Content-Length</code> sier nøyaktig hvor mange byte som skal leses.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="l3-respons">
+          <header class="task__head">
+            <span class="task__src">L3</span>
+            <span class="task__title">Hodet i responsen</span>
+            <span class="task__tags"><span class="tag">rest.sh 34&#8211;39</span><span class="tag">tom linje</span></span>
+          </header>
+          <div class="task__q">
+            <ol>
+              <li>Hva betyr hver av linjene 34&#8211;39 for nettleseren som mottar dem?</li>
+              <li>Hvorfor kommer <code>printf "\r\n"</code> i hver gren, og ikke rett etter linje 39?</li>
+              <li>Hva ville skjedd hvis <code>printf "\r\n"</code> på linje 87 manglet?</li>
+            </ol>
+          </div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <p><strong>a)</strong> Statuslinje (protokoll, kode 200, OK). <code>Content-Type</code>: kroppen er JSON i UTF-8. <code>Access-Control-Allow-Origin</code>: kode lastet fra <code>http://localhost:8080</code> får lese svaret. <code>-Methods</code>: disse metodene er tillatt fra det opphavet. <code>-Headers</code>: forespørselen kan ha <code>Content-Type</code> (nødvendig for JSON). <code>-Credentials: true</code>: informasjonskapsler kan sendes med og settes.</p>
+              <p><strong>b)</strong> Innloggingsgrenen må legge til <code>Set-cookie</code> i hodet før det avsluttes. Hodet kan derfor ikke avsluttes før man vet hvilken gren som kjøres.</p>
+              <p><strong>c)</strong> Da ville JSON-meldingen blitt lest som en del av hodet. Hodet ville ikke vært avsluttet, så nettleseren ville ikke fått noen gyldig kropp, og meldingen ville ikke blitt vist.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="l4-login">
+          <header class="task__head">
+            <span class="task__src">L4</span>
+            <span class="task__title">Innloggingen trinn for trinn</span>
+            <span class="task__tags"><span class="tag">rest.sh 52&#8211;96</span><span class="tag">mkpasswd</span></span>
+          </header>
+          <div class="task__q">
+            <p>Følg forespørselen fra L2 gjennom linje 52&#8211;96. Hva skjer på hvert trinn, og hva sender tjeneren tilbake når passordet er riktig? Skriv opp hele responsen.</p>
+          </div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <ol type="1">
+                <li>Metoden er PUT, så kroppen leses (linje 54), og feltene hentes ut med <code>jq -r</code>. Bare <code>passord</code> har verdi (<code>123</code>).</li>
+                <li>Passordet er ikke tomt: den lagrede hashen for <code>ola</code> hentes, og saltet plukkes ut som felt 3 mellom <code>$</code>-tegnene (<code>$5$salt$hash</code> eller <code>$y$…</code>). Det innsendte passordet hashes med samme salt (linje 71).</li>
+                <li>Linje 76: ressursen er <code>login</code> og metoden PUT. Den lagrede hashen hentes og sammenlignes med den nye.</li>
+                <li>Like: en ny UUID lages, lagres i <code>sesjonsid</code> for ola, og sendes i <code>Set-cookie</code>. Hodet avsluttes, og en JSON-melding sendes. <code>exit</code>.</li>
+              </ol>
+              <pre class="codeblock">HTTP/1.1 200 OK
+Content-Type: application/json;charset=utf-8
+Access-Control-Allow-Origin: http://localhost:8080
+Access-Control-Allow-Methods: GET,PUT,POST,DELETE
+Access-Control-Allow-Headers: Content-Type
+Access-Control-Allow-Credentials: true
+Set-cookie: SESJONSID=7c0e…; SameSite=Strict; Path=/person/
+
+[{"melding":"Autentisering av ola lyktes"}]</pre>
+              <p>Poenget sensor ser etter: hashingen skjer på tjeneren, passordet lagres aldri, og det lages en ny sesjons-ID ved hver innlogging (som beskytter mot sesjonsfiksering). <code>Path=/person/</code> gjør at nettleseren bare sender kapselen til stier under <code>/person/</code>.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="l5-klient">
+          <header class="task__head">
+            <span class="task__src">L5</span>
+            <span class="task__title">Klienten i nettleseren</span>
+            <span class="task__tags"><span class="tag">db2.js</span><span class="tag">credentials</span></span>
+          </header>
+          <div class="task__q">
+            <ol>
+              <li>Hvor kjøres <code>db2.js</code>, og hvordan kan du begrunne det ut fra koden?</li>
+              <li>Hva gjør <code>credentials:'include'</code>, og hva skjer uten?</li>
+              <li><code>liste()</code> bruker <code>window.location.href</code> i stedet for <code>fetch</code>. Hva ser brukeren, og hvorfor sendes kapselen likevel med?</li>
+              <li>Nettleseren sender en forespørsel før PUT-en i <code>login()</code>. Hvilken, og hvorfor?</li>
+            </ol>
+          </div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <p><strong>a)</strong> I nettleseren. Fila hentes med <code>&lt;script src="db2.js"&gt;</code> i <code>db2.html</code>, funksjonene kalles fra <code>onclick</code>, og den bruker <code>document.querySelector</code> og <code>fetch</code>, som er klientside-funksjoner.</p>
+              <p><strong>b)</strong> API-et har et annet opphav (port 1234) enn siden (port 8080). Uten <code>credentials:'include'</code> sender ikke nettleseren informasjonskapsler til et annet opphav, og den lagrer ikke kapsler fra <code>Set-cookie</code> i svaret. Da blir brukeren aldri innlogget sett fra API-et.</p>
+              <p><strong>c)</strong> Nettleseren navigerer til API-adressen, og JSON-svaret vises som en egen side. Det er en vanlig navigasjon, ikke et skript-kall, så retningslinjen for samme opphav gjelder ikke. Kapselen sendes fordi localhost:8080 og localhost:1234 regnes som samme <em>nettsted</em> (site) i <code>SameSite</code>, siden port ikke teller der.</p>
+              <p><strong>d)</strong> En <code>OPTIONS</code>-forespørsel (preflight). PUT med <code>Content-Type: application/json</code> til et annet opphav er ikke en «enkel» forespørsel, så nettleseren spør først om det er tillatt. <code>rest.sh</code> svarer med <code>Access-Control-Allow-*</code> for alle metoder, så den egentlige PUT-en sendes etterpå.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="l6-svakheter">
+          <header class="task__head">
+            <span class="task__src">L6</span>
+            <span class="task__title">Finn svakhetene</span>
+            <span class="task__tags"><span class="tag">vurder og forbedre</span></span>
+          </header>
+          <div class="task__q">
+            <p>Gå gjennom <code>rest.sh</code> og list opp minst seks sikkerhetssvakheter med linjenummer. Foreslå en forbedring for hver.</p>
+          </div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <ul>
+                <li><strong>66, 78, 108, 127, 133&#8211;135, 142, 149:</strong> SQL-injeksjon. Verdier fra stien, JSON-kroppen og kapselen settes rett inn i SQL. Preparert kommando eller validering.</li>
+                <li><strong>125:</strong> en innlogget bruker kan liste alle brukere, med passordhash. Velg bare nødvendige kolonner, og begrens til egen rad.</li>
+                <li><strong>142, 149:</strong> ingen tilgangskontroll: en innlogget bruker kan endre og slette hvem som helst. Sjekk at <code>$RAD = $BRUKERID</code>.</li>
+                <li><strong>142:</strong> PUT setter <code>passordhash</code> til det innsendte passordet uten hashing. Siden <code>oppdater()</code> ikke sender passord, gir <code>jq -r</code> teksten <code>null</code>, og brukeren kan ikke logge inn igjen. <strong>135:</strong> POST lagrer passordet uhashet.</li>
+                <li><strong>69, 93&#8211;94:</strong> salt og hasher skrives til stderr og havner i loggen.</li>
+                <li><strong>61&#8211;64 (kommentaren):</strong> samme salt for alle brukere.</li>
+                <li><strong>86:</strong> kapselen mangler <code>HttpOnly</code>, <code>Secure</code> og utløpstid. Ingen utlogging, ingen HTTPS.</li>
+                <li><strong>Containerfile:</strong> <code>chmod a+w</code> på databasen, tjeneren kjører som root.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="l7-containerfile">
+          <header class="task__head">
+            <span class="task__src">L7</span>
+            <span class="task__title">Containerfile og compose</span>
+            <span class="task__tags"><span class="tag">lag</span><span class="tag">porter</span></span>
+          </header>
+          <div class="task__q">
+            <ol>
+              <li>Forklar <code>db2/Containerfile</code> linje for linje.</li>
+              <li>Hvorfor kan det være lurt å slå sammen <code>RUN</code>-linjene?</li>
+              <li>Forklar <code>compose.yaml</code>. Hva betyr <code>1234:80</code>, og hvordan når nettleseren de fire tjenestene?</li>
+            </ol>
+          </div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <p><strong>a)</strong> <code>FROM alpine</code>: grunnbildet, en liten Linux-distribusjon. <code>RUN apk add …</code>: installerer sqlite, jq og uuidgen i et nytt lag. Neste <code>RUN</code>: lager tabellen <code>Person</code> i <code>/person.db</code>. Neste: lager én hash av passordet <code>123</code> med fast salt og setter inn tre brukere. <code>RUN chmod a+w</code>: gjør databasen skrivbar for alle. <code>COPY api rest.sh /</code>: kopierer tjeneren og skriptet inn. <code>EXPOSE 80</code>: dokumenterer at konteineren lytter på port 80. <code>CMD /api 80</code>: kommandoen som kjøres når konteineren startes.</p>
+              <p><strong>b)</strong> Hver <code>RUN</code> lager et nytt lag i bildet. Færre lag gir et mindre bilde, kortere overføringstid og raskere oppstart.</p>
+              <p><strong>c)</strong> Fire tjenester, hver bygget fra sin katalog. <code>1234:80</code> kobler port 1234 på verten til port 80 i konteineren. Nettleseren bruker <code>localhost:8080</code> (web), <code>8090</code> (db), <code>8070</code> (app) og <code>1234</code> (db2). Compose lager også et eget nettverk der tjenestene når hverandre på navn, f.eks. <code>http://db/</code> fra <code>app</code>, og bare de oppgitte portene er åpne utenfra.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="prose">
+          <h2>Skriveoppgaver: uten hjelpemidler</h2>
+          <p>Skriv for hånd først. Små syntaksfeil koster lite på eksamen. Det som teller er at koden viser at du forstår hva som skjer, så kommenter det viktige.</p>
+        </article>
+
+        <article class="task" id="s1-cgi-get">
+          <header class="task__head">
+            <span class="task__src">S1</span>
+            <span class="task__title">Skjema og CGI med GET</span>
+            <span class="task__tags"><span class="tag">QUERY_STRING</span></span>
+          </header>
+          <div class="task__q">
+            <p>Skriv et HTML-skjema med ett felt <code>brukerid</code> som sendes med GET til <code>/cgi-bin/finn.cgi</code>, og CGI-skriptet i shell som slår opp brukeren i <code>person.db</code> og returnerer svaret som ren tekst.</p>
+          </div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <pre class="codeblock">&lt;form action='/cgi-bin/finn.cgi' method='get'&gt;
+  &lt;input name='brukerid' type='text'&gt;
+  &lt;input type='submit' value='Finn'&gt;
+&lt;/form&gt;</pre>
+              <pre class="codeblock">#!/bin/sh
+echo "Content-Type: text/plain;charset=utf-8"
+echo                                   # tom linje: slutt på hodet
+
+# QUERY_STRING er f.eks. brukerid=ola (settes av webtjeneren)
+B=$(echo "$QUERY_STRING" | cut -f2 -d=)
+sqlite3 /person.db "SELECT fornavn, etternavn FROM Person WHERE brukerid='$B'"</pre>
+              <p>Viktige poeng: ved GET kommer skjemadataene i URL-en etter <code>?</code>, og webtjeneren legger dem i miljøvariabelen <code>QUERY_STRING</code>. CGI-skriptet skriver bare slutten av hodet. Statuslinja skriver webtjeneren. Utskriften går til klienten. (Nevn gjerne at <code>$B</code> burde valideres på grunn av injeksjon.)</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="s2-cgi-post">
+          <header class="task__head">
+            <span class="task__src">S2</span>
+            <span class="task__title">CGI med POST</span>
+            <span class="task__tags"><span class="tag">CONTENT_LENGTH</span><span class="tag">stdin</span></span>
+          </header>
+          <div class="task__q">
+            <p>Samme skjema, men med <code>method='post'</code> og to felt, <code>brukerid</code> og <code>fornavn</code>. Skriv CGI-skriptet som setter inn en ny rad. Forklar forskjellen fra S1.</p>
+          </div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <pre class="codeblock">#!/bin/sh
+echo "Content-Type: text/plain;charset=utf-8"
+echo
+
+[ "$REQUEST_METHOD" != "POST" ] &amp;&amp; exit
+
+# Kroppen er f.eks. brukerid=ola&amp;fornavn=Ola og leses fra stdin
+KROPP=$(head -c "$CONTENT_LENGTH")
+
+for P in $(echo "$KROPP" | tr '&amp;' ' '); do
+    N=$(echo "$P" | cut -f1 -d=)
+    V=$(echo "$P" | cut -f2 -d=)
+    [ "$N" = "brukerid" ] &amp;&amp; B="$V"
+    [ "$N" = "fornavn"  ] &amp;&amp; F="$V"
+done
+
+sqlite3 /person.db "INSERT INTO Person (brukerid, fornavn) VALUES ('$B', '$F')"
+echo "Lagt inn: $B"</pre>
+              <p>Forskjellen: ved POST ligger dataene i kroppen av forespørselen, ikke i URL-en. Webtjeneren setter <code>CONTENT_LENGTH</code>, og skriptet leser nøyaktig så mange byte fra standard inngang. (Busybox-httpd har en feil der lengden havner i <code>HTTP_CONTENT_LENGTH</code>. Eksemplene i emnet omgår det med <code>CONTENT_LENGTH=$HTTP_CONTENT_LENGTH$CONTENT_LENGTH</code>.)</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="s3-http">
+          <header class="task__head">
+            <span class="task__src">S3</span>
+            <span class="task__title">Rå HTTP-respons</span>
+            <span class="task__tags"><span class="tag">statuslinje</span><span class="tag">\r\n</span></span>
+          </header>
+          <div class="task__q">
+            <p>Skriv det et shellskript startet av en «hjemmelaget» tjener (som <code>api.c</code>) må skrive for å svare <code>Hei</code> som ren tekst. Hva er forskjellen fra et CGI-skript? Skriv også 401-responsen som ber nettleseren om brukernavn og passord.</p>
+          </div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <pre class="codeblock">printf "HTTP/1.1 200 OK\r\n"
+printf "Content-Type: text/plain;charset=utf-8\r\n"
+printf "Content-Length: 4\r\n"
+printf "\r\n"                      # tom linje: slutt på hodet
+printf "Hei\n"</pre>
+              <p>Med en hjemmelaget tjener er stdout koblet rett til socketen, så skriptet må skrive hele responsen selv, inkludert statuslinja. Et CGI-skript skriver bare resten av hodet (minst <code>Content-Type</code>) og den tomme linja. Webtjeneren lager statuslinja.</p>
+              <pre class="codeblock">printf "HTTP/1.1 401 Unauthorized\r\n"
+printf "WWW-Authenticate: Basic realm=\"Innlogging\"\r\n"
+printf "\r\n"</pre>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="s4-fetch">
+          <header class="task__head">
+            <span class="task__src">S4</span>
+            <span class="task__title">fetch med informasjonskapsler</span>
+            <span class="task__tags"><span class="tag">JavaScript</span><span class="tag">credentials</span></span>
+          </header>
+          <div class="task__q">
+            <p>Siden ligger på <code>http://localhost:8080</code>, API-et på <code>http://localhost:1234</code>. Skriv HTML med felt for brukernavn og passord og to knapper, og JavaScript-funksjonene <code>login()</code> (PUT <code>/login/&lt;bruker&gt;</code> med passordet i JSON) og <code>liste()</code> (GET <code>/person/</code>, vis svaret på siden).</p>
+          </div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <pre class="codeblock">&lt;!doctype html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Personer&lt;/title&gt;
+    &lt;script src="klient.js"&gt;&lt;/script&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;input id='bruker'  type='text'     placeholder='brukernavn'&gt;
+    &lt;input id='passord' type='password' placeholder='passord'&gt;
+    &lt;button type="button" onclick='login()'&gt; Logg inn &lt;/button&gt;
+    &lt;button type="button" onclick='liste()'&gt; Liste    &lt;/button&gt;
+    &lt;pre id='svar'&gt;&lt;/pre&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+              <pre class="codeblock">let base = 'http://localhost:1234';
+
+function login() {
+    let bruker  = document.querySelector('#bruker').value;
+    let passord = document.querySelector('#passord').value;
+    fetch( new URL('/login/' + bruker, base), {
+        method:      'put',
+        body:        JSON.stringify( { passord: passord } ),
+        credentials: 'include',                 // ta vare på og send kapsler
+        headers:     { 'Content-Type': 'application/json' } } )
+}
+
+function liste() {
+    fetch( new URL('/person/', base), { credentials: 'include' } )
+        .then( respons =&gt; respons.text() )
+        .then( tekst   =&gt; document.querySelector('#svar').textContent = tekst )
+}</pre>
+              <p>Si gjerne hvorfor: <code>credentials:'include'</code> trengs fordi API-et har et annet opphav. <code>JSON.stringify</code> er tryggere enn å lime sammen strenger slik eksemplene gjør (et <code>"</code> i passordet ødelegger JSON-en). <code>textContent</code> hindrer at svaret tolkes som HTML.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="s5-konteiner">
+          <header class="task__head">
+            <span class="task__src">S5</span>
+            <span class="task__title">Containerfile og compose.yaml</span>
+            <span class="task__tags"><span class="tag">busybox</span><span class="tag">alpine</span><span class="tag">compose</span></span>
+          </header>
+          <div class="task__q">
+            <ol>
+              <li>Skriv en Containerfile for en web-konteiner som leverer <code>index.html</code> og <code>klient.js</code> med busybox-httpd.</li>
+              <li>Skriv en Containerfile for API-konteineren: statisk kompilert tjener <code>api</code>, skriptet <code>rest.sh</code> og databasen <code>person.db</code>, med sqlite, jq og uuidgen.</li>
+              <li>Skriv <code>compose.yaml</code> som starter begge, og kommandoene for å bygge og starte.</li>
+            </ol>
+          </div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <pre class="codeblock">FROM    busybox
+COPY    index.html klient.js /var/www/
+EXPOSE  80
+WORKDIR /var/www
+CMD     httpd -f -vv</pre>
+              <pre class="codeblock">FROM   alpine
+RUN    apk add sqlite jq uuidgen
+COPY   api rest.sh person.db /
+RUN    chmod +x /rest.sh
+EXPOSE 80
+CMD    /api 80</pre>
+              <pre class="codeblock">services:
+  web:
+    build: ./web
+    ports:
+    - 8080:80
+  db:
+    build: ./db
+    ports:
+    - 1234:80</pre>
+              <pre class="codeblock">gcc -static -o db/api db/api.c
+podman-compose build
+podman-compose up -d
+podman-compose down</pre>
+              <p><code>-f</code> holder httpd i forgrunnen. Ellers ville den demonisert seg, hovedprosessen avsluttet, og konteineren stoppet. Uten compose: <code>podman build -t web ./web</code> og <code>podman run -d -p 8080:80 web</code>.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="s6-login">
+          <header class="task__head">
+            <span class="task__src">S6</span>
+            <span class="task__title">Innloggingen i shell</span>
+            <span class="task__tags"><span class="tag">mkpasswd</span><span class="tag">uuidgen</span><span class="tag">Set-Cookie</span></span>
+          </header>
+          <div class="task__q">
+            <p>Skriv fra hukommelsen innloggingsgrenen i et REST-skript (PUT <code>/login/&lt;bruker&gt;</code>, passord i JSON-kroppen) og delen som autentiserer senere forespørsler med kapselen. Forutsett at hodet allerede er lest inn som i <code>rest.sh</code>.</p>
+          </div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <pre class="codeblock">if [ "$TAB" = "login" ] &amp;&amp; [ "$REQUEST_METHOD" = "PUT" ]; then
+    KR=$(dd bs=1 count=$CONTENT_LENGTH status=none)
+    PW=$(echo "$KR" | jq -r '.passord')
+
+    LAGRET=$(sqlite3 /person.db "SELECT passordhash FROM Person WHERE brukerid='$RAD'")
+    SALT=$(echo "$LAGRET" | cut -f3 -d'$')          # $5$SALT$HASH
+    HASHET=$(echo "$PW" | mkpasswd -m SHA-256 -S "$SALT" --stdin)
+
+    if [ -n "$LAGRET" ] &amp;&amp; [ "$HASHET" = "$LAGRET" ]; then
+        SID=$(uuidgen)                                # alltid NY id
+        sqlite3 /person.db "UPDATE Person SET sesjonsid='$SID' WHERE brukerid='$RAD'"
+        printf "Set-Cookie: SESJONSID=$SID; HttpOnly; SameSite=Strict; Max-Age=3600\r\n"
+        printf "\r\n"
+        echo '{"melding":"innlogget"}'
+    else
+        printf "\r\n"
+        echo '{"feilmelding":"feil brukernavn eller passord"}'
+    fi
+    exit
+fi
+
+# Senere forespørsler: hvem er dette?
+SID=$(echo "$HTTP_COOKIE" | cut -f2 -d= | dd bs=1 count=36 status=none)
+BRUKERID=$(sqlite3 /person.db "SELECT brukerid FROM Person WHERE sesjonsid='$SID'")
+if [ -z "$BRUKERID" ]; then
+    printf "\r\n"; echo '{"feilmelding":"Ikke innlogget"}'; exit
+fi</pre>
+              <p>Forklar også: brukeren lages med <code>mkpasswd -m SHA-256 -S &lt;tilfeldig salt&gt; &lt;passord&gt;</code>, og bare hashen lagres. Ved innlogging hashes det innsendte passordet med det lagrede saltet. Like hasher betyr riktig passord. <code>uuidgen</code> ved hver innlogging hindrer sesjonsfiksering. Tilgangskontroll kommer i tillegg: f.eks. <code>[ "$RAD" = "$BRUKERID" ]</code> før PUT og DELETE.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="s7-basic">
+          <header class="task__head">
+            <span class="task__src">S7</span>
+            <span class="task__title">Grunnleggende autentisering (Basic Auth)</span>
+            <span class="task__tags"><span class="tag">Authorization</span><span class="tag">base64</span></span>
+          </header>
+          <div class="task__q">
+            <ol>
+              <li>Forklar utvekslingen mellom nettleser og tjener ved Basic Auth.</li>
+              <li>Skriv shellkoden som leser <code>Authorization</code>-hodet og henter ut navn og passord.</li>
+              <li>Vurder sikkerheten, og sammenlign med innlogging og sesjons-ID i kapsel.</li>
+            </ol>
+          </div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <p><strong>a)</strong> Tjeneren svarer <code>401 Unauthorized</code> med <code>WWW-Authenticate: Basic realm="…"</code>. Nettleseren spør brukeren og sender forespørselen på nytt med <code>Authorization: Basic &lt;base64 av navn:passord&gt;</code>, og sender det samme hodet med hver senere forespørsel til samme område.</p>
+              <pre class="codeblock">while true; do
+    read LINJE
+    if [ $(echo $LINJE | wc -c) -le 2 ]; then break
+    elif [ "$(echo $LINJE | cut -f1 -d:)" = "Authorization" ]; then
+        CRED=$(echo $LINJE | cut -f3 -d' ' | base64 -d -i)   # navn:passord
+        NAVN=$(echo $CRED | cut -f1 -d:)
+        PASS=$(echo $CRED | cut -f2 -d:)
+    fi
+done</pre>
+              <p><strong>c)</strong> Base64 er koding, ikke kryptering: hvem som helst som ser trafikken, kan lese passordet. Krever derfor HTTPS. Passordet sendes med <em>hver</em> forespørsel, så det eksponeres oftere enn ved en sesjons-ID. Det finnes ingen utlogging (nettleseren husker det til den lukkes). Fordel: enkelt, standardisert, ingen tilstand på tjeneren. Med sesjons-ID sendes passordet én gang, og ID-en kan utløpe og trekkes tilbake. Tjeneren må fremdeles lagre passordet som saltet hash, ikke i klartekst som i undervisningseksempelet.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="s8-tilgang">
+          <header class="task__head">
+            <span class="task__src">S8</span>
+            <span class="task__title">Sesjonsfiksering og tilgangskontroll</span>
+            <span class="task__tags"><span class="tag">angrep</span><span class="tag">forklar og vis</span></span>
+          </header>
+          <div class="task__q">
+            <ol>
+              <li>Forklar et sesjonsfikseringsangrep trinn for trinn, og hva tjeneren må gjøre for å hindre det.</li>
+              <li>Forklar forskjellen på autentisering og tilgangskontroll med et eksempel fra <code>rest.sh</code>.</li>
+            </ol>
+          </div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <p><strong>a)</strong> (Etter forelesningsnotatene, uke 34.) Angriperen logger inn med egen bruker og får et berettigelsestegn (sesjons-ID). Angriperen lurer offeret til å logge inn slik at offerets nettleser sender angriperens tegn. Tjenesten autentiserer offeret og knytter tegnet til offerets ID. Angriperen bruker tegnet og blir identifisert som offeret. Det er mulig hvis eksisterende tegn ikke slettes eller byttes ved ny innlogging. Hindres ved alltid å lage en ny, tilfeldig sesjons-ID ved vellykket innlogging og aldri godta en ID klienten foreslår.</p>
+              <p><strong>b)</strong> Autentisering avgjør <em>hvem</em> brukeren er (passord eller sesjons-ID gir <code>BRUKERID</code>, linje 104&#8211;118). Tilgangskontroll avgjør <em>hva</em> brukeren får gjøre. <code>rest.sh</code> har autentisering, men ikke tilgangskontroll: <code>DELETE /person/kari</code> fra innlogget <code>ola</code> sletter kari. Rettelse før endring og sletting:</p>
+              <pre class="codeblock">if [ "$RAD" != "$BRUKERID" ]; then
+    printf "\r\n"; echo '{"feilmelding":"Ingen tilgang"}'; exit
+fi</pre>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="s9-preparert">
+          <header class="task__head">
+            <span class="task__src">S9</span>
+            <span class="task__title">Injeksjon og preparert kommando</span>
+            <span class="task__tags"><span class="tag">SQL-injeksjon</span><span class="tag">sqlite3_prepare_v2</span></span>
+          </header>
+          <div class="task__q">
+            <ol>
+              <li>Vis et angrep mot <code>SELECT … WHERE brukerid='$RAD'</code> der <code>RAD</code> kommer fra URL-en.</li>
+              <li>Skriv et C-program som setter inn en person (navn og nummer fra kommandolinjen) med en preparert kommando, og forklar hvorfor det er trygt.</li>
+            </ol>
+          </div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <p><strong>a)</strong> <code>curl "http://localhost:1234/person/x'OR'1'='1"</code> gir <code>WHERE brukerid='x'OR'1'='1'</code>, som er sann for alle rader, og alle personene returneres. Med <code>;</code> kan hele kommandoer legges til (<code>sqlite3</code>-klienten kjører flere).</p>
+              <pre class="codeblock">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;sqlite3.h&gt;
+
+int main(int argc, char *argv[]) {
+  const char *sql = "INSERT INTO Person(navn, nr) VALUES (?, ?);";
+  sqlite3 *db; sqlite3_stmt *stmt;
+
+  if (argc != 3)                   return 1;
+  if (sqlite3_open("p.db", &amp;db))   return 2;
+  if (sqlite3_prepare_v2(db, sql, -1, &amp;stmt, NULL)) return 3;
+
+  sqlite3_bind_text(stmt, 1, argv[1], -1, SQLITE_TRANSIENT);
+  sqlite3_bind_int (stmt, 2, atoi(argv[2]));
+
+  return sqlite3_step(stmt) != SQLITE_DONE;
+}</pre>
+              <p>SQL-teksten med plassholdere kompileres før verdiene er kjent. Verdiene bindes etterpå som data og kan aldri endre kommandoens struktur. <code>'</code>, <code>;</code> og <code>--</code> i navnet blir bare tegn i navnet.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="s10-cors">
+          <header class="task__head">
+            <span class="task__src">S10</span>
+            <span class="task__title">Samme opphav og CORS</span>
+            <span class="task__tags"><span class="tag">SOP</span><span class="tag">preflight</span><span class="tag">SRI</span></span>
+          </header>
+          <div class="task__q">
+            <ol>
+              <li>Forklar retningslinjen for samme opphav: hva, hvor og hvordan den håndheves.</li>
+              <li>Skriv hodelinjene API-et på port 1234 må sende for at kode fra <code>http://localhost:8080</code> skal kunne gjøre PUT med JSON og informasjonskapsler.</li>
+              <li>Forklar <code>integrity</code>-attributtet (SRI) og når det faktisk hjelper.</li>
+            </ol>
+          </div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <p><strong>a)</strong> Kode lastet fra én webtjener skal ikke kunne samhandle med (lese svar fra) en annen webtjener, med mindre den andre gir tillatelse. Opphav = protokoll + vert + port. Håndheves i de vanlige nettleserne. Tjeneren deklarerer tillatelser i responshodet (CORS), og nettleseren godtar eller avviser. Gjelder ikke curl og andre klienter.</p>
+              <pre class="codeblock">Access-Control-Allow-Origin: http://localhost:8080
+Access-Control-Allow-Methods: GET,PUT,POST,DELETE
+Access-Control-Allow-Headers: Content-Type
+Access-Control-Allow-Credentials: true</pre>
+              <p>Med kapsler kan ikke <code>Allow-Origin</code> være <code>*</code>, den må være det eksakte opphavet. Nettleseren sender først en <code>OPTIONS</code>-forespørsel (preflight) og sjekker disse hodene.</p>
+              <p><strong>c)</strong> <code>integrity="sha384-…"</code> på <code>&lt;script&gt;</code> inneholder hashen av skriptfila. Nettleseren beregner hashen av den nedlastede fila og nekter å kjøre den hvis de ikke er like. Hjelper når skriptet hentes fra en annen kilde enn HTML-fila (CDN eller annen tjener). Kommer begge fra samme tjener, kan en angriper som endrer skriptet også endre hashen (sensorveiledningen 2025&#8211;2026).</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="s11-uten-js">
+          <header class="task__head">
+            <span class="task__src">S11</span>
+            <span class="task__title">Klient uten Javascript i egen konteiner</span>
+            <span class="task__tags"><span class="tag">CGI + curl</span><span class="tag">konte 2025&#8211;2026</span></span>
+          </header>
+          <div class="task__q">
+            <p>Lag en REST-klient som kan brukes fra en nettleser uten Javascript (f.eks. Lynx). Den skal kjøre i en egen konteiner og snakke med API-et i konteineren <code>db</code>. Vis Containerfile, HTML-skjema og CGI-skript.</p>
+          </div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <pre class="codeblock">FROM    alpine
+RUN     apk add busybox-extras curl
+COPY    index.html /var/www/
+COPY    app.cgi    /var/www/cgi-bin/
+EXPOSE  80
+CMD     httpd -f -vv -h /var/www</pre>
+              <pre class="codeblock">&lt;form action='/cgi-bin/app.cgi' method='post'&gt;
+  &lt;input name='brukerid' type='text'&gt;
+  &lt;input name='handling' type='submit' value='Liste'&gt;
+  &lt;input name='handling' type='submit' value='Slett'&gt;
+&lt;/form&gt;</pre>
+              <pre class="codeblock">#!/bin/sh
+echo "Content-Type: text/plain;charset=utf-8"
+echo
+CONTENT_LENGTH=$HTTP_CONTENT_LENGTH$CONTENT_LENGTH     # busybox-feil
+KROPP=$(head -c "$CONTENT_LENGTH")
+for P in $(echo "$KROPP" | tr '&amp;' ' '); do
+    N=$(echo "$P" | cut -f1 -d=); V=$(echo "$P" | cut -f2 -d=)
+    [ "$N" = "brukerid" ] &amp;&amp; B="$V"
+    [ "$N" = "handling" ] &amp;&amp; H="$V"
+done
+[ "$H" = "Liste" ] &amp;&amp; curl -s -X GET    http://db/person/$B
+[ "$H" = "Slett" ] &amp;&amp; curl -s -X DELETE http://db/person/$B</pre>
+              <p>Funksjonaliteten med ord: skjemaet sendes til webtjeneren i klientkonteineren, som oversetter skjemadataene til REST-kall med curl mot API-et (compose-navnet <code>db</code>), og sender svaret tilbake til nettleseren. Retningslinjen for samme opphav spiller ingen rolle her, siden kallet til API-et gjøres av en prosess på tjeneren. Innlogging må da håndteres av CGI-skriptet, som må sende videre sesjons-ID-en (f.eks. <code>curl -H "Cookie: …"</code>).</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="s12-begreper">
+          <header class="task__head">
+            <span class="task__src">S12</span>
+            <span class="task__title">Konteinere, tarball og demonisering</span>
+            <span class="task__tags"><span class="tag">namespaces</span><span class="tag">cgroups</span><span class="tag">chroot</span></span>
+          </header>
+          <div class="task__q">
+            <ol>
+              <li>Hvilke mekanismer i Linux-kjernen gir konteinere, og hvordan bidrar de til sikkerheten?</li>
+              <li>Forklar forskjellen på konteinerbilde og konteiner, og på konteiner og virtuell maskin.</li>
+              <li>Vis hvordan du lager et bilde fra en tarball, og hvorfor det kan være sikrere.</li>
+              <li>Gi oppskriften på demonisering, og hensikten med hvert trinn.</li>
+            </ol>
+          </div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <p><strong>a)</strong> Navnerom (namespaces) gir prosessene sin egen, avgrensede versjon av prosesser, filsystem (mount), nettverk, vertsnavn og bruker-ID-er. cgroups begrenser ressursbruk (minne, CPU, antall prosesser, f.eks. mot fork-bomber). chroot/pivot_root gir egen rot i filtreet. Capabilities deler opp rootrettighetene. Sikkerhet: avgrensning/isolasjon (et innbrudd sprer seg ikke), ressursbegrensning, og liten angrepsflate når bare det nødvendige er med.</p>
+              <p><strong>b)</strong> Et bilde er en passiv mal: filene i lag og kommandoen som skal kjøres. En konteiner er et sett av kjørende, avgrensede prosesser laget fra bildet. En konteiner deler kjerne med verten. En virtuell maskin har egen kjerne på emulert maskinvare, som gir sterkere isolasjon, men er tyngre. Velg VM når du trenger et annet operativsystem eller en annen kjerne, eller sterkere isolasjon.</p>
+              <pre class="codeblock">mkdir -p rot/bin rot/var/www
+cp /bin/busybox rot/bin/                 # statisk lenket
+cp index.html rot/var/www/
+tar -C rot -czf rot.tar.gz .
+podman import -c 'CMD ["/bin/busybox","httpd","-f","-h","/var/www"]' rot.tar.gz minweb
+podman run -d -p 8080:80 minweb</pre>
+              <p>Sikrere fordi bildet bare inneholder det vi selv har lagt i det (liten angrepsflate), og vi slipper å stole på dem som bygger og distribuerer bilder på docker.io. Alternativt <code>FROM scratch</code> + <code>ADD rot.tar /</code>.</p>
+              <p><strong>d)</strong> (Forelesningsnotatene, uke 33.) <code>fork</code>, og forelderen gjør <code>exit</code>: kjører i bakgrunnen og er ikke prosessgruppeleder. <code>setsid</code>: blir leder for en ny sesjon og fri fra kontrollterminalen. Ignorer <code>SIGHUP</code>. <code>fork</code> igjen, og forelderen gjør <code>exit</code>: er ikke lenger sesjonsleder og kan ikke få en ny kontrollterminal. <code>close</code> på alle unødvendige filer. Hensikten er uavhengighet fra terminalen: nyttig for tjenere, ikke for programmer som trenger terminalen, som et skall.</p>
+            </div>
+          </details>
+        </article>
+
+        <nav class="chapter-nav">
+          <a data-dir="prev" href="eksamensanalyse.html"><small>forrige</small>Eksamensanalyse</a>
+          <a data-dir="next" href="proveeksamen.html"><small>neste</small>Prøveeksamen H26</a>
+        </nav>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../../assets/js/main.js?v=52"></script>
+  <script src="../../../assets/js/status.js?v=35"></script>
+  <script src="../../../assets/js/formler.js?v=35"></script>
+  <script src="../../../assets/js/begrep.js?v=2"></script>
+</body>
+</html>

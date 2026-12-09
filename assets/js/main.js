@@ -63,7 +63,7 @@
       id: 'tsd3060', code: 'TSD3060', course: 'TSD3060', kind: 'emne', short: 'Sikre webtjenester',
       name: 'Utvikling av sikre webtjenester',
       desc: 'HTTP-tjenere i C, SQL-injeksjon og autentisering, konteinere, HTML/XML/CSS, CGI, JavaScript og innlogging med sesjoner.',
-      scope: '8 uker, JavaScript og eksamensoversikt',
+      scope: '8 uker, JavaScript, øvingsplan og prøveeksamen',
       href: 'subjects/tsd3060/index.html',
       groups: [
         { label: 'Uker', items: [
@@ -79,7 +79,9 @@
         ] },
         { label: 'Eksamen', items: [
           { title: 'Eksamensoversikt', part: 'Eksamensforberedelse', href: 'subjects/tsd3060/guides/eksamensoversikt.html' },
-          { title: 'Eksamensanalyse', part: 'Eksamensforberedelse', href: 'subjects/tsd3060/guides/eksamensanalyse.html' }
+          { title: 'Eksamensanalyse', part: 'Eksamensforberedelse', href: 'subjects/tsd3060/guides/eksamensanalyse.html' },
+          { title: 'Øvingsplan', meta: '19', tasks: 19, track: 'tasks', part: 'Lese- og skriveoppgaver', href: 'subjects/tsd3060/guides/ovingsplan.html' },
+          { title: 'Prøveeksamen H26', meta: '7', tasks: 7, track: 'tasks', part: 'Prøveeksamen med sensorveiledning', href: 'subjects/tsd3060/guides/proveeksamen.html' }
         ] },
         { label: 'Om emnet', items: [
           { title: 'Emneplan', part: 'Om emnet', href: 'subjects/tsd3060/guides/emneplan.html' },

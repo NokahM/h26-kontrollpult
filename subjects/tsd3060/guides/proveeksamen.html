@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prøveeksamen H26 — TSD3060 · H26</title>
+  <meta name="description" content="Prøveeksamen i TSD3060 laget i forelesers stil: et timelistesystem med to konteinere, kodebeskrivelse, autentisering, tilgangskontroll, injeksjon, opphav, SRI og konteinerbilder fra tarball. Med sensorveiledning.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var t=localStorage.getItem('h26-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=54">
+</head>
+<body class="theme-tsd3060" data-updated="2026-12-09">
+  <div class="app-shell">
+
+    <aside class="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="sidebar__toggle" data-sidebar-toggle aria-label="Vis/skjul sidepanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+        </button>
+        <a class="topbar__back" href="../index.html">TSD3060</a>
+        <div class="topbar__crumb">Prøveeksamen H26</div>
+      </header>
+
+      <main class="content">
+        <header class="page-header">
+          <div class="page-header__eyebrow">TSD3060 eksamensforberedelse</div>
+          <h1>Prøveeksamen H26</h1>
+          <p class="page-header__desc">Et oppgavesett laget i samme form som de ordinære eksamenene 2023&#8211;2026: et lite system i flere filer, listet opp bakerst, og spørsmål med prosentvekt. Sensorveiledningen er skrevet slik foreleser skriver sine.</p>
+          <span class="page-header__status" data-status="active"><i></i>3 timer · ingen hjelpemidler</span>
+        </header>
+
+        <p class="callout"><strong>Dette er ikke en ekte eksamen.</strong> Settet er laget av Claude ut fra de åtte tidligere settene, sensorveiledningene og oppsummeringsforelesningen i uke 45 (som nevner preparert SQL-kommando, sesjonsfikseringsbeskyttelse, tilgangskontroll, integrity-attributt og bilde fra tarball). Systemet er kjørt og testet i en alpine-konteiner, så angrepene i sensorveiledningen virker faktisk.</p>
+
+        <article class="prose">
+          <h2>Slik bruker du settet</h2>
+          <ul>
+            <li>Sett av 3 timer uten avbrudd. Skriv svarene for hånd eller i en tom editor, uten oppslag.</li>
+            <li>Les gjennom kodelistingene bakerst <em>før</em> du begynner å svare. Oppgave 1 er lettere når du har sett alt.</li>
+            <li>Regn omtrent 1,8 minutter per prosentpoeng: oppgave 2 (30 %) får rundt 55 minutter, en oppgave på 10 % rundt 18.</li>
+            <li>Åpne sensorveiledningen først når du er ferdig, og gi deg selv poeng etter den.</li>
+          </ul>
+          <table style="width:100%; margin-top:1rem; border-collapse:collapse; font-size:.9rem;">
+            <thead><tr style="text-align:left; border-bottom:1px solid var(--line)"><th style="padding:.4rem .3rem">Oppgave</th><th style="padding:.4rem .3rem">Vekt</th><th style="padding:.4rem .3rem">Tid</th></tr></thead>
+            <tbody>
+              <tr><td style="padding:.3rem">1 Systemet og filene</td><td>10 %</td><td>18 min</td></tr>
+              <tr><td style="padding:.3rem">2 Kodebeskrivelse</td><td>30 %</td><td>55 min</td></tr>
+              <tr><td style="padding:.3rem">3 Autentisering</td><td>15 %</td><td>27 min</td></tr>
+              <tr><td style="padding:.3rem">4 Ny funksjon og tilgangskontroll</td><td>15 %</td><td>27 min</td></tr>
+              <tr><td style="padding:.3rem">5 Injeksjon</td><td>10 %</td><td>18 min</td></tr>
+              <tr><td style="padding:.3rem">6 Opphav og integritet</td><td>10 %</td><td>18 min</td></tr>
+              <tr><td style="padding:.3rem">7 Konteinerbilder og port 80</td><td>10 %</td><td>17 min</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="prose">
+          <h2>Oppgavesettet</h2>
+          <p>Spørsmålene i oppgavesettet tar utgangspunkt i et eksempel som består av kode. Koden utgjør et system. Den er organisert i flere filer samlet i samme katalog. Opplisting av filenes innhold finner du bakerst i dette oppgavesettet.</p>
+        </article>
+
+        <article class="task" id="pe-system">
+          <header class="task__head">
+            <span class="task__src">1 · 10 %</span>
+            <span class="task__title">Systemet og dets komponenter (filer)</span>
+            <span class="task__tags"><span class="tag">filroller</span><span class="tag">begrunnelse</span></span>
+          </header>
+          <div class="task__q">
+            <p>Forklar hvordan filene sammen danner et system.</p>
+            <p>Det forventes en kort forklaring av hvilken rolle/hensikt hver av filene har i systemet som helhet, og hvordan de bidrar til helheten. Systemets funksjonalitet som helhet skal også beskrives.</p>
+            <p>Begrunn hvordan du kommer frem til svarene.</p>
+          </div>
+          <details class="sol">
+            <summary>Sensorveiledning</summary>
+            <div class="sol__body">
+              <p>Oppgaven er todelt: forklaring og begrunnelse. Siden det ikke er oppgitt noen vekting mellom disse, vektes de likt (5 % + 5 %). Uten begrunnelse gis høyst halv uttelling.</p>
+              <p><strong>Systemet som helhet.</strong> Et system for timeføring. Ansatte logger inn med brukernavn og passord og kan deretter registrere, liste og slette egne arbeidstimer. Data lagres i en SQLite-database. Systemet består av to konteinere som utgjør baksiden: én leverer filene til det webbaserte brukergrensesnittet, den andre gir et REST-API mot databasen. Brukerens nettleser utgjør fremsiden. API-et kan også brukes direkte, f.eks. med curl.</p>
+              <ul>
+                <li><code>s.sh</code> &#8212; shellskript (shebang) som stopper systemet, kompilerer tjeneren, oppretter databasen med to brukere, lager et rotfilsystem som tarball og bygger og starter konteinerne. Det hører til utviklingsfasen, ikke til driften. Begrunnelse: kompilering og <code>rm -f</code> av databasen er ikke noe man gjør i et system i drift.</li>
+                <li><code>compose.yaml</code> &#8212; styrer bygging, oppstart og nedkjøring av de to tjenestene <code>web</code> og <code>api</code>, og kobler vertens port 8080 og 1234 til port 80 i hver konteiner. Begrunnelse: standard filnavn og innhold for (podman-)compose, og <code>s.sh</code> kaller <code>podman-compose</code>.</li>
+                <li><code>web/Containerfile</code> &#8212; oppskrift på bildet for web-konteineren. Bygges fra et tomt bilde (<code>scratch</code>) med innholdet i <code>rot.tar</code>, og starter busybox sin webtjener.</li>
+                <li><code>web/index.html</code> &#8212; leveres av web-konteineren til nettleseren og utgjør brukergrensesnittet (felt og knapper). Behandles i nettleseren.</li>
+                <li><code>web/timer.js</code> &#8212; funksjonene som knappene i <code>index.html</code> kaller (<code>onclick</code>). Gjør REST-kall med <code>fetch</code> mot API-et. Kjøres i nettleseren, noe vi ser av <code>document.querySelector</code> og at fila hentes med <code>&lt;script src&gt;</code>.</li>
+                <li><code>api/Containerfile</code> &#8212; oppskrift på bildet for API-konteineren (alpine + sqlite, jq, uuidgen + tjener, skript og database).</li>
+                <li><code>api/api.c</code> &#8212; kildekode til en enkel webtjener som tar imot forbindelser og lar en ny prosess (<code>api.sh</code>) håndtere hver forespørsel. Kompileres statisk i <code>s.sh</code> og startes med <code>CMD /api</code>.</li>
+                <li><code>api/api.sh</code> &#8212; selve REST-API-et: tolker HTTP-forespørselen, sjekker innlogging og gjør SQL mot <code>timer.db</code>.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="pe-kode">
+          <header class="task__head">
+            <span class="task__src">2 · 30 %</span>
+            <span class="task__title">Kodebeskrivelse</span>
+            <span class="task__tags"><span class="tag">api.c</span><span class="tag">api.sh</span><span class="tag">timer.js</span></span>
+          </header>
+          <div class="task__q">
+            <p>Gi en detaljert beskrivelse av koden i filene <code>api/api.c</code>, <code>api/api.sh</code> og <code>web/timer.js</code> &#8212; med hensyn til hva som skjer både på tjener og klient når koden kjøres i systemet.</p>
+            <p>Selv om det ikke er nødvendig med en detaljert forklaring linje for linje, bør alle deler av koden forklares.</p>
+            <p>Forklar også hva som skjer når nettleseren sender en forespørsel med metoden <code>OPTIONS</code> til API-et.</p>
+          </div>
+          <details class="sol">
+            <summary>Sensorveiledning</summary>
+            <div class="sol__body">
+              <p>Alle detaljer som er vesentlige for systemets funksjon bør være forklart. Forklaringen bør vise forståelse for sammenhengen koden kjøres i, og for helheten i systemet. Når det leses fra standard inngang, bør det komme frem at det leses fra klientens forespørsel, og når det skrives til standard utgang, at det havner i HTTP-responsen til klienten. Effekten utskriftene har hos mottakeren, f.eks. nettleseren, bør også komme frem.</p>
+
+              <h4>api/api.c (tjeneren i API-konteineren)</h4>
+              <ul>
+                <li>Linje 11&#8211;18: oppretter en TCP-socket, tillater gjenbruk av adressen, binder den til port 80 på alle grensesnitt (<code>INADDR_ANY</code>) og lytter med kø på 10.</li>
+                <li>Linje 16: <code>SIGCHLD</code> ignoreres, slik at avsluttede barneprosesser ikke blir zombier.</li>
+                <li>Linje 19&#8211;26: evig løkke. <code>accept</code> venter på en klient og gir en ny socket. <code>fork</code> lager en barneprosess per forespørsel. Barnet kobler socketen til standard utgang og inngang med <code>dup2</code> og bytter seg ut med <code>/api.sh</code> via <code>env -i</code> (tomt miljø, ingen arvede miljøvariabler). Forelderen lukker sin kopi av socketen og venter på neste klient.</li>
+              </ul>
+
+              <h4>api/api.sh (REST-API-et)</h4>
+              <ul>
+                <li>Linje 2&#8211;5: leser første linje i forespørselen fra stdin (= socketen), f.eks. <code>PUT /login/tux HTTP/1.1</code>, og plukker ut metode, URI og sti uten spørrestreng.</li>
+                <li>Linje 7&#8211;16: leser resten av HTTP-hodet linje for linje til den tomme linjen (bare <code>\r</code>, dvs. høyst 2 tegn med linjeskift). Tar vare på <code>Content-Length</code> (bare sifrene) og verdien i <code>Cookie</code> (det etter <code>=</code>, uten <code>\r</code>).</li>
+                <li>Linje 18&#8211;23: skriver statuslinje og hodelinjer til stdout, altså til klienten. <code>Content-Type</code> sier at kroppen er ren tekst. <code>Access-Control-Allow-*</code> gir nettleseren tillatelse til at kode fra <code>http://localhost:8080</code> får bruke API-et, med metodene GET/PUT/POST/DELETE, hodet <code>Content-Type</code> og informasjonskapsler.</li>
+                <li>Linje 25&#8211;26: deler stien, f.eks. <code>/timer/3</code> gir ressurs <code>timer</code> og id <code>3</code>.</li>
+                <li>Linje 28&#8211;30: leser nøyaktig <code>Content-Length</code> byte av kroppen med <code>dd</code>. Det må gjøres slik fordi forbindelsen ikke lukkes etter kroppen, og kroppen ikke trenger å slutte med linjeskift.</li>
+                <li>Linje 32&#8211;48 (innlogging): henter passordet fra JSON-kroppen med <code>jq</code>, slår opp lagret hash, plukker ut saltet (felt 3 mellom <code>$</code>-tegnene) og hasher det innsendte passordet med samme salt. Er hashene like, lagres en sesjons-ID i databasen og sendes til klienten med <code>Set-Cookie</code>. <code>\r\n\r\n</code> avslutter både cookie-linja og hodet. Nettleseren lagrer kapselen og sender den med senere forespørsler. Ved feil sendes bare tom linje og en feilmelding. <code>exit</code> avslutter prosessen, og dermed lukkes forbindelsen.</li>
+                <li>Linje 50&#8211;56: autentisering av alle andre forespørsler: brukeren slås opp ut fra sesjons-ID-en i kapselen. Finnes ingen, eller ressursen ikke er <code>timer</code>, avsluttes hodet og det sendes en feilmelding.</li>
+                <li>Linje 58: tom linje avslutter HTTP-hodet. Det som skrives etterpå, er kroppen i responsen.</li>
+                <li>Linje 60&#8211;72: GET lister brukerens egne timer, POST setter inn en ny rad for den innloggede brukeren med dato og timer fra JSON-kroppen, DELETE sletter raden med nummer <code>ID</code>. Utskriften fra <code>sqlite3</code> og meldingene går rett til klienten.</li>
+              </ul>
+
+              <h4>web/timer.js (i nettleseren)</h4>
+              <ul>
+                <li>Linje 1: adressen til API-et, som har et annet opphav (port 1234) enn siden (port 8080).</li>
+                <li>Linje 3&#8211;5: <code>vis</code> leser kroppen i responsen som tekst og setter den inn i <code>&lt;pre id='svar'&gt;</code> med <code>textContent</code>, slik at teksten ikke tolkes som HTML.</li>
+                <li>Linje 7&#8211;15: henter verdiene fra feltene og sender <code>PUT /login/&lt;brukerid&gt;</code> med passordet i en JSON-kropp. <code>credentials:'include'</code> gjør at nettleseren tar vare på kapselen fra <code>Set-Cookie</code> selv om API-et har et annet opphav, og sender den med senere kall.</li>
+                <li>Linje 17&#8211;25: POST til <code>/timer/</code> med dato og timer i JSON. Linje 27&#8211;29: GET av egne timer. Linje 31&#8211;35: DELETE av <code>/timer/&lt;nr&gt;</code>.</li>
+                <li><code>fetch</code> er asynkron og returnerer et løfte (promise). <code>.then(vis)</code> kjøres når svaret har kommet.</li>
+              </ul>
+
+              <h4>OPTIONS</h4>
+              <p>PUT, DELETE og POST med <code>Content-Type: application/json</code> til et annet opphav er ikke «enkle» forespørsler. Nettleseren sender derfor først en forhåndsforespørsel (preflight) med <code>OPTIONS</code>. <code>api.sh</code> har ingen egen gren for OPTIONS, men linje 18&#8211;23 skrives ut for alle forespørsler, så responsen er <code>200 OK</code> med <code>Access-Control-Allow-*</code>. Teksten «Ikke innlogget» i kroppen ignoreres. Nettleseren ser at opphav, metode og hode er tillatt, og sender den egentlige forespørselen.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="pe-aut">
+          <header class="task__head">
+            <span class="task__src">3 · 15 %</span>
+            <span class="task__title">Autentisering</span>
+            <span class="task__tags"><span class="tag">sesjonsfiksering</span><span class="tag">hash og salt</span></span>
+          </header>
+          <div class="task__q">
+            <ol>
+              <li>(5 %) Gi en vurdering av autentiseringsmekanismen i systemet (linjene 32&#8211;56 i <code>api/api.sh</code> og linjene 17&#8211;18 i <code>s.sh</code>).</li>
+              <li>(6 %) Linje 39 i <code>api/api.sh</code> gjør systemet sårbart for en kjent angrepstype. Hvilken? Forklar hvordan et angrep kunne foregått, og vis hvordan linjen bør endres.</li>
+              <li>(4 %) Foreslå to andre forbedringer. Begrunn svaret.</li>
+            </ol>
+          </div>
+          <details class="sol">
+            <summary>Sensorveiledning</summary>
+            <div class="sol__body">
+              <p><strong>a) Vurdering.</strong> Det som er god praksis: passordene lagres som saltet hash, ikke i klartekst. Innsendt passord hashes på tjeneren og sammenlignes med den lagrede hashen. Etter vellykket innlogging brukes en sesjons-ID i en informasjonskapsel i stedet for navn og passord, og kapselen har <code>SameSite=Strict</code>. Feilmeldingen røper ikke om det var brukernavnet eller passordet som var feil.</p>
+              <p>Svakheter som bør nevnes:</p>
+              <ul>
+                <li>Begge brukerne har samme salt og samme passord (s.sh linje 17&#8211;18), og dermed identisk hash. Den som ser databasen, ser at de har samme passord. Saltet skal være tilfeldig og unikt per bruker.</li>
+                <li>Alt går over HTTP, så passord og sesjons-ID kan avlyttes.</li>
+                <li>Sesjonen har ingen utløpstid, og det finnes ingen utlogging.</li>
+                <li>Sesjons-ID-en slås opp i SQL uten beskyttelse (se oppgave 5).</li>
+              </ul>
+              <p><strong>b) Sesjonsfiksering.</strong> <code>${COOKIE:-$(uuidgen)}</code> betyr: bruk sesjons-ID-en klienten sendte, og lag en ny bare hvis den ikke sendte noen. Tjeneren godtar altså en sesjons-ID som angriperen kan ha valgt:</p>
+              <ol type="1">
+                <li>Angriperen bestemmer en verdi, f.eks. <code>angriper123</code>, eller logger inn selv og får en gyldig ID.</li>
+                <li>Angriperen får offerets nettleser til å sende <code>Cookie: SID=angriper123</code> når offeret logger inn (f.eks. via en delt maskin eller et skript som setter kapselen).</li>
+                <li>Offeret logger inn. Linje 40 knytter <code>angriper123</code> til offerets bruker.</li>
+                <li>Angriperen sender sine forespørsler med samme kapsel og blir identifisert som offeret.</li>
+              </ol>
+              <p>Testet: <code>PUT /login/kari</code> med <code>Cookie: SID=angriper123</code> gir <code>Set-Cookie: SID=angriper123</code>, og databasen får <code>kari|angriper123</code>.</p>
+              <p>Rettelse: lag alltid en ny ID ved vellykket innlogging, slik eksempelet fra undervisningen gjør:</p>
+              <pre class="codeblock">        SESJONSID=$(uuidgen)</pre>
+              <p><strong>c) Andre forbedringer</strong> (to godt begrunnede gir full uttelling):</p>
+              <ul>
+                <li>HTTPS, slik at passord og kapsel ikke går i klartekst.</li>
+                <li>Unikt, tilfeldig salt per bruker, og gjerne en treg hashfunksjon (f.eks. yescrypt eller bcrypt) som gjør gjetting dyrere.</li>
+                <li>Utløpstid på sesjonen (<code>Max-Age</code> i kapselen, og et tidsstempel i databasen som tjeneren sjekker), og en utlogging som sletter sesjons-ID-en.</li>
+                <li><code>HttpOnly</code> og <code>Secure</code> på kapselen.</li>
+                <li>Begrensning av antall innloggingsforsøk.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="pe-endre">
+          <header class="task__head">
+            <span class="task__src">4 · 15 %</span>
+            <span class="task__title">Funksjon for endring av timeføring</span>
+            <span class="task__tags"><span class="tag">skriv kode</span><span class="tag">tilgangskontroll</span></span>
+          </header>
+          <div class="task__q">
+            <p>Systemet skal utvides slik at en innlogget ansatt kan endre antall timer i en av sine egne timeføringer &#8212; men ikke i andres.</p>
+            <ol>
+              <li>(11 %) Vis konkret hvilke endringer du ville gjort i <code>web/index.html</code>, <code>web/timer.js</code> og <code>api/api.sh</code>. La svaret ditt være mest mulig konkret og detaljert.</li>
+              <li>(4 %) Har den eksisterende koden en tilsvarende svakhet? Forklar og vis hvordan den kan rettes.</li>
+            </ol>
+          </div>
+          <details class="sol">
+            <summary>Sensorveiledning</summary>
+            <div class="sol__body">
+              <p>Her er det mange mulige svar. Det er viktig at svaret omtaler kode i alle tre filene, og at tilgangskontrollen skjer på tjeneren. En sjekk i Javascript gir ingen sikkerhet, siden API-et kan kalles direkte med f.eks. curl.</p>
+              <p><strong>web/index.html</strong> &#8212; en ny knapp (feltene <code>nr</code> og <code>timer</code> finnes fra før):</p>
+              <pre class="codeblock">&lt;button type="button" onclick='endre()'&gt; Endre &lt;/button&gt;</pre>
+              <p><strong>web/timer.js</strong> &#8212; en ny funksjon som sender PUT til den aktuelle raden:</p>
+              <pre class="codeblock">function endre() {
+    let nr    = document.querySelector('#nr').value;
+    let timer = document.querySelector('#timer').value;
+    fetch( new URL('/timer/' + nr, base), {
+        method:      'put',
+        body:        '{"timer":"' + timer + '"}',
+        credentials: 'include',
+        headers:     {'Content-Type': 'application/json'} } ).then( vis )
+}</pre>
+              <p><strong>api/api.sh</strong> &#8212; en ny gren før <code>fi</code> på linje 72. Tilgangskontrollen ligger i <code>AND brukerid='$BRUKER'</code>: raden endres bare hvis den tilhører den innloggede brukeren. <code>BRUKER</code> kommer fra sesjonen, ikke fra klienten:</p>
+              <pre class="codeblock">elif [ "$REQUEST_METHOD" = "PUT" ]; then
+    TIMER=$(echo "$KROPP" | jq -r '.timer')
+    sqlite3 /timer.db "UPDATE Timer SET timer=$TIMER WHERE nr=$ID AND brukerid='$BRUKER'"
+    echo "Endret"</pre>
+              <p>Det er verdt å merke seg at <code>PUT</code> allerede er tillatt i <code>Access-Control-Allow-Methods</code> (linje 21), så CORS-hodene trenger ingen endring. En god besvarelse kontrollerer også at <code>ID</code> og <code>TIMER</code> er tall (se oppgave 5), f.eks.:</p>
+              <pre class="codeblock">case "$ID$TIMER" in *[!0-9]*|'') echo "Ugyldig"; exit;; esac</pre>
+              <p><strong>b)</strong> Ja. Sletting på linje 70 sjekker ikke hvem raden tilhører. Enhver innlogget bruker kan slette andres timer (testet: tux sletter karis rad nr. 2). Rettelse:</p>
+              <pre class="codeblock">    sqlite3 /timer.db "DELETE FROM Timer WHERE nr=$ID AND brukerid='$BRUKER'"</pre>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="pe-inj">
+          <header class="task__head">
+            <span class="task__src">5 · 10 %</span>
+            <span class="task__title">Injeksjon</span>
+            <span class="task__tags"><span class="tag">SQL-injeksjon</span><span class="tag">preparert kommando</span></span>
+          </header>
+          <div class="task__q">
+            <p>Linjene 50, 66 og 70 i <code>api/api.sh</code> setter verdier fra HTTP-forespørselen inn i SQL-kommandoer.</p>
+            <ol>
+              <li>(5 %) Vis med et konkret eksempel hvordan en angriper kan utnytte én av disse linjene. Forklar hva som skjer.</li>
+              <li>(5 %) Forklar hvordan forhåndspreparerte (parametriserte) SQL-kommandoer hindrer slike angrep, og vis med et eksempel.</li>
+            </ol>
+          </div>
+          <details class="sol">
+            <summary>Sensorveiledning</summary>
+            <div class="sol__body">
+              <p><strong>a)</strong> Ett godt forklart eksempel gir full uttelling. Alle tre er testet:</p>
+              <p><em>Linje 50, innlogging uten passord.</em> Kapselen settes inn i <code>WHERE sesjonsid='$COOKIE'</code>. Linje 14 kutter verdien ved mellomrom og <code>=</code>, men SQLite godtar <code>/**/</code> som mellomrom og <code>LIKE</code> i stedet for <code>=</code>:</p>
+              <pre class="codeblock">curl -H "Cookie: SID='OR/**/brukerid/**/LIKE/**/'kari" http://localhost:1234/timer/</pre>
+              <p>SQL-en blir <code>... WHERE sesjonsid=''OR/**/brukerid/**/LIKE/**/'kari'</code>, som er sann for kari. Angriperen får karis timer uten å kjenne passordet hennes.</p>
+              <p><em>Linje 66.</em> <code>$TIMER</code> står uten anførselstegn. Med kroppen <code>{"dato":"x","timer":"1);DELETE FROM Timer;--"}</code> blir SQL-en <code>... VALUES ('tux', 'x', 1);DELETE FROM Timer;--)</code>, og <code>sqlite3</code> kjører begge kommandoene. Hele tabellen slettes.</p>
+              <p><em>Linje 70.</em> <code>DELETE /timer/nr</code> gir <code>WHERE nr=nr</code>, som er sann for alle rader.</p>
+              <p>Det bør komme frem at angrepene gjøres med curl eller tilsvarende, der retningslinjen for samme opphav ikke gjelder.</p>
+              <p><strong>b)</strong> Med en preparert kommando sendes SQL-teksten med plassholdere (<code>?</code>) til databasen og kompileres <em>før</em> verdiene settes inn. Verdiene bindes etterpå som rene data og tolkes aldri som SQL, så <code>'</code>, <code>;</code> og <code>--</code> i dem har ingen virkning. Eksempel i C, slik vi så i undervisningen:</p>
+              <pre class="codeblock">const char *sql = "SELECT brukerid FROM Ansatt WHERE sesjonsid = ?;";
+sqlite3_prepare_v2(db, sql, -1, &amp;stmt, NULL);
+sqlite3_bind_text (stmt, 1, cookie, -1, SQLITE_TRANSIENT);
+if (sqlite3_step(stmt) == SQLITE_ROW)
+    printf("%s\n", sqlite3_column_text(stmt, 0));</pre>
+              <p>Validering av inndata (f.eks. at <code>ID</code> bare består av sifre, eller at kapselen har UUID-format) gir også poeng, men er ikke like sikkert som parametrisering.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="pe-opphav">
+          <header class="task__head">
+            <span class="task__src">6 · 10 %</span>
+            <span class="task__title">Opphav og integritet</span>
+            <span class="task__tags"><span class="tag">SOP/CORS</span><span class="tag">SRI</span></span>
+          </header>
+          <div class="task__q">
+            <ol>
+              <li>(5 %) Forklar hvordan retningslinjen om samme opphav (same-origin policy) fungerer, og vurder hvilken rolle linjene 20&#8211;23 i <code>api/api.sh</code> spiller for sikkerheten i det foreliggende systemet.</li>
+              <li>(5 %) <code>script</code>-elementet i <code>web/index.html</code> har attributtet <code>integrity</code>. Forklar hvordan dette virker, vurder om det bidrar til sikkerheten i dette systemet, og foreslå en endring som ville økt effekten.</li>
+            </ol>
+          </div>
+          <details class="sol">
+            <summary>Sensorveiledning</summary>
+            <div class="sol__body">
+              <p><strong>a)</strong> Retningslinjen er implementert i vanlige nettlesere. Kode lastet fra ett opphav skal ikke kunne lese svar fra et annet opphav, med mindre det andre opphavet eksplisitt tillater det. Opphavet er kombinasjonen av protokoll, vert og port. Kontrollen gjøres i nettleseren, mens tjeneren deklarerer tillatelser i HTTP-hodet (CORS).</p>
+              <p>Her kommer koden fra <code>http://localhost:8080</code> (web), mens kallene går til <code>http://localhost:1234</code> (api): samme vert, ulik port, altså ulikt opphav. Linje 20&#8211;23 gir unntaket: bare <code>http://localhost:8080</code> tillates, med de fire metodene, hodet <code>Content-Type</code> og informasjonskapsler (<code>Allow-Credentials: true</code>, som er nødvendig fordi <code>timer.js</code> bruker <code>credentials:'include'</code>). Uten disse linjene ville nettleseren forkastet svarene. Med dem kan skript fra andre nettsteder ikke bruke API-et via en innlogget brukers nettleser. Sammen med <code>SameSite=Strict</code> begrenser det angrep der offerets nettleser lures til å sende forespørsler.</p>
+              <p>Det bør komme frem at retningslinjen ikke beskytter mot andre klienter enn nettlesere. Angrepene i oppgave 5 gjøres med curl og påvirkes ikke.</p>
+              <p><strong>b)</strong> <code>integrity</code> inneholder en hash (her SHA-384) av <code>timer.js</code>. Nettleseren beregner hashen av fila den laster ned og nekter å kjøre den hvis hashene ikke er like. Slik oppdages en endret skriptfil.</p>
+              <p>I dette systemet har <code>index.html</code> og <code>timer.js</code> samme opphav: begge ligger i <code>rot.tar</code> og leveres av samme konteiner. En angriper som kan endre <code>timer.js</code> (kompromittert konteiner eller manipulert forbindelse over HTTP), kan like gjerne endre hashen i <code>index.html</code>. Tiltaket gir derfor liten sikkerhet her.</p>
+              <p>Effekten øker hvis skriptet hentes fra et annet sted enn HTML-fila, f.eks. en annen konteiner eller et CDN, mens <code>index.html</code> leveres fra en kilde vi stoler mer på og over HTTPS. Da kan en kompromittert skriptkilde ikke endre hashen. (Bonus: for skript fra et annet opphav krever SRI også <code>crossorigin</code> og CORS.)</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="pe-bilder">
+          <header class="task__head">
+            <span class="task__src">7 · 10 %</span>
+            <span class="task__title">Konteinerbilder og port 80</span>
+            <span class="task__tags"><span class="tag">scratch og tarball</span><span class="tag">angrepsflate</span><span class="tag">port 80</span></span>
+          </header>
+          <div class="task__q">
+            <ol>
+              <li>(4 %) Hvilke grunnbilder brukes i systemet? Forklar hvordan bildet til web-konteineren lages (linjene 20&#8211;23 i <code>s.sh</code> og <code>web/Containerfile</code>), og hvorfor <code>CMD</code> er skrevet ulikt i de to Containerfile-ene.</li>
+              <li>(3 %) Gi en vurdering av sikkerheten ved de to måtene bildene er laget på.</li>
+              <li>(3 %) Tjeneren i <code>api/api.c</code> lytter på port 80. Vurder om det er et sikkerhetsproblem her.</li>
+            </ol>
+          </div>
+          <details class="sol">
+            <summary>Sensorveiledning</summary>
+            <div class="sol__body">
+              <p><strong>a)</strong> Web-konteineren bygges fra <code>scratch</code>, et tomt bilde. API-konteineren bygges fra <code>alpine</code>. <code>s.sh</code> lager en katalog <code>rot/</code> med en statisk lenket busybox og de to web-filene, og pakker den i <code>rot.tar</code>. <code>ADD rot.tar /</code> pakker tarballen ut i rota på bildet. Det ferdige filsystemet består dermed bare av busybox, <code>index.html</code> og <code>timer.js</code>. (Samme resultat kunne vært oppnådd med <code>podman import web/rot.tar</code>, som vi gjorde i undervisningen.)</p>
+              <p><code>CMD /api</code> (skallform) kjøres som <code>/bin/sh -c /api</code>, og alpine har et skall. I web-bildet finnes ingen <code>/bin/sh</code>, så kommandoen må gis i exec-form (JSON-liste) og kjøres direkte.</p>
+              <p><strong>b)</strong> Vurderinger med gode begrunnelser gir uttelling. I emnet er det lagt vekt på angrepsflate og tillit til leverandør:</p>
+              <ul>
+                <li>Web-bildet er minimalt: ingen pakkebehandler, intet skall, bare det som trengs. Det gir liten angrepsflate, og vi trenger ikke stole på et bilde fra docker.io, bare på busybox fra vår egen distribusjon.</li>
+                <li>API-bildet baseres på alpine fra docker.io og pakker fra alpines pakkebrønn. Alpine er lite, men vi må stole på dem som setter det sammen og distribuerer det, og bildet inneholder mer enn tjenesten trenger (skall, <code>apk</code>).</li>
+                <li>Forslag: bygg også API-bildet fra eget rotfilsystem med bare de nødvendige programmene. Dessuten er <code>chmod a+w /timer.db</code> unødvendig vidt.</li>
+              </ul>
+              <p><strong>c)</strong> Portnumre under 1024 er på Linux forbeholdt root, og en webtjener er spesielt utsatt for angrep og bør ikke kjøre med mange rettigheter. <code>api.c</code> binder seg til port 80 og gir aldri fra seg rettighetene, så både tjeneren og <code>api.sh</code> kjører som root i konteineren. Vanlig løsning: start som root, bind porten, og bytt deretter til en uprivilegert bruker (<code>setgid</code>/<code>setuid</code>). Alternativt lytte på en høy port og la compose koble 1234 dit.</p>
+              <p>Problemet er mindre når tjeneren kjører i en konteiner som ikke inneholder andre programmer, og root i konteineren tilsvarer en uprivilegert bruker på vertssystemet (rotløs podman). Her inneholder API-bildet likevel et helt alpine-system, så det bør nevnes.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="prose" id="kodelistinger">
+          <h2>Kodelistinger</h2>
+          <h3><code>s.sh</code></h3>
+          <pre class="codeblock"> 1: #!/bin/sh
+ 2: podman-compose down -t0
+ 3: 
+ 4: gcc -static -o api/api api/api.c
+ 5: 
+ 6: rm -f api/timer.db
+ 7: echo "CREATE TABLE Ansatt (                  \
+ 8:   brukerid    VARCHAR(50) PRIMARY KEY,      \
+ 9:   passordhash VARCHAR(107),                 \
+10:   sesjonsid   VARCHAR(36));                 \
+11: CREATE TABLE Timer (                        \
+12:   nr          INTEGER PRIMARY KEY,          \
+13:   brukerid    VARCHAR(50),                  \
+14:   dato        VARCHAR(10),                  \
+15:   timer       INTEGER)" | sqlite3 api/timer.db
+16: 
+17: HA=$( mkpasswd -m SHA-256 -S abcdefgh 2468 )
+18: sqlite3 api/timer.db "INSERT INTO Ansatt VALUES ('tux','$HA',NULL),('kari','$HA',NULL)"
+19: 
+20: mkdir -p rot/bin rot/var/www
+21: cp /bin/busybox rot/bin/          # statisk lenket busybox
+22: cp web/index.html web/timer.js rot/var/www/
+23: tar -C rot -cf web/rot.tar .
+24: 
+25: podman-compose build
+26: podman-compose up -d</pre>
+          <h3><code>compose.yaml</code></h3>
+          <pre class="codeblock">1: services:
+2:   web:
+3:     build: ./web
+4:     ports:
+5:     - 8080:80
+6:   api:
+7:     build: ./api
+8:     ports:
+9:     - 1234:80</pre>
+          <h3><code>web/Containerfile</code></h3>
+          <pre class="codeblock">1: FROM   scratch
+2: ADD    rot.tar /
+3: EXPOSE 80
+4: CMD    ["/bin/busybox", "httpd", "-f", "-vv", "-h", "/var/www"]</pre>
+          <h3><code>web/index.html</code></h3>
+          <pre class="codeblock"> 1: &lt;!doctype html&gt;
+ 2: &lt;html&gt;
+ 3:   &lt;head&gt;
+ 4:     &lt;meta charset="utf-8"&gt;
+ 5:     &lt;title&gt;Timeliste&lt;/title&gt;
+ 6:     &lt;script src="timer.js"
+ 7:             integrity="sha384-nVaM21hPbDRZ5yIlEpKRvp8yG5W7RfEgj6+cy2rjCMhUoH8Gdof8Qsa9vrs9torJ"&gt;
+ 8:     &lt;/script&gt;
+ 9:   &lt;/head&gt;
+10:   &lt;body&gt;
+11:     &lt;input id='brukerid' type='text'     placeholder='brukernavn'&gt;
+12:     &lt;input id='passord'  type='password' placeholder='passord'&gt;
+13:     &lt;button type="button" onclick='login()'&gt;     Logg inn  &lt;/button&gt;
+14:     &lt;br/&gt;
+15:     &lt;input id='dato'     type='date'&gt;
+16:     &lt;input id='timer'    type='number'   placeholder='antall timer'&gt;
+17:     &lt;button type="button" onclick='registrer()'&gt; Registrer &lt;/button&gt;
+18:     &lt;button type="button" onclick='liste()'&gt;     Liste     &lt;/button&gt;
+19:     &lt;br/&gt;
+20:     &lt;input id='nr'       type='number'   placeholder='nr'&gt;
+21:     &lt;button type="button" onclick='slett()'&gt;     Slett     &lt;/button&gt;
+22:     &lt;pre id='svar'&gt;&lt;/pre&gt;
+23:   &lt;/body&gt;
+24: &lt;/html&gt;</pre>
+          <h3><code>web/timer.js</code></h3>
+          <pre class="codeblock"> 1: let base = new URL('http://localhost:1234');
+ 2: 
+ 3: function vis(respons) {
+ 4:     respons.text().then( t =&gt; document.querySelector('#svar').textContent = t );
+ 5: }
+ 6: 
+ 7: function login() {
+ 8:     let brukerid = document.querySelector('#brukerid').value;
+ 9:     let passord  = document.querySelector('#passord').value;
+10:     fetch( new URL('/login/' + brukerid, base), {
+11:         method:      'put',
+12:         body:        '{"passord":"' + passord + '"}',
+13:         credentials: 'include',
+14:         headers:     {'Content-Type': 'application/json'} } ).then( vis )
+15: }
+16: 
+17: function registrer() {
+18:     let dato  = document.querySelector('#dato').value;
+19:     let timer = document.querySelector('#timer').value;
+20:     fetch( new URL('/timer/', base), {
+21:         method:      'post',
+22:         body:        '{"dato":"' + dato + '","timer":"' + timer + '"}',
+23:         credentials: 'include',
+24:         headers:     {'Content-Type': 'application/json'} } ).then( vis )
+25: }
+26: 
+27: function liste() {
+28:     fetch( new URL('/timer/', base), { credentials: 'include' } ).then( vis )
+29: }
+30: 
+31: function slett() {
+32:     let nr = document.querySelector('#nr').value;
+33:     fetch( new URL('/timer/' + nr, base),
+34:            { method: 'delete', credentials: 'include' } ).then( vis )
+35: }</pre>
+          <h3><code>api/Containerfile</code></h3>
+          <pre class="codeblock">1: FROM alpine
+2: RUN apk add sqlite jq uuidgen
+3: COPY api api.sh timer.db /
+4: RUN chmod a+w /timer.db; chmod +x /api.sh
+5: EXPOSE 80
+6: CMD /api</pre>
+          <h3><code>api/api.sh</code></h3>
+          <pre class="codeblock"> 1: #!/bin/sh
+ 2: read LINJE
+ 3: REQUEST_METHOD=$( echo $LINJE       | cut -f1 -d' ')
+ 4: REQUEST_URI=$(    echo $LINJE       | cut -f2 -d' ')
+ 5: SCRIPT_NAME=$(    echo $REQUEST_URI | cut -f1 -d?)
+ 6: 
+ 7: while true; do
+ 8:     read LINJE
+ 9:     if [ $(echo $LINJE | wc -c) -le 2 ]; then
+10:         break
+11:     elif [ "$(echo $LINJE | cut -f1 -d:)" = "Content-Length" ]; then
+12:         CONTENT_LENGTH=$(echo $LINJE | cut -f2 -d' ' | tr -cd '[:digit:]')
+13:     elif [ "$(echo $LINJE | cut -f1 -d:)" = "Cookie" ]; then
+14:         COOKIE=$(echo $LINJE | cut -f2 -d' ' | cut -f2 -d= | tr -d '\r')
+15:     fi
+16: done
+17: 
+18: printf "HTTP/1.1 200 OK\r\n"
+19: printf "Content-Type: text/plain;charset=utf-8\r\n"
+20: printf "Access-Control-Allow-Origin: http://localhost:8080\r\n"
+21: printf "Access-Control-Allow-Methods: GET,PUT,POST,DELETE\r\n"
+22: printf "Access-Control-Allow-Headers: Content-Type\r\n"
+23: printf "Access-Control-Allow-Credentials: true\r\n"
+24: 
+25: RES=$(echo $SCRIPT_NAME | cut -f2 -d/)
+26: ID=$( echo $SCRIPT_NAME | cut -f3 -d/)
+27: 
+28: if [ -n "$CONTENT_LENGTH" ]; then
+29:     KROPP=$(dd bs=1 count=$CONTENT_LENGTH status=none)
+30: fi
+31: 
+32: if [ "$RES" = "login" ] &amp;&amp; [ "$REQUEST_METHOD" = "PUT" ]; then
+33:     PW=$(echo "$KROPP" | jq -r '.passord')
+34:     LAGRET=$(sqlite3 /timer.db "SELECT passordhash FROM Ansatt WHERE brukerid='$ID'")
+35:     SALT=$(echo $LAGRET | cut -f3 -d'$')
+36:     HASHET=$(echo $PW | mkpasswd -m SHA-256 -S $SALT --stdin)
+37: 
+38:     if [ -n "$LAGRET" ] &amp;&amp; [ "$HASHET" = "$LAGRET" ]; then
+39:         SESJONSID=${COOKIE:-$(uuidgen)}
+40:         sqlite3 /timer.db "UPDATE Ansatt SET sesjonsid='$SESJONSID' WHERE brukerid='$ID'"
+41:         printf "Set-Cookie: SID=$SESJONSID; SameSite=Strict; Path=/\r\n\r\n"
+42:         echo "Velkommen $ID"
+43:     else
+44:         printf "\r\n"
+45:         echo "Feil brukernavn eller passord"
+46:     fi
+47:     exit
+48: fi
+49: 
+50: BRUKER=$(sqlite3 /timer.db "SELECT brukerid FROM Ansatt WHERE sesjonsid='$COOKIE'")
+51: 
+52: if [ -z "$BRUKER" ] || [ "$RES" != "timer" ]; then
+53:     printf "\r\n"
+54:     echo "Ikke innlogget eller ukjent ressurs"
+55:     exit
+56: fi
+57: 
+58: printf "\r\n"
+59: 
+60: if [ "$REQUEST_METHOD" = "GET" ]; then
+61:     sqlite3 /timer.db "SELECT nr, dato, timer FROM Timer WHERE brukerid='$BRUKER'"
+62: 
+63: elif [ "$REQUEST_METHOD" = "POST" ]; then
+64:     DATO=$( echo "$KROPP" | jq -r '.dato')
+65:     TIMER=$(echo "$KROPP" | jq -r '.timer')
+66:     sqlite3 /timer.db "INSERT INTO Timer (brukerid, dato, timer) VALUES ('$BRUKER', '$DATO', $TIMER)"
+67:     echo "Registrert"
+68: 
+69: elif [ "$REQUEST_METHOD" = "DELETE" ]; then
+70:     sqlite3 /timer.db "DELETE FROM Timer WHERE nr=$ID"
+71:     echo "Slettet"
+72: fi</pre>
+          <h3><code>api/api.c</code></h3>
+          <pre class="codeblock"> 1: #include &lt;arpa/inet.h&gt;
+ 2: #include &lt;unistd.h&gt;
+ 3: #include &lt;stdlib.h&gt;
+ 4: #include &lt;signal.h&gt;
+ 5: #include &lt;stdio.h&gt;
+ 6: 
+ 7: int main () {
+ 8: 
+ 9:   struct sockaddr_in  lok_adr;
+10:   int sd, ny_sd;
+11:   sd = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+12:   setsockopt(sd, SOL_SOCKET, SO_REUSEADDR, &amp;(int){ 1 }, sizeof(int));
+13:   lok_adr.sin_family      = AF_INET;
+14:   lok_adr.sin_addr.s_addr = htonl(         INADDR_ANY);
+15:   lok_adr.sin_port        = htons( (u_short) 80);
+16:   signal(SIGCHLD, SIG_IGN);
+17:   bind(sd, (struct sockaddr *)&amp;lok_adr, sizeof(lok_adr) );
+18:   listen(sd, 10);
+19:   while(1){
+20:     ny_sd = accept(sd, NULL, NULL);
+21:     if(0==fork()) {
+22:       dup2(ny_sd, 1);  dup2(ny_sd, 0);
+23:       execlp("env", "env", "-i", "/api.sh", NULL);
+24:     }
+25:     else { close(ny_sd); }
+26:   }
+27:   return 0;
+28: }</pre>
+        </article>
+
+        <nav class="chapter-nav">
+          <a data-dir="prev" href="ovingsplan.html"><small>forrige</small>Øvingsplan</a>
+          <a data-dir="next" href="emneplan.html"><small>neste</small>Emneplan</a>
+        </nav>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../../assets/js/main.js?v=52"></script>
+  <script src="../../../assets/js/status.js?v=35"></script>
+  <script src="../../../assets/js/formler.js?v=35"></script>
+  <script src="../../../assets/js/begrep.js?v=2"></script>
+</body>
+</html>
