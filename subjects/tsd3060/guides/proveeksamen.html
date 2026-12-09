@@ -153,6 +153,41 @@
               <li>(6 %) Linje 39 i <code>api/api.sh</code> gjør systemet sårbart for en kjent angrepstype. Hvilken? Forklar hvordan et angrep kunne foregått, og vis hvordan linjen bør endres.</li>
               <li>(4 %) Foreslå to andre forbedringer. Begrunn svaret.</li>
             </ol>
+            <details class="sol kode">
+            <summary>Vis koden oppgaven gjelder</summary>
+            <div class="sol__body">
+              <p><code>api/api.sh</code></p>
+              <pre class="codeblock">32: if [ "$RES" = "login" ] &amp;&amp; [ "$REQUEST_METHOD" = "PUT" ]; then
+33:     PW=$(echo "$KROPP" | jq -r '.passord')
+34:     LAGRET=$(sqlite3 /timer.db "SELECT passordhash FROM Ansatt WHERE brukerid='$ID'")
+35:     SALT=$(echo $LAGRET | cut -f3 -d'$')
+36:     HASHET=$(echo $PW | mkpasswd -m SHA-256 -S $SALT --stdin)
+37: 
+38:     if [ -n "$LAGRET" ] &amp;&amp; [ "$HASHET" = "$LAGRET" ]; then
+39:         SESJONSID=${COOKIE:-$(uuidgen)}
+40:         sqlite3 /timer.db "UPDATE Ansatt SET sesjonsid='$SESJONSID' WHERE brukerid='$ID'"
+41:         printf "Set-Cookie: SID=$SESJONSID; SameSite=Strict; Path=/\r\n\r\n"
+42:         echo "Velkommen $ID"
+43:     else
+44:         printf "\r\n"
+45:         echo "Feil brukernavn eller passord"
+46:     fi
+47:     exit
+48: fi
+49: 
+50: BRUKER=$(sqlite3 /timer.db "SELECT brukerid FROM Ansatt WHERE sesjonsid='$COOKIE'")
+51: 
+52: if [ -z "$BRUKER" ] || [ "$RES" != "timer" ]; then
+53:     printf "\r\n"
+54:     echo "Ikke innlogget eller ukjent ressurs"
+55:     exit
+56: fi</pre>
+              <p><code>s.sh</code></p>
+              <pre class="codeblock">17: HA=$( mkpasswd -m SHA-256 -S abcdefgh 2468 )
+18: sqlite3 api/timer.db "INSERT INTO Ansatt VALUES ('tux','$HA',NULL),('kari','$HA',NULL)"</pre>
+              <p>Hele systemet står under <a href="#kodelistinger">Kodelistinger</a> bakerst.</p>
+            </div>
+            </details>
           </div>
           <details class="sol">
             <summary>Sensorveiledning</summary>
@@ -199,6 +234,68 @@
               <li>(11 %) Vis konkret hvilke endringer du ville gjort i <code>web/index.html</code>, <code>web/timer.js</code> og <code>api/api.sh</code>. La svaret ditt være mest mulig konkret og detaljert.</li>
               <li>(4 %) Har den eksisterende koden en tilsvarende svakhet? Forklar og vis hvordan den kan rettes.</li>
             </ol>
+            <details class="sol kode">
+            <summary>Vis koden oppgaven gjelder</summary>
+            <div class="sol__body">
+              <p><code>web/index.html</code></p>
+              <pre class="codeblock">15:     &lt;input id='dato'     type='date'&gt;
+16:     &lt;input id='timer'    type='number'   placeholder='antall timer'&gt;
+17:     &lt;button type="button" onclick='registrer()'&gt; Registrer &lt;/button&gt;
+18:     &lt;button type="button" onclick='liste()'&gt;     Liste     &lt;/button&gt;
+19:     &lt;br/&gt;
+20:     &lt;input id='nr'       type='number'   placeholder='nr'&gt;
+21:     &lt;button type="button" onclick='slett()'&gt;     Slett     &lt;/button&gt;
+22:     &lt;pre id='svar'&gt;&lt;/pre&gt;</pre>
+              <p><code>web/timer.js</code></p>
+              <pre class="codeblock"> 1: let base = new URL('http://localhost:1234');
+ 2: 
+ 3: function vis(respons) {
+ 4:     respons.text().then( t =&gt; document.querySelector('#svar').textContent = t );
+ 5: }
+    …
+27: function liste() {
+28:     fetch( new URL('/timer/', base), { credentials: 'include' } ).then( vis )
+29: }
+30: 
+31: function slett() {
+32:     let nr = document.querySelector('#nr').value;
+33:     fetch( new URL('/timer/' + nr, base),
+34:            { method: 'delete', credentials: 'include' } ).then( vis )
+35: }</pre>
+              <p><code>api/api.sh</code></p>
+              <pre class="codeblock">18: printf "HTTP/1.1 200 OK\r\n"
+19: printf "Content-Type: text/plain;charset=utf-8\r\n"
+20: printf "Access-Control-Allow-Origin: http://localhost:8080\r\n"
+21: printf "Access-Control-Allow-Methods: GET,PUT,POST,DELETE\r\n"
+22: printf "Access-Control-Allow-Headers: Content-Type\r\n"
+23: printf "Access-Control-Allow-Credentials: true\r\n"
+    …
+50: BRUKER=$(sqlite3 /timer.db "SELECT brukerid FROM Ansatt WHERE sesjonsid='$COOKIE'")
+51: 
+52: if [ -z "$BRUKER" ] || [ "$RES" != "timer" ]; then
+53:     printf "\r\n"
+54:     echo "Ikke innlogget eller ukjent ressurs"
+55:     exit
+56: fi
+57: 
+58: printf "\r\n"
+59: 
+60: if [ "$REQUEST_METHOD" = "GET" ]; then
+61:     sqlite3 /timer.db "SELECT nr, dato, timer FROM Timer WHERE brukerid='$BRUKER'"
+62: 
+63: elif [ "$REQUEST_METHOD" = "POST" ]; then
+64:     DATO=$( echo "$KROPP" | jq -r '.dato')
+65:     TIMER=$(echo "$KROPP" | jq -r '.timer')
+66:     sqlite3 /timer.db "INSERT INTO Timer (brukerid, dato, timer) VALUES ('$BRUKER', '$DATO', $TIMER)"
+67:     echo "Registrert"
+68: 
+69: elif [ "$REQUEST_METHOD" = "DELETE" ]; then
+70:     sqlite3 /timer.db "DELETE FROM Timer WHERE nr=$ID"
+71:     echo "Slettet"
+72: fi</pre>
+              <p>Hele systemet står under <a href="#kodelistinger">Kodelistinger</a> bakerst.</p>
+            </div>
+            </details>
           </div>
           <details class="sol">
             <summary>Sensorveiledning</summary>
@@ -241,6 +338,28 @@
               <li>(5 %) Vis med et konkret eksempel hvordan en angriper kan utnytte én av disse linjene. Forklar hva som skjer.</li>
               <li>(5 %) Forklar hvordan forhåndspreparerte (parametriserte) SQL-kommandoer hindrer slike angrep, og vis med et eksempel.</li>
             </ol>
+            <details class="sol kode">
+            <summary>Vis koden oppgaven gjelder</summary>
+            <div class="sol__body">
+              <p><code>api/api.sh</code></p>
+              <pre class="codeblock">13:     elif [ "$(echo $LINJE | cut -f1 -d:)" = "Cookie" ]; then
+14:         COOKIE=$(echo $LINJE | cut -f2 -d' ' | cut -f2 -d= | tr -d '\r')
+    …
+50: BRUKER=$(sqlite3 /timer.db "SELECT brukerid FROM Ansatt WHERE sesjonsid='$COOKIE'")
+    …
+63: elif [ "$REQUEST_METHOD" = "POST" ]; then
+64:     DATO=$( echo "$KROPP" | jq -r '.dato')
+65:     TIMER=$(echo "$KROPP" | jq -r '.timer')
+66:     sqlite3 /timer.db "INSERT INTO Timer (brukerid, dato, timer) VALUES ('$BRUKER', '$DATO', $TIMER)"
+67:     echo "Registrert"
+68: 
+69: elif [ "$REQUEST_METHOD" = "DELETE" ]; then
+70:     sqlite3 /timer.db "DELETE FROM Timer WHERE nr=$ID"
+71:     echo "Slettet"
+72: fi</pre>
+              <p>Hele systemet står under <a href="#kodelistinger">Kodelistinger</a> bakerst.</p>
+            </div>
+            </details>
           </div>
           <details class="sol">
             <summary>Sensorveiledning</summary>
@@ -274,6 +393,35 @@ if (sqlite3_step(stmt) == SQLITE_ROW)
               <li>(5 %) Forklar hvordan retningslinjen om samme opphav (same-origin policy) fungerer, og vurder hvilken rolle linjene 20&#8211;23 i <code>api/api.sh</code> spiller for sikkerheten i det foreliggende systemet.</li>
               <li>(5 %) <code>script</code>-elementet i <code>web/index.html</code> har attributtet <code>integrity</code>. Forklar hvordan dette virker, vurder om det bidrar til sikkerheten i dette systemet, og foreslå en endring som ville økt effekten.</li>
             </ol>
+            <details class="sol kode">
+            <summary>Vis koden oppgaven gjelder</summary>
+            <div class="sol__body">
+              <p><code>web/index.html</code></p>
+              <pre class="codeblock"> 6:     &lt;script src="timer.js"
+ 7:             integrity="sha384-nVaM21hPbDRZ5yIlEpKRvp8yG5W7RfEgj6+cy2rjCMhUoH8Gdof8Qsa9vrs9torJ"&gt;
+ 8:     &lt;/script&gt;</pre>
+              <p><code>web/timer.js</code></p>
+              <pre class="codeblock"> 1: let base = new URL('http://localhost:1234');
+    …
+ 7: function login() {
+ 8:     let brukerid = document.querySelector('#brukerid').value;
+ 9:     let passord  = document.querySelector('#passord').value;
+10:     fetch( new URL('/login/' + brukerid, base), {
+11:         method:      'put',
+12:         body:        '{"passord":"' + passord + '"}',
+13:         credentials: 'include',
+14:         headers:     {'Content-Type': 'application/json'} } ).then( vis )
+15: }</pre>
+              <p><code>api/api.sh</code></p>
+              <pre class="codeblock">18: printf "HTTP/1.1 200 OK\r\n"
+19: printf "Content-Type: text/plain;charset=utf-8\r\n"
+20: printf "Access-Control-Allow-Origin: http://localhost:8080\r\n"
+21: printf "Access-Control-Allow-Methods: GET,PUT,POST,DELETE\r\n"
+22: printf "Access-Control-Allow-Headers: Content-Type\r\n"
+23: printf "Access-Control-Allow-Credentials: true\r\n"</pre>
+              <p>Hele systemet står under <a href="#kodelistinger">Kodelistinger</a> bakerst.</p>
+            </div>
+            </details>
           </div>
           <details class="sol">
             <summary>Sensorveiledning</summary>
@@ -300,6 +448,43 @@ if (sqlite3_step(stmt) == SQLITE_ROW)
               <li>(3 %) Gi en vurdering av sikkerheten ved de to måtene bildene er laget på.</li>
               <li>(3 %) Tjeneren i <code>api/api.c</code> lytter på port 80. Vurder om det er et sikkerhetsproblem her.</li>
             </ol>
+            <details class="sol kode">
+            <summary>Vis koden oppgaven gjelder</summary>
+            <div class="sol__body">
+              <p><code>s.sh</code></p>
+              <pre class="codeblock">20: mkdir -p rot/bin rot/var/www
+21: cp /bin/busybox rot/bin/          # statisk lenket busybox
+22: cp web/index.html web/timer.js rot/var/www/
+23: tar -C rot -cf web/rot.tar .</pre>
+              <p><code>web/Containerfile</code></p>
+              <pre class="codeblock">1: FROM   scratch
+2: ADD    rot.tar /
+3: EXPOSE 80
+4: CMD    ["/bin/busybox", "httpd", "-f", "-vv", "-h", "/var/www"]</pre>
+              <p><code>api/Containerfile</code></p>
+              <pre class="codeblock">1: FROM alpine
+2: RUN apk add sqlite jq uuidgen
+3: COPY api api.sh timer.db /
+4: RUN chmod a+w /timer.db; chmod +x /api.sh
+5: EXPOSE 80
+6: CMD /api</pre>
+              <p><code>api/api.c</code></p>
+              <pre class="codeblock">11:   sd = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+12:   setsockopt(sd, SOL_SOCKET, SO_REUSEADDR, &amp;(int){ 1 }, sizeof(int));
+13:   lok_adr.sin_family      = AF_INET;
+14:   lok_adr.sin_addr.s_addr = htonl(         INADDR_ANY);
+15:   lok_adr.sin_port        = htons( (u_short) 80);
+16:   signal(SIGCHLD, SIG_IGN);
+17:   bind(sd, (struct sockaddr *)&amp;lok_adr, sizeof(lok_adr) );
+18:   listen(sd, 10);
+19:   while(1){
+20:     ny_sd = accept(sd, NULL, NULL);
+21:     if(0==fork()) {
+22:       dup2(ny_sd, 1);  dup2(ny_sd, 0);
+23:       execlp("env", "env", "-i", "/api.sh", NULL);</pre>
+              <p>Hele systemet står under <a href="#kodelistinger">Kodelistinger</a> bakerst.</p>
+            </div>
+            </details>
           </div>
           <details class="sol">
             <summary>Sensorveiledning</summary>
