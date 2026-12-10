@@ -461,6 +461,8 @@ Dette ble testet på denne måten:
 - **Innhold i PDF:** `pdftotext -layout` for å sammenligne med offisielle løsningsforslag.
 - **Tallkontroll:** Python eller `scipy.stats` for kvantiler, for eksempel $\chi^2_{0.025}$ med 80 frihetsgrader.
 
+- **Kodeverkstedet:** `node docs/test-kodeverksted.js` kjører sjekkeren på hvert løsningsforslag (skal gi null røde og ingen manglende krav) og på startkoden i feilsøkingsoppgavene (skal gi røde). `kodeverksted.js` eksporterer `KV` med `module.exports`, så sjekkeren kjører i Node uten DOM.
+
 ### 7.4 Hente emneplaner fra USN
 
 Emneplansiden (`usn.no/studier/studie-og-emneplaner/#/emne/…`) er en

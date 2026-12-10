@@ -46,6 +46,7 @@ site/
   subjects/statistikk/formler.html  innholdet i formelpanelet for statistikk
   assets/js/math.js             laster MathJax fra CDN (kun statistikk-sidene)
   assets/js/begrep.js           forklaringsbobler på stiplede begrep (MoS og TSD3060)
+  assets/js/kodeverksted.js     TSD3060-kodeverkstedet: skrivebokser med sjekk linje for linje
   assets/tikz/                  figurene (TikZ/pgfplots → inline SVG), se docs/teknikker.md §8.1
   assets/resources/<emne>/      ressursfiler (IKKE i git, se .gitignore)
 ```
@@ -198,6 +199,21 @@ knyttet til adressen, så localhost og GitHub Pages har hver sin. Bruk «Last ne
 statusfil» og «Hent statusfil» nederst på forsiden for sikkerhetskopi eller
 flytting. Emnesiden henter oppgavesidene for å liste oppgaver uten status, og
 det virker bare over http (localhost eller GitHub Pages), ikke fra `file://`.
+
+## Kodeverksted (TSD3060)
+
+`subjects/tsd3060/guides/kodeverksted.html` har 13 skriveoppgaver med en kodeboks.
+«Gå gjennom linje for linje» farger hver linje: grønn (riktig del av
+løsningen), gul (virker, men kan bli bedre), rød (feil) og grå (ikke vurdert).
+Til slutt listes kravene som mangler. Sjekken er regelbasert og kjører ikke
+koden. Reglene, startkoden og hintene ligger i `TASKS` i
+`assets/js/kodeverksted.js`, nøklet på oppgavens `id`. Oppgaveteksten og
+løsningsforslaget (`pre[data-fasit]`) står i HTML-en. Koden brukeren skriver,
+lagres i `localStorage` (`h26-kodeverksted`).
+
+Ny oppgave: legg til en `<article class="task">` med `<div data-kv="id">` og
+løsningsforslaget, legg reglene i `TASKS` og øk `tasks`/`meta` i `SUBJECTS`.
+Kjør `node docs/test-kodeverksted.js`. Alle løsningsforslag skal bli grønne.
 
 ## Påminnelser
 

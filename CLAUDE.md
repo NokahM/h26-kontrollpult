@@ -64,6 +64,9 @@ kontrollpultens sider. Innlogging til debbie: spør brukeren, ikke lagre den i g
   leseoppgaver L1–L7, skriveoppgaver S1–S12) og `proveeksamen.html`
   (prøveeksamen i forelesers stil med sensorveiledning). Systemet i
   prøveeksamenen er testet i en alpine-konteiner. Hold det slik hvis koden endres.
+  `kodeverksted.html`: 13 skriveoppgaver (K1–K13) med sjekk linje for linje
+  (regler i `assets/js/kodeverksted.js`). Kjør `node docs/test-kodeverksted.js`
+  etter endringer.
 - Svar slik sensor vil ha det: forklar, gi eksempel og begrunn (begrunnelsen
   teller ofte minst 50 %). Knytt stdin/stdout til HTTP-forespørsel og -respons.
 
