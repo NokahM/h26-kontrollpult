@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kodeverksted — TSD3060 · H26</title>
+  <meta name="description" content="Skriv kode til TSD3060-eksamen og få den sjekket linje for linje: rå HTTP, CGI med GET og POST, fetch med kapsler, CORS, SRI, Containerfile, compose.yaml, innlogging, tilgangskontroll, preparerte SQL-kommandoer og Basic Auth.">
+  <meta name="color-scheme" content="light dark">
+  <script>try{var t=localStorage.getItem('h26-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="stylesheet" href="../../../assets/css/main.css?v=54">
+  <link rel="stylesheet" href="../../../assets/css/kodeverksted.css?v=1">
+</head>
+<body class="theme-tsd3060" data-updated="2026-12-10">
+  <div class="app-shell">
+
+    <aside class="sidebar"></aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="sidebar__toggle" data-sidebar-toggle aria-label="Vis/skjul sidepanel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+        </button>
+        <a class="topbar__back" href="../index.html">TSD3060</a>
+        <div class="topbar__crumb">Kodeverksted</div>
+      </header>
+
+      <main class="content">
+        <header class="page-header">
+          <div class="page-header__eyebrow">TSD3060 eksamensforberedelse</div>
+          <h1>Kodeverksted</h1>
+          <p class="page-header__desc">Skriv koden selv, og få den sjekket linje for linje. Oppgavene dekker det du må kunne skrive uten hjelpemidler: rå HTTP, CGI, fetch, CORS, konteinere og innlogging. Tre av dem er feilsøking i ferdig kode.</p>
+          <span class="page-header__status" data-status="active"><i></i>skriv og sjekk</span>
+        </header>
+
+        <p class="callout"><strong>Slik virker det.</strong> Skriv i boksen og trykk <em>Gå gjennom linje for linje</em> (eller Ctrl+Enter). Sjekkeren går gjennom én linje om gangen og sier hva linja gjør. Til slutt ser du hvilke krav som mangler. For shell viser den også nøyaktig hva <code>echo</code> og <code>printf</code> sender til klienten, med <code>\r</code> og <code>\n</code> som egne merker, så du ser om hodelinjene slutter riktig. Klikk på en linje for å rette den. Koden lagres i nettleseren. Sjekken bygger på regler, ikke på å kjøre koden: grønt betyr at linja er en riktig del av løsningen, ikke at programmet garantert virker. Skriv gjerne for hånd på papir først, som på eksamen.</p>
+        <div class="kv-legend"><span class="ok">riktig del av løsningen</span><span class="warn">virker, men kan bli bedre</span><span class="bad">feil</span><span class="unk">ikke vurdert</span></div>
+        <nav class="tasknav"><a href="#k1-http-respons">K1</a> <a href="#k2-cgi-get">K2</a> <a href="#k3-cgi-post">K3</a> <a href="#k4-feilsok-cgi">K4</a> <a href="#k5-fetch">K5</a> <a href="#k6-cors">K6</a> <a href="#k7-sri">K7</a> <a href="#k8-containerfile">K8</a> <a href="#k9-compose">K9</a> <a href="#k10-innlogging">K10</a> <a href="#k11-tilgang">K11</a> <a href="#k12-preparert">K12</a> <a href="#k13-basic-auth">K13</a></nav>
+        <h2 class="kv-section">HTTP og CGI</h2>
+
+        <article class="task" id="k1-http-respons">
+          <header class="task__head">
+            <span class="task__src">K1</span>
+            <span class="task__title">Rå HTTP-respons med kapsel</span>
+            <span class="task__tags"><span class="tag">HTTP</span><span class="tag">Set-Cookie</span></span>
+          </header>
+          <div class="task__q">
+            <p>Innloggingen lyktes. Skriv <em>hele</em> responsen tjeneren sender, slik den går over nettet (ikke som printf): status 200, JSON-kropp <code>{"melding":"innlogget"}</code>, og en kapsel <code>SESJONSID=abc123</code> som JavaScript ikke kan lese, som bare sendes over HTTPS, og som varer i én time.</p>
+          </div>
+          <div data-kv="k1-http-respons"></div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <pre class="codeblock" data-fasit>HTTP/1.1 200 OK
+Content-Type: application/json;charset=utf-8
+Set-Cookie: SESJONSID=abc123; HttpOnly; Secure; SameSite=Strict; Max-Age=3600
+
+{"melding":"innlogget"}</pre>
+              <p>Hver linje i hodet slutter egentlig med <code>\r\n</code>, og den tomme linja er bare <code>\r\n</code>. <code>HttpOnly</code> stenger kapselen ute fra <code>document.cookie</code> (beskytter mot XSS), <code>Secure</code> krever HTTPS, <code>SameSite=Strict</code> hindrer at den sendes med forespørsler fra andre nettsteder, og <code>Max-Age</code> er levetiden i sekunder.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="k2-cgi-get">
+          <header class="task__head">
+            <span class="task__src">K2</span>
+            <span class="task__title">CGI med GET</span>
+            <span class="task__tags"><span class="tag">QUERY_STRING</span><span class="tag">busybox-httpd</span></span>
+          </header>
+          <div class="task__q">
+            <p>Skjemaet <code>&lt;form action='/cgi-bin/hei.cgi' method='get'&gt;</code> har feltet <code>navn</code>. Skriv <code>hei.cgi</code> i shell, som svarer <code>Hei Ola</code> som ren tekst når skjemaet sendes med <code>navn=Ola</code>.</p>
+          </div>
+          <div data-kv="k2-cgi-get"></div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <pre class="codeblock" data-fasit>#!/bin/sh
+echo "Content-Type: text/plain;charset=utf-8"
+echo                                    # tom linje: slutten på hodet
+
+# QUERY_STRING er f.eks. navn=Ola
+NAVN=$(echo "$QUERY_STRING" | cut -f2 -d=)
+echo "Hei $NAVN"</pre>
+              <p>Webtjeneren (httpd) skriver statuslinja. Skriptet skriver resten av hodet, den tomme linja og kroppen til stdout, og httpd sender det til klienten. Ved GET står dataene etter <code>?</code> i URL-en, og httpd legger dem i <code>QUERY_STRING</code>. (Nevn gjerne at <code>$NAVN</code> burde valideres før det brukes videre.)</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="k3-cgi-post">
+          <header class="task__head">
+            <span class="task__src">K3</span>
+            <span class="task__title">CGI med POST</span>
+            <span class="task__tags"><span class="tag">CONTENT_LENGTH</span><span class="tag">stdin</span></span>
+          </header>
+          <div class="task__q">
+            <p>Samme skjema med <code>method='post'</code> og to felt, <code>fornavn</code> og <code>etternavn</code>. Kroppen blir <code>fornavn=Ola&amp;etternavn=Nordmann</code>. Skriv CGI-skriptet som svarer <code>Hei Ola Nordmann</code>.</p>
+          </div>
+          <div data-kv="k3-cgi-post"></div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <pre class="codeblock" data-fasit>#!/bin/sh
+echo "Content-Type: text/plain;charset=utf-8"
+echo
+
+[ "$REQUEST_METHOD" != "POST" ] &amp;&amp; exit
+
+CONTENT_LENGTH=$HTTP_CONTENT_LENGTH$CONTENT_LENGTH     # busybox-feil
+KROPP=$(head -c "$CONTENT_LENGTH")                     # kroppen fra stdin
+
+for P in $(echo "$KROPP" | tr '&amp;' ' '); do
+    N=$(echo "$P" | cut -f1 -d=)
+    V=$(echo "$P" | cut -f2 -d=)
+    [ "$N" = "fornavn"   ] &amp;&amp; FN="$V"
+    [ "$N" = "etternavn" ] &amp;&amp; EN="$V"
+done
+
+echo "Hei $FN $EN"</pre>
+              <p>Ved POST ligger dataene i kroppen. httpd gir kroppen til skriptet på stdin og setter <code>CONTENT_LENGTH</code>. Skriptet må lese nøyaktig så mange byte, fordi klienten holder forbindelsen åpen og venter på svar (<code>cat</code> ville hengt).</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="k4-feilsok-cgi">
+          <header class="task__head">
+            <span class="task__src">K4</span>
+            <span class="task__title">Feilsøk: CGI-skriptet som henger</span>
+            <span class="task__tags"><span class="tag">feilsøking</span><span class="tag">POST</span></span>
+          </header>
+          <div class="task__q">
+            <p>Skjemaet <code>&lt;form action='/cgi-bin/hei.cgi' method='post'&gt;</code> sender <code>navn=Ola</code>. Skriptet under kjøres av busybox-httpd, men nettleseren venter og venter. Gå gjennom koden, finn de fire feilene og rett dem.</p>
+          </div>
+          <div data-kv="k4-feilsok-cgi"></div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <pre class="codeblock" data-fasit>#!/bin/sh
+echo "Content-Type: text/html;charset=utf-8"
+echo
+
+KROPP=$(head -c "$CONTENT_LENGTH")
+NAVN=$(echo "$KROPP" | cut -f2 -d=)
+echo "&lt;p&gt;Hei $NAVN&lt;/p&gt;"</pre>
+              <p>(1) Statuslinja skriver httpd, ikke CGI-skriptet. (2) Den tomme linja mangler, så nettleseren vet ikke hvor hodet slutter. (3) <code>cat</code> venter på filslutt, men klienten lukker ikke forbindelsen. Skriptet henger. (4) Ved POST står navnet i kroppen, ikke i <code>QUERY_STRING</code>.</p>
+            </div>
+          </details>
+        </article>
+        <h2 class="kv-section">Klienten i nettleseren</h2>
+
+        <article class="task" id="k5-fetch">
+          <header class="task__head">
+            <span class="task__src">K5</span>
+            <span class="task__title">fetch med informasjonskapsler</span>
+            <span class="task__tags"><span class="tag">JavaScript</span><span class="tag">credentials</span></span>
+          </header>
+          <div class="task__q">
+            <p>Siden ligger på <code>http://localhost:8080</code>, API-et på <code>http://localhost:1234</code>. Skriv <code>login()</code>: les brukernavn og passord fra feltene <code>#bruker</code> og <code>#passord</code>, og send <code>PUT /login/&lt;bruker&gt;</code> med passordet som JSON, slik at kapselen fra API-et blir lagret og sendt med senere kall.</p>
+          </div>
+          <div data-kv="k5-fetch"></div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <pre class="codeblock" data-fasit>function login() {
+    let bruker  = document.querySelector('#bruker').value;
+    let passord = document.querySelector('#passord').value;
+    let url     = new URL('/login/' + bruker, 'http://localhost:1234');
+
+    fetch( url, {
+        method:      'put',
+        body:        JSON.stringify( { passord: passord } ),
+        credentials: 'include',                    // lagre og send kapsler
+        headers:     { 'Content-Type': 'application/json' }
+    } )
+    .then( svar =&gt; svar.json() )
+    .then( data =&gt; console.log(data) );
+}</pre>
+              <p><code>credentials: 'include'</code> er nøkkelen: uten den lagrer ikke nettleseren <code>Set-Cookie</code> fra et annet opphav, og sender heller ikke kapselen. API-et må i tillegg svare med CORS-hodene i K6. <code>Content-Type: application/json</code> gjør forespørselen «ikke-enkel», så nettleseren sender først en preflight (<code>OPTIONS</code>).</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="k6-cors">
+          <header class="task__head">
+            <span class="task__src">K6</span>
+            <span class="task__title">CORS-hodene i API-et</span>
+            <span class="task__tags"><span class="tag">SOP</span><span class="tag">CORS</span><span class="tag">\r\n</span></span>
+          </header>
+          <div class="task__q">
+            <p>API-et på port 1234 er et shellskript startet av en hjemmelaget tjener (som <code>api.c</code>), så skriptet skriver hele responsen selv. Skriv hodet (med printf) som lar kode fra <code>http://localhost:8080</code> gjøre PUT med JSON og informasjonskapsler, til og med den tomme linja.</p>
+          </div>
+          <div data-kv="k6-cors"></div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <pre class="codeblock" data-fasit>#!/bin/sh
+# … her er forespørselen lest inn, som i rest.sh …
+
+printf "HTTP/1.1 200 OK\r\n"
+printf "Content-Type: application/json;charset=utf-8\r\n"
+printf "Access-Control-Allow-Origin: http://localhost:8080\r\n"
+printf "Access-Control-Allow-Methods: GET,PUT,POST,DELETE\r\n"
+printf "Access-Control-Allow-Headers: Content-Type\r\n"
+printf "Access-Control-Allow-Credentials: true\r\n"
+printf "\r\n"</pre>
+              <p>Retningslinjen for samme opphav håndheves av nettleseren: kode fra 8080 får ikke lese svar fra 1234 uten tillatelse. Tillatelsen er disse hodene. Med kapsler kan <code>Allow-Origin</code> ikke være <code>*</code>. (I <code>rest.sh</code> kommer den tomme linja først i hver gren, fordi innloggingsgrenen skal legge til <code>Set-Cookie</code>.)</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="k7-sri">
+          <header class="task__head">
+            <span class="task__src">K7</span>
+            <span class="task__title">Integritet for et skript fra CDN</span>
+            <span class="task__tags"><span class="tag">SRI</span><span class="tag">integrity</span></span>
+          </header>
+          <div class="task__q">
+            <p>Siden lastes fra din tjener, men bruker <code>https://cdn.example.org/lib.js</code>. Skriv <code>&lt;script&gt;</code>-elementet slik at nettleseren nekter å kjøre fila hvis noen har endret den, og kommandoen som lager verdien du trenger.</p>
+          </div>
+          <div data-kv="k7-sri"></div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <pre class="codeblock" data-fasit>&lt;!-- script-elementet --&gt;
+&lt;script src="https://cdn.example.org/lib.js"
+        integrity="sha384-oqVuAfXRKap7fdgcCY5uykM6+R9GqQ8K/uxy9rx7HNQlGYl1kPzQho1wx4JwY8wC"
+        crossorigin="anonymous"&gt;&lt;/script&gt;
+
+&lt;!-- kommandoen som lager integrity-verdien --&gt;
+openssl dgst -sha384 -binary lib.js | openssl base64 -A</pre>
+              <p>Nettleseren hasher fila den laster ned, og kjører den bare hvis hashen er lik verdien i <code>integrity</code>. Det hjelper når skriptet kommer fra en annen tjener enn HTML-fila: den som kontrollerer CDN-et, kan ikke bytte ut koden. Kommer begge fra samme tjener, kan en angriper som endrer skriptet, like gjerne endre hashen.</p>
+            </div>
+          </details>
+        </article>
+        <h2 class="kv-section">Konteinere</h2>
+
+        <article class="task" id="k8-containerfile">
+          <header class="task__head">
+            <span class="task__src">K8</span>
+            <span class="task__title">Containerfile for API-et</span>
+            <span class="task__tags"><span class="tag">alpine</span><span class="tag">RUN vs CMD</span></span>
+          </header>
+          <div class="task__q">
+            <p>Skriv Containerfile for API-konteineren: grunnbilde alpine, programmene <code>sqlite</code>, <code>jq</code> og <code>uuidgen</code>, den statisk kompilerte tjeneren <code>api</code> og skriptet <code>rest.sh</code> kopiert til <code>/</code>. Tjeneren skal lytte på port 80 i konteineren og startes med <code>/api 80</code>.</p>
+          </div>
+          <div data-kv="k8-containerfile"></div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <pre class="codeblock" data-fasit>FROM   alpine
+RUN    apk add sqlite jq uuidgen
+COPY   api rest.sh /
+EXPOSE 80
+CMD    /api 80</pre>
+              <p><code>RUN</code> kjøres når bildet bygges, <code>CMD</code> når konteineren startes. <code>EXPOSE</code> dokumenterer porten inne i konteineren. Hvilken port på verten den kobles til, bestemmes av <code>ports</code> i compose (K9) eller <code>podman run -p 1234:80</code>. <code>api</code> må være statisk lenket, fordi alpine har musl og ikke glibc.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="k9-compose">
+          <header class="task__head">
+            <span class="task__src">K9</span>
+            <span class="task__title">compose.yaml for web og API</span>
+            <span class="task__tags"><span class="tag">compose</span><span class="tag">VERT:KONTEINER</span></span>
+          </header>
+          <div class="task__q">
+            <p>Skriv <code>compose.yaml</code> som bygger og starter to konteinere: <code>web</code> fra mappa <code>./web</code> på port 8080 hos verten, og API-et fra <code>./db2</code> på port 1234. Begge lytter på 80 inne i konteineren.</p>
+          </div>
+          <div data-kv="k9-compose"></div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <pre class="codeblock" data-fasit>services:
+  web:
+    build: ./web
+    ports:
+    - 8080:80
+  db2:
+    build: ./db2
+    ports:
+    - 1234:80</pre>
+              <p>Kommandoer: <code>podman-compose build</code>, <code>podman-compose up -d</code> og <code>podman-compose down</code>. Konteinerne kommer på samme nettverk og kan nå hverandre med tjenestenavnet (f.eks. <code>http://db2/</code> fra en CGI-klient, slik som i konte 2025&#8211;2026).</p>
+            </div>
+          </details>
+        </article>
+        <h2 class="kv-section">Autentisering og sikkerhet</h2>
+
+        <article class="task" id="k10-innlogging">
+          <header class="task__head">
+            <span class="task__src">K10</span>
+            <span class="task__title">Feilsøk: innloggingsgrenen</span>
+            <span class="task__tags"><span class="tag">feilsøking</span><span class="tag">mkpasswd</span><span class="tag">sesjonsfiksering</span></span>
+          </header>
+          <div class="task__q">
+            <p>Innloggingsgrenen under virker ikke, og den er heller ikke sikker. Gå gjennom koden og rett de fire feilene, slik at innloggingen virker, ikke kan utsettes for sesjonsfiksering, og gir en kapsel JavaScript ikke kan lese.</p>
+          </div>
+          <div data-kv="k10-innlogging"></div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <pre class="codeblock" data-fasit># Hodet er lest inn som i rest.sh: TAB, RAD, REQUEST_METHOD, CONTENT_LENGTH og HTTP_COOKIE er satt.
+# Statuslinja og CORS-hodene er skrevet, men ikke den tomme linja.
+
+if [ "$TAB" = "login" ] &amp;&amp; [ "$REQUEST_METHOD" = "PUT" ]; then
+    KR=$(dd bs=1 count=$CONTENT_LENGTH status=none)
+    PW=$(echo "$KR" | jq -r '.passord')
+
+    LAGRET=$(echo "SELECT passordhash FROM Person WHERE brukerid='$RAD'" | sqlite3 /person.db)
+    SALT=$(echo "$LAGRET" | cut -f3 -d'$')            # $5$SALT$HASH
+    HASHET=$(mkpasswd -m SHA-256 -S "$SALT" "$PW")
+
+    if [ -n "$LAGRET" ] &amp;&amp; [ "$HASHET" = "$LAGRET" ]; then
+        SID=$(uuidgen)                                # alltid en NY id
+        echo "UPDATE Person SET sesjonsid='$SID' WHERE brukerid='$RAD'" | sqlite3 /person.db
+        printf "Set-Cookie: SESJONSID=$SID; HttpOnly; SameSite=Strict; Max-Age=3600\r\n"
+        printf "\r\n"
+        echo '{"melding":"innlogget"}'
+    else
+        printf "\r\n"
+        echo '{"feilmelding":"feil brukernavn eller passord"}'
+    fi
+    exit
+fi</pre>
+              <p>(1) Det innsendte passordet må hashes med det lagrede saltet før sammenligningen. Bare hashen ligger i databasen. (2) Sesjons-ID-en må lages på nytt ved hver innlogging (<code>uuidgen</code>). Gjenbruker tjeneren ID-en klienten sendte, kan en angriper plante sin egen ID hos offeret og overta sesjonen etter innloggingen (sesjonsfiksering). (3) <code>HttpOnly</code> på kapselen. (4) Den tomme linja mangler før kroppen i den vellykkede grenen. (<code>RAD</code> limes fortsatt rett inn i SQL. Se K12.)</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="k11-tilgang">
+          <header class="task__head">
+            <span class="task__src">K11</span>
+            <span class="task__title">Feilsøk: tilgangskontroll</span>
+            <span class="task__tags"><span class="tag">autentisering</span><span class="tag">autorisasjon</span></span>
+          </header>
+          <div class="task__q">
+            <p>Innlogget <code>ola</code> kan slette <code>kari</code> med <code>DELETE /person/kari</code>. Legg inn tilgangskontroll, slik at en bruker bare kan slette sin egen rad, og svar med en feilmelding ellers.</p>
+          </div>
+          <div data-kv="k11-tilgang"></div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <pre class="codeblock" data-fasit># BRUKERID er hentet fra sesjons-ID-en i kapselen (som i rest.sh).
+# RAD er brukerid-en i URL-en: DELETE /person/&lt;RAD&gt;
+# Statuslinja og CORS-hodene er skrevet.
+
+if [ -z "$BRUKERID" ]; then
+    printf "\r\n"; echo '{"feilmelding":"Ikke innlogget"}'; exit
+fi
+
+if [ "$RAD" != "$BRUKERID" ]; then
+    printf "\r\n"; echo '{"feilmelding":"Ingen tilgang"}'; exit
+fi
+
+if [ "$REQUEST_METHOD" = "DELETE" ]; then
+    echo "DELETE FROM Person WHERE brukerid='$RAD'" | sqlite3 /person.db
+    printf "\r\n"
+    echo '{"melding":"Slettet"}'
+fi</pre>
+              <p>Autentisering avgjør <em>hvem</em> du er (sesjons-ID → <code>BRUKERID</code>). Tilgangskontroll avgjør <em>hva</em> du får gjøre. Identiteten må komme fra sesjonen, aldri fra URL-en, som klienten styrer selv. Statusen burde vært <code>403 Forbidden</code>, men i <code>rest.sh</code> er statuslinja allerede skrevet når dette sjekkes. Det kan du nevne som en forbedring.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="k12-preparert">
+          <header class="task__head">
+            <span class="task__src">K12</span>
+            <span class="task__title">Preparert SQL-kommando i C</span>
+            <span class="task__tags"><span class="tag">SQL-injeksjon</span><span class="tag">sqlite3_prepare_v2</span></span>
+          </header>
+          <div class="task__q">
+            <p>Skriv et C-program som skriver ut fornavnet til brukeren med brukerid <code>argv[1]</code> fra <code>/person.db</code>. Bruk en preparert kommando, slik at <code>x'OR'1'='1</code> ikke gir alle radene.</p>
+          </div>
+          <div data-kv="k12-preparert"></div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <pre class="codeblock" data-fasit>#include &lt;stdio.h&gt;
+#include &lt;sqlite3.h&gt;
+
+int main(int argc, char *argv[]) {
+    sqlite3      *db;
+    sqlite3_stmt *stmt;
+    const char   *sql = "SELECT fornavn FROM Person WHERE brukerid = ?";
+
+    if (argc != 2) return 1;
+    if (sqlite3_open("/person.db", &amp;db) != SQLITE_OK) return 2;
+    if (sqlite3_prepare_v2(db, sql, -1, &amp;stmt, NULL) != SQLITE_OK) return 3;
+
+    sqlite3_bind_text(stmt, 1, argv[1], -1, SQLITE_STATIC);   // verdien er bare data
+
+    while (sqlite3_step(stmt) == SQLITE_ROW)
+        printf("%s\n", sqlite3_column_text(stmt, 0));
+
+    sqlite3_finalize(stmt);
+    sqlite3_close(db);
+    return 0;
+}</pre>
+              <p>SQL-teksten med plassholderen kompileres før verdien er kjent. Verdien bindes etterpå som data og kan aldri endre strukturen i kommandoen: <code>'</code>, <code>;</code> og <code>--</code> blir bare tegn i brukerid-en. Kompileres med <code>gcc -o finn finn.c -lsqlite3</code>.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="task" id="k13-basic-auth">
+          <header class="task__head">
+            <span class="task__src">K13</span>
+            <span class="task__title">Grunnleggende autentisering (Basic Auth)</span>
+            <span class="task__tags"><span class="tag">401</span><span class="tag">base64</span></span>
+          </header>
+          <div class="task__q">
+            <p>Uten <code>Authorization</code>-hode skal skriptet få nettleseren til å spørre om brukernavn og passord. Med hodet skal det hente ut navn og passord i to variabler. Hodet er lest inn i <code>HTTP_AUTHORIZATION</code>, f.eks. <code>Basic b2xhOjEyMw==</code>.</p>
+          </div>
+          <div data-kv="k13-basic-auth"></div>
+          <details class="sol">
+            <summary>Løsningsforslag</summary>
+            <div class="sol__body">
+              <pre class="codeblock" data-fasit># Hjemmelaget tjener (som api.c): skriptet skriver hele responsen.
+# Authorization-hodet er lest inn i HTTP_AUTHORIZATION, f.eks. «Basic b2xhOjEyMw==».
+
+if [ -z "$HTTP_AUTHORIZATION" ]; then
+    printf "HTTP/1.1 401 Unauthorized\r\n"
+    printf "WWW-Authenticate: Basic realm=\"Personer\"\r\n"
+    printf "\r\n"
+    exit
+fi
+
+CRED=$(echo "$HTTP_AUTHORIZATION" | cut -f2 -d' ' | base64 -d)    # ola:123
+NAVN=$(echo "$CRED" | cut -f1 -d:)
+PASS=$(echo "$CRED" | cut -f2 -d:)</pre>
+              <p>Nettleseren viser innloggingsdialogen når den får <code>401</code> med <code>WWW-Authenticate: Basic</code>, og sender så <code>Authorization: Basic &lt;base64 av navn:passord&gt;</code> med hver forespørsel. Base64 er koding, ikke kryptering, så Basic Auth krever HTTPS. Det finnes heller ingen ordentlig utlogging.</p>
+            </div>
+          </details>
+        </article>
+
+        <nav class="chapter-nav">
+          <a data-dir="prev" href="ovingsplan.html"><small>forrige</small>Øvingsplan</a>
+          <a data-dir="next" href="proveeksamen.html"><small>neste</small>Prøveeksamen H26</a>
+        </nav>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../../assets/js/main.js?v=53"></script>
+  <script src="../../../assets/js/status.js?v=35"></script>
+  <script src="../../../assets/js/formler.js?v=35"></script>
+  <script src="../../../assets/js/begrep.js?v=2"></script>
+  <script src="../../../assets/js/kodeverksted.js?v=1"></script>
+</body>
+</html>
